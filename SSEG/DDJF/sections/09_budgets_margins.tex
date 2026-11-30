@@ -445,7 +445,7 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
 
 \begin{itemize}
     \item \textbf{LEO--LEO \abbr{OISL} ($\ge 500$~Mbps, $\ge 6{,}500$~km):} 
-    A strict distinction is maintained between the \textbf{onboard sensor acquisition frame rate} ($\ge 30$~Hz, per DDF Table~5 / \textbf{AD-02}) and the \textbf{inter-satellite \abbr{LOS} vector exchange rate} ($10\text{--}20$~Hz, per TRS Table~11 / \textbf{AD-01}, \texttt{SSEG-REQ-ISL-001}, \texttt{R-023}). Raw dual-band SWIR/MWIR detector frames are captured into the onboard FPGA co-processor at $\ge 30$~Hz to guarantee high-temporal background subtraction, clutter discrimination, and sub-pixel centroiding. Once centroids are extracted, the kinematic line-of-sight unit vector, error covariance, and GNSS timestamp are packaged and exchanged across the LEO--LEO \abbr{OISL} mesh at $10\text{--}20$~Hz. The two rates are not conflated.
+    A strict distinction is maintained between the \textbf{onboard sensor acquisition frame rate} ($\ge 30$~Hz, per DDF Table~5 / \textbf{AD-02}) and the \textbf{inter-satellite \abbr{LOS} vector exchange rate} ($10\text{--}20$~Hz, per TRS Table~11 / \textbf{AD-01}, \texttt{SSEG-REQ-ISL-001}, \texttt{R-023}). Raw dual-band SWIR/MWIR detector frames are captured into the onboard co-processor at $\ge 30$~Hz to guarantee high-temporal background subtraction, clutter discrimination, and sub-pixel centroiding. Once centroids are extracted, the kinematic line-of-sight unit vector, error covariance, and GNSS timestamp are packaged and exchanged across the LEO--LEO \abbr{OISL} mesh at $10\text{--}20$~Hz. The two rates are not conflated.
     
     Each \abbr{LOS} vector message comprises $\approx 200$~bytes ($1{,}600$~bits), encompassing 3D direction cosines, attitude quaternion, orbital position, full error covariance matrix, and microsecond-accurate time tag. At $10\text{--}20$~Hz, this produces an inter-satellite generation rate of only $16\text{--}32$~kbps per active tracking link ($20\text{--}40$~kbps encapsulated). Even when budgeting for multi-hop mesh routing overhead, telecommand relay, and inter-node health monitoring, the total Mode~N2 traffic allocated to any LEO--LEO \abbr{OISL} terminal is conservatively bounded at $\le 10.0$~Mbps (encapsulated $\le 12.5$~Mbps). Against the allocated link capacity of $\ge 500$~Mbps (\texttt{R-033}), this yields a robust operational margin of $\ge 3{,}900\%$ (or $> 1{,}000{,}000\%$ relative to the pure $40$~kbps \abbr{LOS} vector traffic), providing massive headroom for routing resilience and future growth.
     
@@ -530,7 +530,6 @@ Table~\ref{tab:physical_link_budget} presents the line-by-line parameter derivat
 
 \begin{table}[H]
 \centering
-\caption{Space Segment Physical Link Power Budget (dB) Summary}
 \label{tab:physical_link_budget}
 \vspace{0.25em}
 {\scriptsize
@@ -565,4 +564,5 @@ Table~\ref{tab:physical_link_budget} presents the line-by-line parameter derivat
     \rowcolor{white}
     \textbf{Requirement Compliance} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} \\ \hline
 \end{tabularx}}
+\caption{Space Segment Physical Link Power Budget (dB) Summary}
 \end{table}

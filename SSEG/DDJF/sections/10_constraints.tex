@@ -16,7 +16,7 @@ The constellation design (72~\texttt{SATL} + 6~\texttt{SATG}) imposes a serial p
 \begin{itemize}
     \item \textbf{SATL production:} 72 flight units organised in 8 plane-lots of 9 spacecraft each. The production facility must sustain a throughput of $\ge 2$ completed \texttt{SATL} units per month to meet the launch manifest timeline, requiring parallel AIT stations and batch-tested component inventories.
     \item \textbf{SATG production:} 6 flight units manufactured individually with full acceptance testing per unit.
-    \item \textbf{Component procurement:} The ``Careful COTS'' philosophy for \texttt{SATL} (\textbf{AD-03}, Section 7.2) mandates lot-acceptance radiation testing of every automotive/industrial-grade processor and FPGA lot under the project radiation-assurance rules \emph{prior to} board assembly. Lot rejection rates and lead-time variability must be absorbed by the procurement schedule with $\ge 10\%$ component over-procurement margin.
+    \item \textbf{Component procurement:} The ``Careful COTS'' philosophy for \texttt{SATL} (\textbf{AD-03}, Section 7.2) mandates lot-acceptance radiation testing of every automotive/industrial-grade processor under the project radiation-assurance rules \emph{prior to} board assembly. Lot rejection rates and lead-time variability must be absorbed by the procurement schedule with $\ge 10\%$ component over-procurement margin.
 \end{itemize}
 
 \subsubsection{Cleanroom and Contamination Control}
@@ -63,7 +63,7 @@ The 72-unit SATL fleet implies $> 500$ individual environmental test runs (vibra
 \begin{itemize}
     \item \textbf{Cryocooler Duty Cycle:} The pulse-tube cryocoolers maintaining HgCdTe FPAs at $65$--$95$~K ($\pm 0.1$~K) operate \emph{continuously} during all modes (N1 through N5). Each cryocooler dissipates TBD~W of waste heat into dedicated cryocooler radiator panels, which must maintain cold-sink temperature below the cryocooler reject temperature at all orbital beta angles, including worst-case $\beta_\odot \approx 0^\circ$ with maximum Earth albedo ($0.38$) and IR ($260$~W/m$^2$) flux at 1,000~km.
     \item \textbf{Mode~N2 Peak Power:} During the $\le 25$--$30$~s Mode~N2 active tracking window, all four OISL terminals, the payload processor, the gimbal/FSM drive electronics, and the SWIR/MWIR FPAs operate simultaneously at full rate ($30$~Hz, $640 \times 640$ pixels, dual-band). This imposes a transient peak power demand on the EPS that must remain within the $\ge 550$~W (SATL) / $\ge 4{,}200$~W (SATG) EOL average power budget with $\ge 15\%$ positive margin. Battery DoD during eclipsed Mode~N2 events must remain $\le 30\%$ (SATL) / $\le 65\%$ (SATG).
-    \item \textbf{Data Handling Throughput:} The OBDH payload co-processor (FPGA) must sustain real-time proton despiking, two-colour ratioing, and spatio-temporal clutter rejection on the full dual-band $640 \times 640 \times 30$~Hz data stream ($\ge 196.6$~Mbps raw at 8-bit) without frame drops. Simultaneously, it must format and encrypt CCSDS packets and route them to the OISL or S-band TT\&C transmitters within the Step~1 ($\le 10$~s, \texttt{R-042}) and Step~3 ($\le 25$--$30$~s) latency allocations.
+    \item \textbf{Data Handling Throughput:} The OBDH payload co-processor must sustain real-time proton despiking, two-colour ratioing, and spatio-temporal clutter rejection on the full dual-band $640 \times 640 \times 30$~Hz data stream ($\ge 196.6$~Mbps raw at 8-bit) without frame drops. Simultaneously, it must format and encrypt CCSDS packets and route them to the OISL or S-band TT\&C transmitters within the Step~1 ($\le 10$~s, \texttt{R-042}) and Step~3 ($\le 25$--$30$~s) latency allocations.
 \end{itemize}
 
 \subsubsection{CONOPS and Coverage Constraints}
@@ -120,8 +120,8 @@ The 72-unit SATL fleet implies $> 500$ individual environmental test runs (vibra
 \subsubsection{On-Orbit Software and Firmware Maintainability}
 
 \begin{itemize}
-    \item \textbf{Flight Software Patching (Mode~N5, \texttt{R-004}, \texttt{R-041}):} The OBDH flight software and payload co-processor FPGA bitstreams are designed for authenticated over-the-air uplink of refined plume-detection algorithms, updated two-colour ratioing filter coefficients, and security patches derived from the 5-year Ground Segment operational archive. All uploads are protected by COMSEC hardware encryption (\texttt{R-031}) and require dual-authenticated Ground Segment operator authorization.
-    \item \textbf{FPGA Reconfiguration:} SATL payload co-processor FPGAs support partial reconfiguration to allow in-orbit updates to proton despiking, clutter rejection, and spectral ratioing kernels without full FPGA re-flash. SATG QML-V rad-hard FPGAs require full re-flash via protected configuration memory banks.
+    \item \textbf{Flight Software Patching (Mode~N5, \texttt{R-004}, \texttt{R-041}):} The OBDH flight software and payload co-processor bitstreams are designed for authenticated over-the-air uplink of refined plume-detection algorithms, updated two-colour ratioing filter coefficients, and security patches derived from the Ground Segment operational archive. All uploads are protected by COMSEC hardware encryption (\texttt{R-031}) and require dual-authenticated Ground Segment operator authorization.
+    \item \textbf{On Board Computer Reconfiguration:} SATL payload co-processor supports partial reconfiguration to allow in-orbit updates to proton despiking, clutter rejection, and spectral ratioing kernels without full re-flash.
     \item \textbf{COMSEC Key Rotation (\texttt{R-031}):} Cryptographic key material is rotated autonomously on schedule and can be emergency-rekeyed via authenticated uplink. Key storage is in tamper-resistant hardware security modules.
 \end{itemize}
 
