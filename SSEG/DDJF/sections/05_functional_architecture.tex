@@ -77,7 +77,7 @@ The five nominal operational modes (N1--N5) map directly to the warning chain st
 \begin{itemize}
     \item \textbf{N1 (Boost Surveillance):} Default 24/7 staring at $\ge 10$~Hz (\texttt{R-006}--\texttt{R-009}). WFOV SWIR/MWIR with onboard proton despiking and clutter rejection. GEO Event Report within $\le 10.0$~s (\texttt{R-042}).
     \item \textbf{N2 (Agile Stereo Tracking):} Event-driven $\le 25$--$30$~s active window. Gimbal+FSM lock-on $< 5.0$~s (\texttt{R-024}), LOS stability $< 2$~arcsec/s, OISL-exchanged LOS vectors for onboard 3D trajectory (\texttt{R-023}).
-    \item \textbf{N3 (Mandatory OISL Relay):} Continuous mesh across all 78 nodes. Intra-/cross-plane $\ge 500$~Mbps, GEO--LEO trunks $\ge 1.5$--$2.0$~Gbps, QoS routing, COMSEC key rotation (\texttt{R-031}--\texttt{R-033}).
+    \item \textbf{N3 (Mandatory OISL Relay):} Continuous mesh across all 78 nodes. Intra-/cross-plane $\ge 500$~Mbps, GEO--LEO trunks $\ge 1.5$--$2.0$~Gbps, QoS routing, COMSEC key rotation (\texttt{SSEG-REQ-ISL-001}, \texttt{ISL-003}, \texttt{ISL-004}, \textbf{AD-02}; deriving from \texttt{R-031}--\texttt{R-033}).
     \item \textbf{N4 (Station-Keeping \& CAM):} Staggered burns---at most one SATL per coverage region in manoeuvre mode at a time, preserving 24/7 Baltic stereoscopic coverage (\texttt{R-008}, \texttt{R-015}).
     \item \textbf{N5 (Calibration \& Maintenance):} Periodic radiometric blackbody/deep-space calibration, boresight updates, and secure uplink of refined algorithms (\texttt{R-004}, \texttt{R-041}).
 \end{itemize}
@@ -88,5 +88,5 @@ Three-level autonomous FDIR sustains $> 99.9\%$ availability (\texttt{R-015}):
 \begin{itemize}
     \item \textbf{Level 1 ($< 100$~ms):} EDAC single-bit correction, TMR voting, real-time proton despiking during SAA/polar transits, fast SEL current limiters.
     \item \textbf{Level 2 ($< 2.0$~s, \texttt{R-017}):} Autonomous A/B redundant unit failover. Health-status broadcast via OISL mesh updates Ground C2 constellation availability tables.
-    \item \textbf{Level 3 (Safe Mode):} Triggered by severe bus anomalies (under-voltage, attitude loss, cryocooler runaway). Payload shutter closes to protect FPAs from solar exposure; ADCS enters Sun-pointing; S-band TT\&C beacon activated. Remaining 5--6 visible SATL over the Baltic maintain full tracking coverage.
+    \item \textbf{Level 3 (Safe Mode):} Triggered by severe bus anomalies (under-voltage, attitude loss, cryocooler runaway). Payload shutter closes to protect FPAs from solar exposure; ADCS enters Sun-pointing; S-band TT\&C beacon activated. Remaining 4--6 visible SATL over the Baltic maintain full tracking coverage.
 \end{itemize}

@@ -10,32 +10,31 @@ The \abbr{EWAS} Space Segment (\texttt{CI-03}, \abbr{WBS} \texttt{123456.03}) im
 
 \begin{itemize}
     \item \textbf{GEO Detection Layer (\texttt{SATG}, \abbr{WBS} \texttt{123456.03.02}):} Six geostationary spacecraft at 35,786~km ($a = 42{,}164.14$~km, $e \le 0.0005$, $i = 0.0^\circ \pm 0.05^\circ$, $T = 23$~h~56~min~4~s), spaced uniformly at $60^\circ$ longitude intervals. Each node views an Earth central half-angle of $\lambda_{\text{GEO}} \approx 76.3^\circ$ ($\varepsilon_{\min} = 5^\circ$), providing continuous 24/7 boost-phase surveillance up to ${\sim}70^\circ$ latitude. Dual-satellite overlapping coverage is guaranteed across European, Mediterranean, and Mid-Latitude Eurasian launch corridors. Design lifetime $\ge 15$~years (\texttt{R-016}).
-    \item \textbf{LEO Stereoscopic Tracking Layer (\texttt{SATL}, \abbr{WBS} \texttt{123456.03.01}):} Seventy-two tracking spacecraft at 1,000~km circular altitude ($a = 7{,}378.14$~km, $e \le 0.001$, $v = 7.35$~km/s, $T = 105.12$~min) in a Walker Delta $72/8/1$ constellation: $P = 8$ planes at $\Delta\Omega = 45^\circ$ \abbr{RAAN} spacing, $S = 9$ satellites per plane at $\Delta u = 40^\circ$ in-plane spacing (intra-plane arc 5,151~km, chord 5,047~km). Adjacent planes are staggered by a nominal inter-plane phase offset of $\Delta u_{\text{inter}} = 22.5^\circ$ (within the $15.0^\circ$--$22.5^\circ$ GMAT-optimized window). Orbital inclination $i = 80^\circ$ ($78^\circ$--$82^\circ$ design window). Design lifetime $\ge 7$~years (\texttt{R-016}).
+    \item \textbf{LEO Stereoscopic Tracking Layer (\texttt{SATL}, \abbr{WBS} \texttt{123456.03.01}):} Seventy-two tracking spacecraft at 1,000~km circular altitude ($a = 7{,}378.14$~km, $e \le 0.001$, $v = 7.35$~km/s, $T = 105.12$~min) in a modified Walker Delta $72/8$ constellation ($F = 4.5$, nominal $72/8/1$ family): $P = 8$ planes at $\Delta\Omega = 45^\circ$ \abbr{RAAN} spacing, $S = 9$ satellites per plane at $\Delta u = 40^\circ$ in-plane spacing (intra-plane arc 5,151~km, chord 5,047~km). Adjacent planes are staggered by a nominal inter-plane phase offset of $\Delta u_{\text{inter}} = 22.5^\circ$ (within the $15.0^\circ$--$22.5^\circ$ GMAT-optimized window). Orbital inclination $i = 80^\circ$ ($78^\circ$--$82^\circ$ design window). Design lifetime $\ge 7$~years (\texttt{R-016}).
 \end{itemize}
 
 \subsection{Payload Concept}
 
-Both \texttt{SATG} and \texttt{SATL} payloads employ \textbf{dual-band \abbr{SWIR}/\abbr{MWIR} spectral architecture} (\texttt{R-009}, \texttt{R-020}) with dichroic beam-splitters feeding cooled 2D Mercury Cadmium Telluride ($\mathrm{HgCdTe}$) Focal Plane Arrays (\abbr{FPA}s):
+Both \texttt{SATG} and \texttt{SATL} payloads implement infrared plume sensing (\texttt{R-009}, \texttt{R-020}) via a \textbf{dual-band \abbr{SWIR}/\abbr{MWIR} spectral architecture} (\texttt{SSEG-REQ-ALLOC-001}, \textbf{AD-02}) with dichroic beam-splitters feeding cooled 2D Mercury Cadmium Telluride ($\mathrm{HgCdTe}$) Focal Plane Arrays (\abbr{FPA}s):
 \begin{enumerate}
     \item \textbf{\abbr{SWIR} ($2.65$--$2.85~\mu\mathrm{m}$):} Centered on the strong $\mathrm{H_2O}$/$\mathrm{CO_2}$ emission band for high-contrast boost-phase detection against solar-reflected cloud backgrounds.
     \item \textbf{\abbr{MWIR} ($4.15$--$4.45~\mu\mathrm{m}$):} Centered on the $\mathrm{CO_2}$ wing bands for high-sensitivity upper-atmosphere and exo-atmospheric tracking against cold space.
 \end{enumerate}
-Simultaneous dual-band pixel co-registration enables real-time two-colour spectral ratioing ($I_{\text{SWIR}}/I_{\text{MWIR}}$), discriminating rocket exhaust ($T_{\text{eff}} \approx 1{,}800$--$3{,}000$~K) from solar glint (${\sim}5{,}800$~K) and terrestrial fires (${\sim}800$--$1{,}100$~K) (\texttt{R-019}, \texttt{R-022}).
+Simultaneous dual-band pixel co-regis\-tration enables real-time two-colour spectral ratioing ($I_{\text{SWIR}}/I_{\text{MWIR}}$), discriminating rocket exhaust ($T_{\text{eff}} \approx 1{,}800$--$3{,}000$~K) from solar glint (${\sim}5{,}800$~K) and terrestrial fires (${\sim}800$--$1{,}100$~K) (\texttt{R-019}, \texttt{R-022}).
 
 \subsection{Inter-Satellite Link Mesh Architecture}
 
 Each \texttt{SATL} node carries four 1,550~nm laser \abbr{OISL} terminals:
 \begin{itemize}
     \item \textbf{Two Intra-Plane Terminals (Fore/Aft):} Continuous optical lock with adjacent in-plane satellites at a constant chord distance of 5,047~km (zero relative azimuth rate), forming 8 longitudinal rings.
-    \item \textbf{Two Agile Cross-Plane Terminals (Left/Right):} Hemispherical periscopes with fine-steering mirrors linking adjacent planes ($\Delta\Omega = 45^\circ$), cross-plane chord 5,647--6,144~km at equator, \abbr{LOS} clearance $> 245$~km above Earth surface. Max operating range specified at $\ge 6{,}500$~km (\texttt{R-033}).
-    \item \textbf{Cross-Layer \abbr{GEO}--\abbr{LEO} Optical Trunks:} Operating range $34{,}800$--$45{,}000$~km, data rate $\ge 1.5$--$2.0$~Gbps (\texttt{R-033}).
+    \item \textbf{Two Agile Cross-Plane Terminals (Left/Right):} Hemispherical periscopes with fine-steering mirrors linking adjacent planes ($\Delta\Omega = 45^\circ$), cross-plane chord 5,647--6,144~km at equator, \abbr{LOS} clearance $> 245$~km above Earth surface. Max operating range allocated at $\ge 6{,}500$~km (\texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}; supporting \texttt{R-033}).
+    \item \textbf{Cross-Layer \abbr{GEO}--\abbr{LEO} Optical Trunks:} Operating range $34{,}800$--$45{,}000$~km, data rate $\ge 1.5$--$2.0$~Gbps (\texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}; supporting \texttt{R-033}).
 \end{itemize}
 
 \subsection{Baseline Orbital Parameters}
 
 \begin{table}[H]
 \centering
-\label{tab:ddjf_orbital_params}
 {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
@@ -58,6 +57,7 @@ Each \texttt{SATL} node carries four 1,550~nm laser \abbr{OISL} terminals:
     \textbf{Design Lifetime (\texttt{R-016})} & $\ge 15$~years (graveyard $\Delta h \ge +300$~km) & $\ge 7$~years (active deorbit) \\ \hline
 \end{tabularx}}
 \caption{Baseline Orbital and Astrodynamic Parameters of the EWAS Hybrid Space Segment}
+\label{tab:ddjf_orbital_params}
 \end{table}
 
 \subsection{Warning Chain Latency Allocation}

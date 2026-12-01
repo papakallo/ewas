@@ -6,43 +6,66 @@
 
 \subsection{Flight System Mass Budget}
 
+Table~\ref{tab:mass_budget} presents the subsystem-by-subsystem mass breakdown, Phase~A/B maturity margin ($+20\%$ on dry \abbr{CBE}), propellant allocations, and wet launch mass caps aligned with \textbf{AD-02} (DDF Table~12).
+
 \begin{table}[H]
 \centering
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
+{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.10}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{1.35cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
-    \thead{Mass Parameter} & \thead{SATL (\abbr{WBS} \texttt{123456.03.01})} & \thead{SATG (\abbr{WBS} \texttt{123456.03.02})} \\ \hline
-    \textbf{Dry Mass Range} & 200--250~kg & 1,550--1,950~kg \\ \hline
-    \textbf{Wet Launch Mass (Max)} & $\le 290.0$~kg & $\le 3{,}100.0$~kg \\ \hline
-    \textbf{Dispenser Stack Constraint} & 9-satellite plane-batch $\le 2{,}800.0$~kg (incl.\ dispenser) & Single-/dual-manifest \\ \hline
-    \textbf{System Margin} & Per ECSS margin policy at current maturity & Per ECSS margin policy at current maturity \\ \hline
+    \thead{Subsystem / Item} & \thead{WBS} & \thead{SATL CBE / Alloc.\ (kg)} & \thead{SATG CBE / Alloc.\ (kg)} & \thead{Notes} \\ \hline
+    Thermal Control (\abbr{TCS}) & \texttt{.01} & 16.0 & 130.0 & \abbr{MLI}, radiators, \abbr{LHP}, 65--95~K cryocoolers \\ \hline
+    Attitude Control (\abbr{ADCS}) & \texttt{.02} & 18.0 & 95.0 & Dual star trackers, \abbr{FOG} \abbr{IMU}, \abbr{GNSS}, 4 RWs \\ \hline
+    Electrical Power (\abbr{EPS}) & \texttt{.03} & 32.0 & 290.0 & $\mathrm{GaAs}$ arrays, $\mathrm{Li\text{-}ion}$ batteries, \abbr{PCDU} \\ \hline
+    Mission Payload (\abbr{PLD}) & \texttt{.04} & 48.0 & 380.0 & \abbr{SWIR}/\abbr{MWIR} optics ($+$ gimbal/\abbr{FSM} on \texttt{SATL}) \\ \hline
+    Propulsion (\abbr{PROP}, dry) & \texttt{.05} & 14.0 & 140.0 & Tanks, thrusters, feed system \\ \hline
+    Avionics --- \abbr{OBDH} \& \abbr{FSW} & \texttt{.06.01/.03} & 10.0 & 45.0 & Redundant \abbr{C\&DH}, FPGA processor, memory \\ \hline
+    Avionics --- Comms \& \abbr{OISL} & \texttt{.06.02} & 20.0 & 130.0 & $1{,}550\text{ nm}$ \abbr{OISL} terminals, S/X/Ka \abbr{RF}, \abbr{COMSEC} \\ \hline
+    Structures \& Mech.\ (\abbr{STR/MEC}) & \texttt{.08} & 42.0 & 340.0 & CFRP/Al bus, isolators, shielding, baffles \\ \hline
+    \rowcolor{TableRowLightBlue}
+    \textbf{Dry Mass Current Best Estimate (CBE)} & Subtotal & \textbf{200.0} & \textbf{1,550.0} & Sum of Level-4 subsystem CBEs \\ \hline
+    \rowcolor{white}
+    \textbf{System Dry Mass Margin (20\%)} & Phase~A/B & \textbf{$+$40.0} & \textbf{$+$310.0} & Standard Phase~A/B maturity reserve \\ \hline
+    \rowcolor{TableRowLightBlue}
+    \textbf{Total Dry Mass (incl.\ Margin)} & Dry MEV & \textbf{240.0} & \textbf{1,860.0} & Within 200--250~kg / 1,550--1,950~kg envelope \\ \hline
+    \rowcolor{white}
+    \textbf{Propellant (incl.\ residuals \& margin)} & \texttt{.05} & \textbf{40.0} & \textbf{1,100.0} & Insertion/transfer, SK, \abbr{CAM}, \abbr{EOL} reserve \\ \hline
+    \rowcolor{TableRowLightBlue}
+    \textbf{Total Wet Launch Mass} & Wet MEV & \textbf{280.0} & \textbf{2,960.0} & \texttt{SATL} 9-sat stack: $2{,}520 + 230$ disp.\ $= 2{,}750\text{ kg}$ \\ \hline
+    \rowcolor{white}
+    \textbf{Allocated Wet Mass Cap \& Margin} & Limit & \textbf{$\le 290.0$ ($+$10.0)} & \textbf{$\le 3{,}100.0$ ($+$140.0)} & Positive cap margin ($+$3.4\% / $+$4.5\%); stack $\le 2{,}800\text{ kg}$ \\ \hline
 \end{tabularx}}
 \caption{Flight System Mass Budget and Margins for SATL and SATG}
+\label{tab:mass_budget}
 \end{table}
 
 \subsection{Electrical Power Budget}
 
+Table~\ref{tab:electrical_budget} details the nominal operational load \abbr{CBE}, required $+15.0\%$ Phase~A/B margin, \abbr{EOL} array capability, eclipse durations, and battery depth-of-discharge limits aligned with \textbf{AD-02} (DDF Table~13).
+
 \begin{table}[H]
 \centering
 {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
-    \thead{Power Parameter} & \thead{SATL} & \thead{SATG} \\ \hline
-    \textbf{EOL Average Power (Min)} & $\ge 550.0$~W & $\ge 4{,}200.0$~W \\ \hline
-    \textbf{Power Envelope} & 450--650~W & 3.5--5.0~kW \\ \hline
-    \textbf{Positive Power Margin} & $\ge 15.0\%$ & $\ge 15.0\%$ \\ \hline
-    \textbf{Max Eclipse Duration} & $\le 35.0$~min/orbit & 71.5~min (equinox) \\ \hline
-    \textbf{Battery DoD Limit} & $\le 30\%$ & $\le 65\%$ \\ \hline
+    \thead{Power / Energy Parameter} & \thead{SATL (1,000~km LEO)} & \thead{SATG (35,786~km GEO)} \\ \hline
+    \textbf{Nominal Operational Load (CBE)} & 475~W (\texttt{N2} tracking $+$ \texttt{N3} \abbr{OISL} active) & 3,425~W (\texttt{N1} staring $+$ \texttt{N3} relay $+$ SK avg.) \\ \hline
+    \textbf{System Power Margin ($\ge 15.0\%$)} & $+$71~W ($\ge 15.0\%$ required; $+$75~W to min.\ EOL) & $+$514~W ($\ge 15.0\%$ required; $+$775~W to min.\ EOL) \\ \hline
+    \textbf{Required Power incl.\ Margin} & \textbf{546~W} & \textbf{3,939~W} \\ \hline
+    \textbf{Minimum EOL Array Capability} & $\ge 550.0$~W (450--650~W design envelope) & $\ge 4{,}200.0$~W (3.5--5.0~kW design envelope) \\ \hline
+    \textbf{Max Eclipse Duration} & $\le 35.0$~min/orbit & 71.5~min (equinox peak) \\ \hline
+    \textbf{Li-Ion Battery DoD Limit} & $\le 30\%$ (high cycle life over 7~yr) & $\le 65\%$ (semi-annual equinox seasons, 15~yr) \\ \hline
 \end{tabularx}}
 \caption{Electrical Power, Eclipse Duration, and Battery Depth-of-Discharge Budget}
+\label{tab:electrical_budget}
 \end{table}
 
 \subsection{Structural Stiffness Budget}
@@ -62,9 +85,10 @@
     \textbf{Verification Method} & Structural FEM + sine survey (QM/PFM) & Structural FEM + sine survey (QM/PFM) \\ \hline
 \end{tabularx}}
 \caption{Flight System Stowed Structural Stiffness Budget for SATL and SATG}
+\label{tab:structural_stiffness_budget}
 \end{table}
 
-\subsection{Propulsion $\Delta v$ and Propellant Mass Budget}
+\subsection{\texorpdfstring{Propulsion \(\Delta v\) and Propellant Mass Budget}{Propulsion Δv and Propellant Mass Budget}}
 \label{sec:propulsion_budget}
 
 The required propellant mass $m_{\text{prop}}$ to execute the Space Segment orbital lifecycle is analytically derived using the Tsiolkovsky rocket equation:
@@ -74,7 +98,7 @@ The required propellant mass $m_{\text{prop}}$ to execute the Space Segment orbi
 \end{equation}
 where $g_0 = 9.80665~\mathrm{m/s^2}$, $I_{\text{sp}}$ is the thruster specific impulse, $m_0$ is the initial wet mass, and $m_f = m_0 - \Delta m_{\text{prop}}$ is the final burn mass.
 
-\subsubsection{SATL Analytical Propulsion Derivation ($\Delta v \ge 380.0$~m/s)}
+\subsubsection{\texorpdfstring{SATL Analytical Propulsion Derivation (\(\Delta v \ge 380.0\)~m/s)}{SATL Analytical Propulsion Derivation (Δv >= 380.0 m/s)}}
 
 For the LEO tracking satellite, the launch wet mass envelope is $m_0 = 280.0$~kg (cap $\le 290.0$~kg, Table~\ref{tab:mass_budget}), with a dry mass Maximum Estimated Value (\abbr{MEV}) of $m_{\text{dry}} = 240.0$~kg ($200.0$~kg CBE $+ 20\%$ margin). The baseline propulsion subsystem employs high-performance monopropellant thrusters ($I_{\text{sp}} = 265.0$~s, effective exhaust velocity $c = I_{\text{sp}} g_0 = 2{,}598.76$~m/s):
 \begin{enumerate}
@@ -105,8 +129,6 @@ Against the allocated tank capacity of $m_{\text{tank}} = 40.00$~kg (Table~\ref{
 
 \begin{table}[H]
 \centering
-\caption{LEO Satellite (SATL) Propulsion $\Delta v$ and Propellant Mass Budget Breakdown}
-\label{tab:satl_prop_budget}
 {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
@@ -122,46 +144,53 @@ Against the allocated tank capacity of $m_{\text{tank}} = 40.00$~kg (Table~\ref{
     \rowcolor{TableRowLightBlue}
     \textbf{Total Mission Propellant Demand} & \textbf{$\ge 380.0$~m/s} & \textbf{39.59~kg} & \textbf{Closes against 40.0~kg tank capacity (Margin: $+$1.0\%)} \\ \hline
 \end{tabularx}}
+\caption{LEO Satellite (SATL) Propulsion $\Delta v$ and Propellant Mass Budget Breakdown}
+\label{tab:satl_prop_budget}
 \end{table}
 
-\subsubsection{SATG Analytical Propulsion Derivation ($\Delta v \ge 810.0$~m/s post-insertion)}
+\subsubsection{\texorpdfstring{SATG Analytical Propulsion Derivation (\(\Delta v \ge 810.0\)~m/s post-insertion)}{SATG Analytical Propulsion Derivation (Δv >= 810.0 m/s post-insertion)}}
 
-For the geostationary detection satellite, wet launch mass is $m_0 = 2{,}960.0$~kg (cap $\le 3{,}100.0$~kg), with dry mass MEV $m_{\text{dry}} = 1{,}860.0$~kg and propellant loading $m_{\text{tank}} = 1{,}100.0$~kg. Sizing implements a hybrid propulsion architecture: high-thrust bi-propellant apogee engine ($I_{\text{sp}} = 320.0$~s) or Electric Orbit Raising (\abbr{EOR}) coupled with high-$I_{\text{sp}}$ Hall-effect thrusters ($I_{\text{sp}} = 1{,}650.0$~s, $c = 16{,}181$~m/s) for on-station operations:
+For the geostationary detection satellite, wet launch mass is $m_0 = 2{,}960.0$~kg (cap $\le 3{,}100.0$~kg), with dry mass MEV $m_{\text{dry}} = 1{,}860.0$~kg and propellant tank loading $m_{\text{tank}} = 1{,}100.0$~kg (Table~\ref{tab:mass_budget}). Sizing implements a hybrid chemical-electric propulsion architecture: a bi-propellant apogee engine ($I_{\text{sp,chem}} = 320.0$~s, $c_{\text{chem}} = 3{,}138.13$~m/s) for initial GTO apogee-raising coupled with high-$I_{\text{sp}}$ Hall-effect thrusters ($I_{\text{sp,EOR}} = 1{,}650.0$~s, $c_{\text{EOR}} = 16{,}180.97$~m/s) for electric orbit-raising (\abbr{EOR}) completion and on-station operations:
 \begin{enumerate}
-    \item \textbf{GTO-to-GEO Transfer / EOR ($\Delta v_{\text{EOR}} \ge 1{,}800.0$~m/s):} Consumes $835.0$~kg during transfer from supersynchronous GTO to $35{,}786$~km circular equatorial slot ($m_{\text{GEO,initial}} \approx 2{,}125.0$~kg).
-    \item \textbf{15-Year N--S and E--W Station-Keeping ($\Delta v_{\text{SK}} \approx 780.0$~m/s):} Compensates lunisolar gravitational inclination drift (${\sim}45\text{--}51$~m/s/yr) and triaxial Earth gravity $J_{22}$ longitudinal drift (${\sim}2$~m/s/yr) within the $\pm 0.05^\circ$ box. Executed using Hall thrusters ($I_{\text{sp}} = 1{,}650$~s):
+    \item \textbf{GTO-to-GEO Hybrid Transfer ($\Delta v_{\text{trans}} = 1{,}800.0$~m/s):} Partitioned into $\Delta v_{\text{chem}} = 857.2$~m/s chemical apogee burns ($\Delta m_{\text{chem}} = 2{,}960.0 \times (1 - \exp(-857.2 / 3{,}138.13)) = 707.5$~kg, leaving $2{,}252.5$~kg) followed by $\Delta v_{\text{EOR}} = 942.8$~m/s Hall-effect EOR ($\Delta m_{\text{EOR}} = 2{,}252.5 \times (1 - \exp(-942.8 / 16{,}180.97)) = 127.5$~kg), corresponding to an effective transfer specific impulse $I_{\text{sp,eff}} \approx 554$~s. Total transfer propellant is $707.5 + 127.5 = 835.0$~kg, arriving on station at $m_{\text{GEO,initial}} = 2{,}125.0$~kg.
+    \item \textbf{15-Year N--S and E--W Station-Keeping ($\Delta v_{\text{SK}} \approx 780.0$~m/s):} Compensates lunisolar gravitational inclination drift (${\sim}45\text{--}51$~m/s/yr) and triaxial Earth gravity $J_{22}$ longitudinal drift (${\sim}2$~m/s/yr) within the $\pm 0.05^\circ$ box. Executed using Hall thrusters ($I_{\text{sp}} = 1{,}650.0$~s):
     \begin{equation}
         \Delta m_{\text{SK,GEO}} = 2{,}125.0 \times \left(1 - \exp\left(-\frac{780.0}{16{,}180.97}\right)\right) = 2{,}125.0 \times (1 - 0.95294) = 100.00~\text{kg}
     \end{equation}
-    \item \textbf{Momentum Dumping \& Conjunction Avoidance ($\Delta v_{\text{CAM}} \approx 15.0$~m/s):} Reaction wheel desaturation and GEO belt debris avoidance: $\Delta m \approx 1.95$~kg.
-    \item \textbf{Mandatory EOL Graveyard Re-Orbitation ($\Delta v_{\text{disp}} \ge 15.0$~m/s):} Boosts spacecraft to super-synchronous graveyard orbit with perigee altitude $\Delta H \ge +300$~km above GEO and eccentricity $\Delta e \le 0.005$ (\texttt{R-018}, \texttt{SSEG-REQ-ENV-002}): $\Delta m_{\text{disp}} \approx 1.95$~kg.
+    leaving $m_{\text{post-SK}} = 2{,}025.0$~kg.
+    \item \textbf{Momentum Dumping \& Conjunction Avoidance ($\Delta v_{\text{CAM}} \approx 15.0$~m/s):} Reaction wheel desaturation and GEO belt debris avoidance: $\Delta m_{\text{CAM}} = 2{,}025.0 \times (1 - \exp(-15.0/16{,}180.97)) = 1.88$~kg (bounded conservatively at $\sim 1.95$~kg).
+    \item \textbf{Mandatory EOL Graveyard Re-Orbitation ($\Delta v_{\text{disp}} \ge 15.0$~m/s):} Boosts spacecraft to super-synchronous graveyard orbit with perigee altitude $\Delta H \ge +300$~km above GEO and eccentricity $\Delta e \le 0.0005$ (\texttt{R-018}, \texttt{SSEG-REQ-ENV-002}): $\Delta m_{\text{disp}} \approx 1.88$~kg (bounded at $\sim 1.95$~kg).
 \end{enumerate}
-Total post-insertion propellant consumed is $\sim 104.0$~kg, leaving generous positive margin against the allocated propellant budget. Table~\ref{tab:satg_prop_budget} details the SATG propulsion allocation.
+Total post-insertion usable propellant consumed is $\sim 104.0$~kg ($100.00 + 1.95 + 1.95 \approx 103.9$~kg). Combined with the $835.0$~kg GTO-to-GEO transfer load, total mission usable propellant is $835.0 + 104.0 = 939.0$~kg; adding $25.0$~kg for bi-propellant/xenon tank residuals and feedline ullage yields $964.0$~kg total demand against the $1{,}100.0$~kg tank capacity, closing with $+136.0$~kg ($+12.4\%$) positive propellant margin. Table~\ref{tab:satg_prop_budget} details the SATG propulsion allocation.
 
 \begin{table}[H]
 \centering
-\caption{GEO Satellite (SATG) Propulsion $\Delta v$ Technical Budget Breakdown}
-\label{tab:satg_prop_budget}
 {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
-    \thead{$\Delta v$ Component} & \thead{Allocation} & \thead{Rationale} \\ \hline
-    \textbf{GTO-to-GEO orbit raising (EOR)} & $\ge 1{,}800.0$~m/s & Apogee transfer / electric orbit raising to 35,786~km ($I_{\text{sp}} \approx 320\text{--}1{,}650$~s) \\ \hline
-    \textbf{15-year N--S / E--W station-keeping} & ${\sim}780.0$~m/s & $\pm 0.05^\circ$ box; lunisolar N--S drift ${\sim}45$--$51$~m/s/yr; $J_{22}$ E--W drift ${\sim}2$~m/s/yr \\ \hline
-    \textbf{Momentum dumping \& CAM} & ${\sim}15.0$~m/s & Reaction wheel desaturation; debris/conjunction avoidance \\ \hline
-    \textbf{EOL graveyard re-orbitation} & $\ge 15.0$~m/s & Super-synchronous $\Delta H \ge +300$~km above 35,786~km; $\Delta e \le 0.0005$ (\texttt{R-018}) \\ \hline
-    \textbf{Total post-insertion} & $\ge 810.0$~m/s & Verified against $1{,}100.0$~kg tank capacity \\ \hline
+    \thead{$\Delta v$ Component} & \thead{$\Delta v$ Alloc.} & \thead{Propellant} & \thead{Rationale} \\ \hline
+    \textbf{GTO-to-GEO hybrid transfer (chem.\ + EOR)} & $\ge 1{,}800.0$~m/s & 835.0~kg & $\sim 857.2$~m/s chem.\ ($320$~s) $+$ $\sim 942.8$~m/s EOR ($1{,}650$~s); $I_{\text{sp,eff}} \approx 554$~s \\ \hline
+    \textbf{15-year N--S / E--W station-keeping} & ${\sim}780.0$~m/s & 100.0~kg & $\pm 0.05^\circ$ box; lunisolar N--S ${\sim}45$--$51$~m/s/yr; $J_{22}$ E--W ${\sim}2$~m/s/yr \\ \hline
+    \textbf{Momentum dumping \& CAM} & ${\sim}15.0$~m/s & $\sim 2.0$~kg & Reaction wheel unloading; debris/conjunction avoidance \\ \hline
+    \textbf{EOL graveyard re-orbitation} & $\ge 15.0$~m/s & $\sim 2.0$~kg & Super-synchronous $\Delta H \ge +300$~km above 35,786~km; $\Delta e \le 0.0005$ (\texttt{R-018}) \\ \hline
+    \textbf{Unusable residuals \& ullage} & --- & 25.0~kg & Bi-propellant and xenon tank residuals / feedline retention \\ \hline
+    \rowcolor{TableRowLightBlue}
+    \textbf{Post-Insertion Subtotal} & \textbf{$\ge 810.0$~m/s} & \textbf{$\sim 104.0$~kg} & \textbf{On-station 15-yr + EOL Hall-thruster reserve} \\ \hline
+    \rowcolor{white}
+    \textbf{Total Mission Propellant Demand} & \textbf{$\ge 2{,}610.0$~m/s} & \textbf{964.0~kg} & \textbf{Closes vs.\ 1,100.0~kg tank capacity ($+$136.0~kg / $+$12.4\% margin)} \\ \hline
 \end{tabularx}}
+\caption{GEO Satellite (SATG) Propulsion $\Delta v$ and Propellant Budget Breakdown}
+\label{tab:satg_prop_budget}
 \end{table}
 
 \subsection{Cryogenic Thermal and Cryocooler Power Budget}
 \label{sec:cryo_thermal_budget}
 
-The thermal control subsystem (\abbr{TCS}, \texttt{WBS .01}) must continuously maintain the infrared focal plane arrays within their cryogenic operating window ($65\text{--}95$~K $\pm 0.1$~K, \texttt{R-009}, \texttt{R-025}) across all eclipse and sunlit operational phases.
+The thermal control subsystem (\abbr{TCS}, \texttt{WBS .01}) must continuously maintain the infrared focal plane arrays within their cryogenic operating window ($65\text{--}95$~K $\pm 0.1$~K, \texttt{SSEG-REQ-ALLOC-001}, \textbf{AD-02} / \textbf{RD-01}; enabling \texttt{R-009}, \texttt{R-020}, \texttt{R-025}) across all eclipse and sunlit operational phases.
 
 \subsubsection{Cold Finger Heat Lift Balance}
 
@@ -234,8 +263,6 @@ Table~\ref{tab:cryo_thermal_budget} consolidates the cryogenic thermal budget an
 
 \begin{table}[H]
 \centering
-\caption{Cryogenic Thermal Control and Cryocooler Technical Budget Breakdown}
-\label{tab:cryo_thermal_budget}
 {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
@@ -244,16 +271,18 @@ Table~\ref{tab:cryo_thermal_budget} consolidates the cryogenic thermal budget an
     \hline
     \rowcolor{TableHeaderBlue}
     \thead{Thermal Parameter} & \thead{SATL Value} & \thead{SATG Value} & \thead{Engineering Basis / Standard} \\ \hline
-    \textbf{FPA Operating Temperature} & 77.0~K ($\pm 0.1$~K) & 77.0~K ($\pm 0.1$~K) & Detector SNR \& dark current (\texttt{R-009}, \texttt{R-025}) \\ \hline
+    \textbf{FPA Operating Temperature} & 77.0~K ($\pm 0.1$~K) & 77.0~K ($\pm 0.1$~K) & Detector SNR \& dark current (\texttt{SSEG-REQ-ALLOC-001}, \textbf{AD-02}) \\ \hline
     \textbf{Optics Intermediate Stage} & $180\text{--}210$~K & $180\text{--}210$~K & Passive radiative cooling via dedicated baffle \\ \hline
     \textbf{Cold Finger Lift Load (CBE)} & 0.80~W & 2.80~W & Detector ROIC $+$ conduction $+$ radiation \\ \hline
     \textbf{Dimensioned Heat Load ($+50\%$)} & 1.20~W & 4.20~W & ECSS-E-ST-31C thermal sizing margin \\ \hline
     \textbf{Cryocooler Actual COP} & 0.0414~W/W & 0.0414~W/W & Pulse Tube Cryocooler ($\eta_{\text{Carnot}} = 12.0\%$) \\ \hline
     \textbf{Total TCS Cryo Power (incl.\ CDE)} & 34.11~W & 119.39~W & $\eta_{\text{CDE}} = 85.0\%$; continuous duty cycle \\ \hline
-    \textbf{TCS Subsystem Power Allocation} & 85--125~W & 550--800~W & DDF Table~9; margins $\ge 59\%$ (SATL) / $\ge 78\%$ (SATG) \\ \hline
+    \textbf{TCS Subsystem Power Allocation} & 85--125~W & 550--800~W & DDF Table~9 (\textbf{AD-02}); margins $\ge 59\%$ (SATL) / $\ge 78\%$ (SATG) \\ \hline
     \textbf{Waste Heat Rejection ($Q_{\text{rej}}$)} & 30.19~W & 105.67~W & Radiated to space via OSR panels ($T_{\text{rad}} \approx 285$~K) \\ \hline
     \textbf{Radiator Sizing Area (incl.\ margin)} & $0.160~\text{m}^2$ & $0.550~\text{m}^2$ & Anti-Sun / anti-Earth oriented radiator panels \\ \hline
 \end{tabularx}}
+\caption{Cryogenic Thermal Control and Cryocooler Technical Budget Breakdown}
+\label{tab:cryo_thermal_budget}
 \end{table}
 
 \subsection{Radiation Dose Budget}
@@ -276,6 +305,7 @@ Table~\ref{tab:cryo_thermal_budget} consolidates the cryogenic thermal budget an
     \textbf{Dose Models} & AP-8/AE-8, IRENE AE9/AP9, SAPPHIRE ($95\%$ CL) & AP-8/AE-8, IRENE AE9/AP9, SAPPHIRE ($95\%$ CL) \\ \hline
 \end{tabularx}}
 \caption{Space Segment Radiation Environment and Total Ionizing Dose Budget}
+\label{tab:radiation_budget}
 \end{table}
 
 \subsection{Latency Budget}
@@ -298,6 +328,7 @@ Table~\ref{tab:cryo_thermal_budget} consolidates the cryogenic thermal budget an
     & \textbf{SSEG Sub-Total} & Steps 1--3 & $\le 40$--$45$~s \\ \hline
 \end{tabularx}}
 \caption{End-to-End Warning Chain Latency Allocation and Space Segment Budget}
+\label{tab:endtoend_latency_budget}
 \end{table}
 
 \subsection{Orbital Perturbation Budget}
@@ -319,13 +350,14 @@ Table~\ref{tab:cryo_thermal_budget} consolidates the cryogenic thermal budget an
     \textbf{Solar Radiation Pressure} & Minor correction included in SK budget & Included in E--W SK budget \\ \hline
 \end{tabularx}}
 \caption{Space Segment Orbital Perturbation and Station-Keeping $\Delta v$ Budget}
+\label{tab:perturbation_budget}
 \end{table}
 
 
 \subsection{Communication and Bandwidth Budget}
 \label{sec:bandwidth_budget}
 
-This subsection derives the end-to-end data-rate requirements across all five inter-satellite and space-to-ground communication links of the \abbr{EWAS} Space Segment. Each link is sized to carry Mode~N2 (Agile Stereoscopic Tracking) peak traffic, which is the design-driving case.
+This subsection derives the end-to-end data-rate requirements across the four operational mission and backbone communication links of the \abbr{EWAS} Space Segment (three optical \abbr{OISL} links plus the Ka-band \abbr{GEO}--\abbr{Ground} mission downlink; low-rate S-band \abbr{TT\&C} links are budgeted separately in Section~\ref{sec:sband_ttc_budget}). Each link is sized to carry Mode~N2 (Agile Stereoscopic Tracking) peak traffic, which is the design-driving real-time case.
 
 \subsubsection{Payload Raw Data Rate Derivation}
 
@@ -333,7 +365,7 @@ Each \texttt{SATL} and \texttt{SATG} payload acquires imagery on two co-register
 \[
     R_{\text{raw}} = N_{\text{sensors}} \times N_x \times N_y \times f_{\text{frame}} \times b
 \]
-where $N_{\text{sensors}} = 2$ (\abbr{SWIR} + \abbr{MWIR}), $N_x = N_y = 640$~pixels, $f_{\text{frame}} = 30$~Hz (Mode~N2 tracking frame rate, consistent with the $20\text{--}50$~Hz tracking envelope of \texttt{R-023}), and $b$ is the digitisation depth per pixel.
+where $N_{\text{sensors}} = 2$ (\abbr{SWIR} + \abbr{MWIR}), $N_x = N_y = 640$~pixels, $f_{\text{frame}} = 30$~Hz (Mode~N2 tracking frame rate allocated in \textbf{AD-02} / \textbf{RD-01} to support \texttt{R-023}), and $b$ is the digitisation depth per pixel.
 
 With a $1.25\times$ encapsulation factor ($25\%$ overhead for CCSDS packet headers, COMSEC encryption framing (\texttt{R-031}), GNSS timestamps, attitude/ephemeris covariance metadata, and FEC coding), the encapsulated rate is $R_{\text{enc}} = 1.25 \times R_{\text{raw}}$:
 
@@ -352,9 +384,10 @@ With a $1.25\times$ encapsulation factor ($25\%$ overhead for CCSDS packet heade
     \textbf{Encapsulated ($\times 1.25$)} & 245.76~Mbps & 491.52~Mbps \\ \hline
 \end{tabularx}}
 \caption{Infrared Sensor Payload Raw and Encapsulated Data Rates for 8-bit and 16-bit Modes}
+\label{tab:raw_payload_data_budget}
 \end{table}
 
-\paragraph{Separation of Operational Warning (Mode~N2) and Data Dump (Mode~N5) Regimes.}
+\subsubsection{Separation of Operational Warning (Mode~N2) and Data Dump (Mode~N5) Regimes.}
 To properly size the communications architecture without over-constraining the physical links, two distinct traffic regimes must be clearly delineated:
 \begin{enumerate}
     \item \textbf{Operational Warning Regime (Mode~N2, Real-Time $\le 60$~s Window):} During active boost-phase and midcourse missile tracking, real-time communication across the \abbr{SSEG} network does \emph{not} stream full uncompressed pixel video. Instead, onboard processing pipelines perform background subtraction, proton despiking, target extraction, and stereo Kalman filtering to generate compact \textbf{processed line-of-sight (\abbr{LOS}) packets and preliminary 3D trajectory data (\texttt{R-022}, \texttt{R-023})}. Raw imagery is buffered in radiation-tolerant non-volatile mass memory onboard each spacecraft for post-event analysis.
@@ -392,7 +425,7 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
     Processed \abbr{LOS} vector exchange ($10\text{--}20$~Hz), TC relay, coord.\ \abbr{HK}, \abbr{QoS} routing & 
     $\le 10.0$~Mbps & 
     $\le 12.5$~Mbps & 
-    $\ge 500$~Mbps (\texttt{R-033}) & 
+    $\ge 500$~Mbps (\texttt{SSEG-REQ-ISL-001}) & 
     $\ge 3{,}900\%$ \\ \hline
     
     \textbf{LEO $\rightarrow$ GEO Optical Feeder} & 
@@ -400,7 +433,7 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
     Processed LEO observation package + preliminary 3D trajectory (\texttt{R-022}, \texttt{R-023}) + \abbr{HK} & 
     $\le 10.0$~Mbps & 
     $\le 12.5$~Mbps & 
-    $\ge 1.5\text{--}2.0$~Gbps (\texttt{R-033}) & 
+    $\ge 1.5\text{--}2.0$~Gbps (\texttt{SSEG-REQ-ISL-001}) & 
     $\ge 11{,}900\%$ ($1.5$~Gbps)\newline $\ge 15{,}900\%$ ($2.0$~Gbps) \\ \hline
     
     \textbf{GEO $\rightarrow$ LEO Forward Cmd.} & 
@@ -408,7 +441,7 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
     \emph{LEO Tracking Request} TC, ephemeris/sync updates, \abbr{COMSEC} key material & 
     $\le 1.0$~Mbps & 
     $\le 1.25$~Mbps & 
-    $\ge 1.5\text{--}2.0$~Gbps (\texttt{R-033}) & 
+    $\ge 1.5\text{--}2.0$~Gbps (\texttt{SSEG-REQ-ISL-001}) & 
     $\ge 119{,}900\%$ \\ \hline
     
     \textbf{GEO $\rightarrow$ Ground \abbr{RF} Downlink} & 
@@ -426,7 +459,7 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
     Non-real-time dump: full uncompressed dual-band raw imagery ($2 \times 640 \times 640$ at $30$~Hz) & 
     196.61~Mbps (8-bit)\newline 393.22~Mbps (16-bit) & 
     245.76~Mbps (8-bit)\newline 491.52~Mbps (16-bit) & 
-    $\ge 1.5\text{--}2.0$~Gbps (\texttt{R-033}) & 
+    $\ge 1.5\text{--}2.0$~Gbps (\texttt{SSEG-REQ-ISL-001}) & 
     $\ge 510\%$ (8-bit)\newline $\ge 205\%$ (16-bit at $1.5$~Gbps) \\ \hline
     
     \textbf{GEO $\rightarrow$ Ground \abbr{RF} Downlink} & 
@@ -435,7 +468,7 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
     196.61~Mbps (8-bit)\newline 393.22~Mbps (16-bit) & 
     245.76~Mbps (8-bit)\newline 491.52~Mbps (16-bit) & 
     $\ge 150$~Mbps (Ka-band \abbr{RF}, scheduled passes / onboard compr.) & 
-    Pass-scheduled / $\ge 22\%$ with $\ge 2{:}1$ compression \\ \hline
+    $\ge 22\%$ (8-bit w/ $\ge 2{:}1$ compr.); 16-bit buffered / $\ge 3.3{:}1$ \\ \hline
 \end{tabularx}
 \caption{EWAS Space Segment Communication and Bandwidth Budget Summary}
 \label{tab:bandwidth_budget}
@@ -445,9 +478,9 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
 
 \begin{itemize}
     \item \textbf{LEO--LEO \abbr{OISL} ($\ge 500$~Mbps, $\ge 6{,}500$~km):} 
-    A strict distinction is maintained between the \textbf{onboard sensor acquisition frame rate} ($\ge 30$~Hz, per DDF Table~5 / \textbf{AD-02}) and the \textbf{inter-satellite \abbr{LOS} vector exchange rate} ($10\text{--}20$~Hz, per TRS Table~11 / \textbf{AD-01}, \texttt{SSEG-REQ-ISL-001}, \texttt{R-023}). Raw dual-band SWIR/MWIR detector frames are captured into the onboard co-processor at $\ge 30$~Hz to guarantee high-temporal background subtraction, clutter discrimination, and sub-pixel centroiding. Once centroids are extracted, the kinematic line-of-sight unit vector, error covariance, and GNSS timestamp are packaged and exchanged across the LEO--LEO \abbr{OISL} mesh at $10\text{--}20$~Hz. The two rates are not conflated.
+    A strict distinction is maintained between the \textbf{onboard sensor acquisition frame rate} ($\ge 30$~Hz, per \textbf{AD-02} DDF) and the \textbf{inter-satellite \abbr{LOS} vector exchange rate} ($10\text{--}20$~Hz, per \textbf{AD-01}, \texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}; supporting \texttt{R-023}). Raw dual-band SWIR/MWIR detector frames are captured into the onboard co-processor at $\ge 30$~Hz to guarantee high-temporal background subtraction, clutter discrimination, and sub-pixel centroiding. Once centroids are extracted, the kinematic line-of-sight unit vector, error covariance, and GNSS timestamp are packaged and exchanged across the LEO--LEO \abbr{OISL} mesh at $10\text{--}20$~Hz. The two rates are not conflated.
     
-    Each \abbr{LOS} vector message comprises $\approx 200$~bytes ($1{,}600$~bits), encompassing 3D direction cosines, attitude quaternion, orbital position, full error covariance matrix, and microsecond-accurate time tag. At $10\text{--}20$~Hz, this produces an inter-satellite generation rate of only $16\text{--}32$~kbps per active tracking link ($20\text{--}40$~kbps encapsulated). Even when budgeting for multi-hop mesh routing overhead, telecommand relay, and inter-node health monitoring, the total Mode~N2 traffic allocated to any LEO--LEO \abbr{OISL} terminal is conservatively bounded at $\le 10.0$~Mbps (encapsulated $\le 12.5$~Mbps). Against the allocated link capacity of $\ge 500$~Mbps (\texttt{R-033}), this yields a robust operational margin of $\ge 3{,}900\%$ (or $> 1{,}000{,}000\%$ relative to the pure $40$~kbps \abbr{LOS} vector traffic), providing massive headroom for routing resilience and future growth.
+    Each \abbr{LOS} vector message comprises $\approx 200$~bytes ($1{,}600$~bits), encompassing 3D direction cosines, attitude quaternion, orbital position, full error covariance matrix, and microsecond-accurate time tag. At $10\text{--}20$~Hz, this produces an inter-satellite generation rate of only $16\text{--}32$~kbps per active tracking link ($20\text{--}40$~kbps encapsulated). Even when budgeting for multi-hop mesh routing overhead, telecommand relay, and inter-node health monitoring, the total Mode~N2 traffic allocated to any LEO--LEO \abbr{OISL} terminal is conservatively bounded at $\le 10.0$~Mbps (encapsulated $\le 12.5$~Mbps). Against the allocated link capacity of $\ge 500$~Mbps (\texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}), this yields a robust operational margin of $\ge 3{,}900\%$ (or $> 1{,}000{,}000\%$ relative to the pure $40$~kbps \abbr{LOS} vector traffic), providing massive headroom for routing resilience and future growth.
     
     \item \textbf{LEO $\rightarrow$ GEO Optical Feeder ($\ge 1.5\text{--}2.0$~Gbps, $34{,}800\text{--}45{,}000$~km):} 
     During operational Mode~N2 tracking ($\le 60$~s warning window), the LEO spacecraft does not transmit uncompressed video across the optical trunk. It transmits the highly filtered \emph{LEO Observation Package} (centroid trajectories, target radiometric signatures) and \emph{Onboard Preliminary Trajectory} fits (\texttt{R-022}, \texttt{R-023}) alongside housekeeping telemetry, consuming $\le 10.0$~Mbps ($\le 12.5$~Mbps encapsulated). Against the $\ge 1.5$~Gbps minimum allocated optical trunk capacity, the operational warning margin is $\ge 11{,}900\%$ (or $\ge 15{,}900\%$ against $2.0$~Gbps).
@@ -455,25 +488,25 @@ Table~\ref{tab:bandwidth_budget} presents the inter-satellite optical links and 
     In Mode~N5 (calibration and post-event archive dumping), full uncompressed dual-band imagery is offloaded from mass memory across the feeder link. At nominal 8-bit depth ($R_{\text{enc}} = 245.76$~Mbps), the link achieves a margin of $\ge 510\%$ against $1.5$~Gbps ($\ge 714\%$ against $2.0$~Gbps). Even under worst-case 16-bit calibration dumping ($R_{\text{enc}} = 491.52$~Mbps), the link retains a $\ge 205\%$ margin against $1.5$~Gbps and $\ge 307\%$ against $2.0$~Gbps.
     
     \item \textbf{GEO $\rightarrow$ LEO Forward Command ($\ge 1.5\text{--}2.0$~Gbps):} 
-    The forward command link conveys authenticated \emph{LEO Tracking Request} telecommands ($\le 1$~kbps burst), constellation orbital ephemerides, time-synchronization beacons, and \abbr{COMSEC} cryptographic key updates (\texttt{R-031}, \texttt{R-044}). Total aggregate traffic is $\le 1.0$~Mbps ($\le 1.25$~Mbps encapsulated). Sized against the $\ge 1.5$~Gbps symmetric optical link hardware, the margin is $\ge 119{,}900\%$, providing deterministic, zero-contention command delivery.
+    The forward command link conveys authenticated \emph{LEO Tracking Request} telecommands ($\le 1$~kbps burst), constellation orbital ephemeris, time-synchronization beacons, and \abbr{COMSEC} cryptographic key updates (\texttt{R-031}, \texttt{R-044}). Total aggregate traffic is $\le 1.0$~Mbps ($\le 1.25$~Mbps encapsulated). Sized against the $\ge 1.5$~Gbps symmetric optical link hardware, the margin is $\ge 119{,}900\%$, providing deterministic, zero-contention command delivery.
     
     \item \textbf{GEO $\rightarrow$ Ground \abbr{RF} Downlink ($\ge 150$~Mbps Ka-band):} 
     All Space-to-Ground communication is conducted exclusively via all-weather radio-frequency (\abbr{RF}) links to the Ground Station Network (\abbr{WBS} \texttt{123456.02.05}, \texttt{IF-EXT-01}, \texttt{SSEG-REQ-ISL-002}); no optical ground terminals are used.
     
     During operational Mode~N2 ($\le 60$~s warning window), the geostationary downlink transmits the aggregated \emph{GEO Event Report}, processed observation packages from the two cued \texttt{SATL} nodes, the consolidated \emph{Onboard Preliminary Trajectory} (\texttt{R-023}), and Space Segment housekeeping telemetry ($\le 20.0$~Mbps raw, $\le 25.0$~Mbps encapsulated). Against the baseline Ka-band RF downlink allocation of $\ge 150$~Mbps, the operational warning margin is $\ge 500\%$ (or $\ge 650\%$ against raw traffic).
     
-    During Mode~N5 (post-event archive dumps and calibration passes), full raw sensor frames stored in onboard non-volatile memory are downlinked during scheduled ground-station passes. When operating in 8-bit mode ($245.76$~Mbps encapsulated), onboard lossless or low-loss compression at a modest $\ge 2{:}1$ ratio reduces the required throughput to $\approx 122.9$~Mbps, closing with $\ge 22\%$ positive margin over the $150$~Mbps Ka-band RF carrier without impacting the real-time warning mission.
+    During Mode~N5 (post-event archive dumps and calibration passes), full raw sensor frames stored in onboard non-volatile memory are downlinked during scheduled ground-station passes. When operating in 8-bit mode ($245.76$~Mbps encapsulated), onboard lossless or low-loss compression at a modest $\ge 2{:}1$ ratio reduces the required throughput to $\approx 122.9$~Mbps, closing with $\ge 22\%$ positive margin over the $150$~Mbps Ka-band RF carrier without impacting the real-time warning mission. In 16-bit calibration mode ($491.52$~Mbps encapsulated), raw dumps are buffered onboard in non-volatile mass memory for multi-pass scheduled offload or compressed at $\ge 3.3{:}1$ ($\le 149$~Mbps).
 \end{itemize}
 
 \subsection{Physical Link Power Budget in dB}
 \label{sec:physical_link_budget}
 
-Per \textbf{AD-02} (DDF Issue~1.0, Section~6.1 and Table~14), every active baseline optical and radio-frequency communication link must close with a positive physical link margin:
+Per \textbf{AD-02} (DDF Issue~1.0, Section~6.1 and Table~15), every active baseline optical and radio-frequency communication link must close with a positive physical link margin:
 \begin{itemize}
     \item \textbf{Optical Inter-Satellite Links (\abbr{OISL}):} Minimum link margin $\ge 3.0$~dB at a Bit Error Rate $\text{BER} \le 10^{-9}$.
     \item \textbf{Space-to-Ground Radio-Frequency Links (\abbr{RF}):} Minimum link margin $\ge 3.0$~dB including an explicit $\ge 3.0$~dB rain fade margin at $99.9\%$ link availability (\texttt{SSEG-REQ-ISL-002}, \texttt{IF-EXT-01}).
 \end{itemize}
-In accordance with the EWAS system architecture baseline, all communication between satellites and the Ground Segment is conducted exclusively over all-weather \abbr{RF} links; optical ground downlinks and geostationary cross-links (GEO$\leftrightarrow$GEO) do not exist in the baseline and are excluded.
+In accordance with the EWAS system architecture baseline, all communication between satellites and the Ground Segment is conducted exclusively over all-weather \abbr{RF} links; optical ground downlinks and geostationary cross-links (GEO$\leftrightarrow$GEO) do not exist in the baseline and are excluded. This section sizes the four high-rate mission and backbone links; S-band \abbr{TT\&C} links (including quasi-isotropic acquisition antennas) are sized separately in Section~\ref{sec:sband_ttc_budget}.
 
 \subsubsection{Link Power and Propagation Formulations}
 
@@ -489,11 +522,11 @@ The Free-Space Path Loss (\abbr{FSPL}) over transmission slant range $d$ is:
 \end{equation}
 Evaluating Eq.~\eqref{eq:free_space_path_loss} for the governing maximum operational slant ranges:
 \begin{itemize}
-    \item \textbf{LEO--LEO Maximum Slant Range ($d = 6{,}500$~km, \texttt{R-033}):}
+    \item \textbf{LEO--LEO Maximum Slant Range ($d = 6{,}500$~km, \texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}):}
     \begin{equation}
         \text{FSPL}_{\text{LEO-LEO}} = 20\log_{10}\left(\frac{4\pi \times 6.50 \times 10^6~\text{m}}{1.55 \times 10^{-6}~\text{m}}\right) = 20\log_{10}(5.2698 \times 10^{13}) = 274.44~\text{dB}
     \end{equation}
-    \item \textbf{LEO--GEO Maximum Slant Range ($d = 45{,}000$~km, \texttt{R-033}):}
+    \item \textbf{LEO--GEO Maximum Slant Range ($d = 45{,}000$~km, \texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}):}
     \begin{equation}
         \text{FSPL}_{\text{LEO-GEO}} = 20\log_{10}\left(\frac{4\pi \times 4.50 \times 10^7~\text{m}}{1.55 \times 10^{-6}~\text{m}}\right) = 20\log_{10}(3.6483 \times 10^{14}) = 291.24~\text{dB}
     \end{equation}
@@ -503,7 +536,7 @@ Evaluating Eq.~\eqref{eq:free_space_path_loss} for the governing maximum operati
     \end{equation}
 \end{itemize}
 
-Received optical power $P_{\text{RX}}$ incorporates transmitter power $P_{\text{TX}}$, antenna gains $G_{\text{TX}}$ and $G_{\text{RX}}$, free-space path loss, pointing jitter loss $L_{\text{point}}$ (incorporating fine-pointing tracking error $< 1.5~\mu\mathrm{rad}$, \texttt{R-024}), and internal optical transmission loss $L_{\text{opt}}$:
+Received optical power $P_{\text{RX}}$ incorporates transmitter power $P_{\text{TX}}$, antenna gains $G_{\text{TX}}$ and $G_{\text{RX}}$, free-space path loss, pointing jitter loss $L_{\text{point}}$ (incorporating fine-pointing tracking error $< 1.5~\mu\mathrm{rad}$ per \texttt{SSEG-REQ-ISL-001} / \textbf{AD-02}), and internal optical transmission loss $L_{\text{opt}}$:
 \begin{equation}
     P_{\text{RX}}~[\text{dBm}] = P_{\text{TX}}~[\text{dBm}] + G_{\text{TX}}~[\text{dBi}] + G_{\text{RX}}~[\text{dBi}] - \text{FSPL}~[\text{dB}] - L_{\text{point}}~[\text{dB}] - L_{\text{opt}}~[\text{dB}]
     \label{eq:prx_optical_calc}
@@ -515,9 +548,9 @@ The required receiver sensitivity $P_{\text{sens}}$ at $\text{BER} \le 10^{-9}$ 
 For $R = 500$~Mbps, $P_{\text{sens}} = 120 \times (1.282 \times 10^{-19}) \times (5.0 \times 10^8) = 7.69 \times 10^{-9}$~W ($-51.14$~dBm).
 For $R = 1.5$~Gbps, $P_{\text{sens}} = 120 \times (1.282 \times 10^{-19}) \times (1.5 \times 10^9) = 2.31 \times 10^{-8}$~W ($-46.37$~dBm).
 
-For the space-to-ground Ka-band \abbr{RF} link, the carrier-to-noise spectral density $C/N_0$ at the ground station receiver is:
+For the space-to-ground Ka-band \abbr{RF} link, the carrier-to-noise spectral density $C/N_0$ at the ground station receiver (including receiver implementation loss $L_{\text{RX}}$) is:
 \begin{equation}
-    C/N_0 = \text{EIRP} - \text{FSPL} - L_{\text{atm}} - L_{\text{rain}} - L_{\text{point}} + \left(\frac{G}{T}\right)_{\text{gnd}} - k_{\text{B}}
+    C/N_0 = \text{EIRP} - \text{FSPL} - L_{\text{atm}} - L_{\text{rain}} - L_{\text{point}} - L_{\text{RX}} + \left(\frac{G}{T}\right)_{\text{gnd}} - k_{\text{B}}
 \end{equation}
 where $k_{\text{B}} = -228.60$~dBW/(Hz$\cdot$K). The required $C/N_0$ for transmission rate $R$ with required $(E_b/N_0)_{\text{req}} = 6.0$~dB (CCSDS LDPC rate 3/4 with implementation margin) is:
 \begin{equation}
@@ -526,11 +559,10 @@ where $k_{\text{B}} = -228.60$~dBW/(Hz$\cdot$K). The required $C/N_0$ for transm
 
 \subsubsection{Physical Link Budget Derivations and Margins}
 
-Table~\ref{tab:physical_link_budget} presents the line-by-line parameter derivation and resulting link margins across all four active baseline links. Every active link closes with a verified margin $\ge 3.0$~dB.
+Table~\ref{tab:physical_link_budget} presents the line-by-line parameter derivation and resulting link margins across all four active mission and backbone links. Every active link closes with a verified margin $\ge 3.0$~dB.
 
 \begin{table}[H]
 \centering
-\label{tab:physical_link_budget}
 \vspace{0.25em}
 {\scriptsize
 \setlength{\tabcolsep}{3pt}%
@@ -556,13 +588,121 @@ Table~\ref{tab:physical_link_budget} presents the line-by-line parameter derivat
     \textbf{RX Optical / Implementation Loss} & $-1.0$~dB & $-1.0$~dB & $-1.0$~dB & $-1.5$~dB \\ \hline
     \textbf{Received Power ($P_{\text{RX}}$)} & $-37.2$~dBm & $-39.8$~dBm & $-39.8$~dBm & $-101.1$~dBW \\ \hline
     \textbf{Receiver Noise Temp.\ / $G/T$} & N/A & N/A & N/A & $T_{\text{sys}} = 250$~K / $+39.8$~dB/K \\ \hline
-    \textbf{Received SNR / $C/N_0$} & Photon detection & Photon detection & Photon detection & $105.0$~dB$\cdot$Hz \\ \hline
+    \textbf{Received SNR / $C/N_0$} & Photon detection & Photon detection & Photon detection & $103.5$~dB$\cdot$Hz \\ \hline
     \textbf{Required Sensitivity / $(C/N_0)_{\text{req}}$} & $-51.1$~dBm & $-46.4$~dBm & $-78.2$~dBm & $87.8$~dB$\cdot$Hz ($150$~Mbps) \\ \hline
     \textbf{Bit Error Rate Target (BER)} & $\le 10^{-9}$ & $\le 10^{-9}$ & $\le 10^{-9}$ & $\le 10^{-9}$ (LDPC 3/4) \\ \hline
     \rowcolor{TableRowLightBlue}
-    \textbf{Resulting Link Margin} & \textbf{$+$13.9~dB} & \textbf{$+$6.6~dB} & \textbf{$+$38.4~dB} & \textbf{$+$17.2~dB} \\ \hline
+    \textbf{Resulting Link Margin} & \textbf{$+$13.9~dB} & \textbf{$+$6.6~dB} & \textbf{$+$38.4~dB} & \textbf{$+$15.7~dB} \\ \hline
     \rowcolor{white}
     \textbf{Requirement Compliance} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} \\ \hline
 \end{tabularx}}
 \caption{Space Segment Physical Link Power Budget (dB) Summary}
+\label{tab:physical_link_budget}
+\end{table}
+
+\subsection{S-Band TT\&C Link Budget (LEOP, Safe Mode, and Nominal Passes)}
+\label{sec:sband_ttc_budget}
+
+To substantiate the quasi-isotropic S-band antenna configuration justified in Section~\ref{sec:physical_arch} (dual opposite-face patch antennas with a $-3.0$~dBi spherical gain floor) and the 8--12~min LEO / near-continuous GEO ground contact regime defined in Section~\ref{sec:constraints_operation}, Table~\ref{tab:sband_ttc_budget} verifies worst-case $5^\circ$-elevation S-band link closure for both \texttt{SATL} ($d = 3{,}290$~km) and \texttt{SATG} ($d = 41{,}120$~km). All links operate at $f_{\text{DL}} = 2.25$~GHz ($\lambda = 0.1332$~m) for downlink telemetry and $f_{\text{UL}} = 2.07$~GHz for telecommand uplink, using CCSDS rate-$1/2$ convolutional/LDPC coding with $(E_b/N_0)_{\text{req}} = 6.0$~dB at $\text{BER} \le 10^{-6}$ (including implementation margin).
+
+\begin{table}[H]
+\centering
+\vspace{0.25em}
+{\scriptsize
+\setlength{\tabcolsep}{3pt}%
+\renewcommand{\arraystretch}{1.12}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Parameter / Term} & \thead{SATL Omni DL} & \thead{SATG Omni DL} & \thead{SATL Omni UL} & \thead{SATG Omni UL} \\ \hline
+    \textbf{Carrier Frequency / Direction} & 2.25~GHz ($\text{SATL}\rightarrow\text{Gnd}$) & 2.25~GHz ($\text{SATG}\rightarrow\text{Gnd}$) & 2.07~GHz ($\text{Gnd}\rightarrow\text{SATL}$) & 2.07~GHz ($\text{Gnd}\rightarrow\text{SATG}$) \\ \hline
+    \textbf{Data Rate ($R$)} & 64.0~kbps (Safe/LEOP) & 64.0~kbps (Safe/LEOP) & 4.0~kbps (TC) & 4.0~kbps (TC) \\ \hline
+    \textbf{Max Slant Range ($5^\circ$ elev.)} & 3,290~km & 41,120~km & 3,290~km & 41,120~km \\ \hline
+    \textbf{TX Power ($P_{\text{TX}}$)} & $+6.0$~dBW (4.0~W) & $+13.0$~dBW (20.0~W) & $+23.0$~dBW (200~W) & $+23.0$~dBW (200~W) \\ \hline
+    \textbf{TX Antenna Gain / Feed Loss} & $-3.0$~dBi / $-1.5$~dB & $-3.0$~dBi / $-1.5$~dB & $+39.0$~dBi / $-2.0$~dB & $+39.0$~dBi / $-2.0$~dB \\ \hline
+    \textbf{Transmitter EIRP} & $+1.5$~dBW & $+8.5$~dBW & $+60.0$~dBW & $+60.0$~dBW \\ \hline
+    \textbf{Free-Space Path Loss (FSPL)} & $-169.8$~dB & $-191.8$~dB & $-169.1$~dB & $-191.1$~dB \\ \hline
+    \textbf{Atm., Rain \& Pol.\ Loss} & $-2.0$~dB & $-2.0$~dB & $-2.0$~dB & $-2.0$~dB \\ \hline
+    \textbf{RX Implementation Loss ($L_{\text{RX}}$)} & $-1.5$~dB & $-1.5$~dB & $-1.5$~dB & $-1.5$~dB \\ \hline
+    \textbf{Receiver $G/T$} & $+16.6$~dB/K ($5$~m dish) & $+25.0$~dB/K ($12$~m dish) & $-30.8$~dB/K ($600$~K) & $-30.8$~dB/K ($600$~K) \\ \hline
+    \textbf{Received $C/N_0$} & $73.4$~dB$\cdot$Hz & $66.8$~dB$\cdot$Hz & $85.2$~dB$\cdot$Hz & $63.2$~dB$\cdot$Hz \\ \hline
+    \textbf{Required $(C/N_0)_{\text{req}}$} & $54.1$~dB$\cdot$Hz & $54.1$~dB$\cdot$Hz & $42.0$~dB$\cdot$Hz & $42.0$~dB$\cdot$Hz \\ \hline
+    \rowcolor{TableRowLightBlue}
+    \textbf{Resulting Link Margin} & \textbf{$+$19.3~dB} & \textbf{$+$12.7~dB} & \textbf{$+$43.2~dB} & \textbf{$+$21.2~dB} \\ \hline
+    \rowcolor{white}
+    \textbf{Compliance (\texttt{ISL-002})} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} & \textbf{Pass ($\ge 3.0$~dB)} \\ \hline
+\end{tabularx}}
+\caption{S-Band TT\&C Link Budget for Quasi-Isotropic ($-3$~dBi) Acquisition and Safe Mode}
+\label{tab:sband_ttc_budget}
+\end{table}
+
+Even under uncontrolled post-separation tumbling using the $-3.0$~dBi omni antenna floor, both \texttt{SATL} and \texttt{SATG} close S-band telemetry and telecommand links with $\ge 12.7$~dB downlink margin and $\ge 21.2$~dB uplink margin, supporting nominal 8--12~min \texttt{SATL} passes (delivering $> 30$~Mbit per pass at 64~kbps, or $> 120$~Mbit at 256~kbps once nadir-stabilized) and uninterrupted \texttt{SATG} command access.
+
+\subsection{Radiometric SNR and False-Alarm Rate (FAR) Budget}
+\label{sec:radiometric_far_budget}
+
+In compliance with \texttt{SSEG-REQ-PERF-001} ($P_d > 95\%$, \texttt{R-010}) and \texttt{SSEG-REQ-PERF-003} (false-alarm budget referenced in \textbf{AD-01}), Table~\ref{tab:radiometric_far_budget} establishes the Space Segment radiometric detection Signal-to-Noise Ratio (\abbr{SNR}) and multi-stage False-Alarm Rate (\abbr{FAR}) budget across the \abbr{SWIR} ($2.65\text{--}2.85~\mu\mathrm{m}$) and \abbr{MWIR} ($4.15\text{--}4.45~\mu\mathrm{m}$) channels.
+
+For a boost-phase missile plume with minimum in-band radiant intensity $I_{\text{plume}} = 5.0 \times 10^4~\text{W/sr}$ above cloud tops ($\tau_{\text{atm}} = 0.60$) observed from \texttt{SATG} at $R = 40{,}000~\text{km}$, the incident irradiance at the telescope aperture is:
+\begin{equation}
+    E_{\text{sig}} = \frac{\tau_{\text{atm}}\, I_{\text{plume}}}{R^2} = \frac{0.60 \times 5.0 \times 10^4}{1.60 \times 10^{15}} = 1.88 \times 10^{-11}~\text{W/m}^2
+\end{equation}
+With a cooled ($77.0$~K) $\mathrm{HgCdTe}$ \abbr{WFOV} payload achieving a background-limited Noise Equivalent Irradiance $\text{NEI} \le 1.50 \times 10^{-12}~\text{W/m}^2$, single-frame detection SNR is $\text{SNR} = E_{\text{sig}}/\text{NEI} = 12.5$ ($21.9$~dB electrical), comfortably exceeding the $\text{SNR}_{\text{req}} \ge 6.5$ threshold required for $P_d > 95\%$ at single-pixel $P_{\text{fa}} \le 10^{-6}$ (and rising to $\text{SNR} > 200$ at \texttt{SATL} $1{,}000\text{--}2{,}400$~km tracking ranges).
+
+\begin{table}[H]
+\centering
+\vspace{0.25em}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Radiometric / FAR Parameter} & \thead{SATG WFOV ($35{,}786$~km)} & \thead{SATL NFOV ($1{,}000$~km)} & \thead{Requirement / Discrimination Basis} \\ \hline
+    \textbf{Spectral Bands (\abbr{SWIR}/\abbr{MWIR})} & $2.65$--$2.85$ / $4.15$--$4.45~\mu\mathrm{m}$ & $2.65$--$2.85$ / $4.15$--$4.45~\mu\mathrm{m}$ & \texttt{SSEG-REQ-ALLOC-001} (\texttt{R-020}) \\ \hline
+    \textbf{Sensor NEI / NEDT ($77$~K FPA)} & $\text{NEI} \le 1.5 \times 10^{-12}~\text{W/m}^2$ & $\text{NETD} \le 25~\text{mK}$ & Cryogenic FPA + dark current control \\ \hline
+    \textbf{Min.\ Target Plume SNR (Boost)} & $\ge 12.5$ ($\text{req.} \ge 6.5$, $+5.7$~dB margin) & $\ge 200$ ($1{,}000$--$2{,}400$~km) & $P_d > 95\%$ (\texttt{SSEG-REQ-PERF-001}, \texttt{R-010}) \\ \hline
+    \textbf{Stage 1: Proton Despiking} & Rejects $> 99.5\%$ SAA/SEP spikes & Rejects $> 99.5\%$ SAA spikes & Temporal frame-to-frame check (\texttt{R-019}) \\ \hline
+    \textbf{Stage 2: Two-Colour Ratioing} & $I_{\text{SWIR}}/I_{\text{MWIR}}$ ($1{,}800$--$3{,}000$~K) & $I_{\text{SWIR}}/I_{\text{MWIR}}$ ($1{,}800$--$3{,}000$~K) & Separates solar glint ($5{,}800$~K) \& fires ($900$~K) \\ \hline
+    \textbf{Stage 3: Kinematic Track Gate} & 3-of-5 frame M-of-N association & 3D stereo residual gating & Rejects static/slow clutter (\texttt{R-022}) \\ \hline
+    \rowcolor{TableRowLightBlue}
+    \textbf{Allocated Segment FAR} & \textbf{$\le 10^{-2}$ false reports / day} & \textbf{$< 1$ false stereo track / yr} & \textbf{Compliant with \texttt{SSEG-REQ-PERF-003}} \\ \hline
+\end{tabularx}}
+\caption{Space Segment Radiometric SNR and Multi-Stage False-Alarm Rate (FAR) Budget}
+\label{tab:radiometric_far_budget}
+\end{table}
+
+\subsection{Pointing, Attitude Knowledge Error (AKE), and Jitter Budget}
+\label{sec:pointing_ake_budget}
+
+To satisfy the agile optical \abbr{LOS} lock-on ($< 5.0$~s) and pointing stability ($< 2.0~\text{arcsec/s} \approx 9.7~\mu\text{rad/s}$ RMS) requirements of \texttt{R-024} / \texttt{SSEG-REQ-ALLOC-002}, as well as the $< 1.5~\mu\text{rad}$ laser \abbr{OISL} pointing budget (\texttt{SSEG-REQ-ISL-001}, \textbf{AD-02}), Table~\ref{tab:pointing_ake_budget} consolidates the Space Segment pointing, knowledge, and micro-vibration error allocation.
+
+\begin{table}[H]
+\centering
+\vspace{0.25em}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Pointing / Timing Parameter} & \thead{SATL Allocation} & \thead{SATG Allocation} & \thead{Verification / Control Mechanism} \\ \hline
+    \textbf{NFOV Lock-On Time (Mode N2)} & $< 5.0$~s (gimbal $\ge 15^\circ$/s $+$ FSM) & N/A (\abbr{WFOV} staring) & Dynamic bench + HIL (\texttt{R-024}) \\ \hline
+    \textbf{Bus Attitude Excursion (Slewing)} & $< 0.05^\circ$ (non-perturbing) & $\le 0.02^\circ$ nadir hold & Reaction-wheel feed-forward \\ \hline
+    \textbf{Optical LOS Stability / Jitter} & $\le 7.5~\mu\text{rad/s}$ RSS ($< 9.7~\mu\text{rad/s}$ cap) & $\le 5.0~\mu\text{rad/s}$ RSS & Isolator ($< 15$~Hz) $+$ FSM ($\ge 200$~Hz) \\ \hline
+    \textbf{\quad --- RW \& Cryocooler Residual} & $\le 4.5~\mu\text{rad/s}$ ($< 0.05$~N cradle) & $\le 3.5~\mu\text{rad/s}$ & Dual-piston balancer $+$ elastomer mounts \\ \hline
+    \textbf{\quad --- Gimbal / FSM Tracking Error} & $\le 6.0~\mu\text{rad/s}$ & N/A (fixed staring) & High-bandwidth piezo FSM closed loop \\ \hline
+    \textbf{Attitude Knowledge Error (AKE)} & $\le 10$--$15~\mu\text{rad}$ ($1\sigma$) & $\le 20.0~\mu\text{rad}$ ($1\sigma$) & Optical-bench dual star trackers $+$ FOG \\ \hline
+    \textbf{GNSS Time Synchronization} & $< 50~\mu\text{s}$ UTC & $< 50~\mu\text{s}$ UTC & Onboard GNSS PPS + disciplined OCXO \\ \hline
+    \textbf{OISL Beam Pointing Error} & $< 1.5~\mu\text{rad}$ ($+2.5$ to $2.8$~dB loss cap) & $< 1.5~\mu\text{rad}$ & Fine-steering periscope beacon loop \\ \hline
+\end{tabularx}}
+\caption{Space Segment Pointing, Attitude Knowledge (AKE), and Micro-Vibration Jitter Budget}
+\label{tab:pointing_ake_budget}
 \end{table}

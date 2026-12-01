@@ -14,10 +14,10 @@ In accordance with \abbr{ECSS}-E-ST-10-02C Annex~K Clause~\textless8\textgreater
 \subsection{Space Segment Requirements Status Log}
 \label{sec:req_status_log_section}
 
-The requirements baseline for \texttt{CI-03} comprises 39 normative requirements across 9 functional and technical categories. In Table~\ref{tab:req_status_log}, the baseline is partitioned into two distinct verification categories:
+The requirements baseline for \texttt{CI-03} comprises 39 normative requirements across 9 functional and technical categories. In Table~\ref{tab:req_status_log}, the baseline is partitioned into two verification categories:
 \begin{enumerate}
-    \item \textbf{Category 1: Requirements Justified Analytically within this DDJF (16 Requirements):} Requirements where architectural design review, astrodynamic modelling, radiometric SNR derivation, or technical budget allocations (mass, power, stiffness, $\Delta v$, radiation, latency, and bandwidth) provide complete Phase~A/B design justification.
-    \item \textbf{Category 2: Requirements Tracked in the Verification Control Document (23 Requirements):} Requirements requiring empirical qualification testing (environmental campaigns, vibration, TVAC, shock, EMC), hardware-in-the-loop (HIL) functional test bench execution, physical inspection, or in-orbit commissioning. These requirements remain open during Phase~A/B and are actively tracked to close-out in \textbf{AD-05} (\texttt{EWAS-HSB-VCD-01}).
+    \item \textbf{Category 1: Requirements Justified Analytically within this DDJF (16 Requirements):} Requirements for which architectural design review, astrodynamic modelling, radiometric SNR derivation, or technical budget allocations (mass, power, stiffness, $\Delta v$, radiation, latency, and bandwidth) provide Phase~A/B design justification. Where the normative \textbf{AD-01} verification method also includes hardware/system Test (\texttt{T}) or Inspection (\texttt{I}) (5 requirements: \texttt{PERF-002}, \texttt{ALLOC-005}, \texttt{ISL-001}, \texttt{ENV-001}, \texttt{IF-002}), empirical test/inspection close-out remains tracked in \textbf{AD-05} (\texttt{EWAS-HSB-VCD-01}).
+    \item \textbf{Category 2: Requirements Open and Tracked in the Verification Control Document (23 Requirements):} Requirements requiring empirical qualification testing (environmental campaigns, vibration, TVAC, shock, EMC), hardware-in-the-loop (HIL) functional test bench execution, physical inspection, or in-orbit commissioning. These requirements remain open during Phase~A/B and are actively tracked to close-out in \textbf{AD-05} (\texttt{EWAS-HSB-VCD-01}).
 \end{enumerate}
 
 {\scriptsize
@@ -25,110 +25,114 @@ The requirements baseline for \texttt{CI-03} comprises 39 normative requirements
 \renewcommand{\arraystretch}{1.12}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{5.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|}
 \caption{Space Segment Requirements Verification Status Log --- All 39 Level-2 TRS Requirements}
 \label{tab:req_status_log} \\
 \hline
 \rowcolor{TableHeaderBlue}
 \thead{Requirement ID} & \thead{Requirement Title \& Method} & \thead{Justification Rationale / Planned VCD Evidence} & \thead{Status} \\ \hline
 \endfirsthead
-\multicolumn{4}{l}{\cellcolor{white}\footnotesize\textit{Table~\ref{tab:req_status_log} (continued): Space Segment Requirements Verification Status Log}} \\[0.3ex]
+
+\multicolumn{4}{@{}l}{\footnotesize\textit{Table~\ref{tab:req_status_log} (continued): Space Segment Requirements Verification Status Log}} \\[0.3ex]
 \hline
 \rowcolor{TableHeaderBlue}
 \thead{Requirement ID} & \thead{Requirement Title \& Method} & \thead{Justification Rationale / Planned VCD Evidence} & \thead{Status} \\ \hline
 \endhead
+
 \hline
 \endfoot
+
 \hline
 \endlastfoot
 
 % =============================================================================
 % CATEGORY 1: REQUIREMENTS JUSTIFIED ANALYTICALLY WITHIN THIS DDJF
 % =============================================================================
-\multicolumn{4}{|l|}{\cellcolor{TableHeaderBlue}\textcolor{white}{\textbf{Category 1: Requirements Justified Analytically within this DDJF (16 Requirements)}}} \\ \hline
+\multicolumn{4}{|>{\raggedright\arraybackslash}p{\dimexpr 14.90cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\cellcolor{TableHeaderBlue}\textcolor{white}{\textbf{Category 1: Requirements Justified Analytically within this DDJF (16 Requirements)}}} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-FUN-001}} & Non-Offensive Civil-Protection Operation \newline [\texttt{R}] & Strictly non-offensive civil-protection warning chain. Fire-control and weapon guidance functions excluded by design. (Sec.~\ref{sec:introduction}, \ref{sec:ddjf_synthesis}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-FUN-001}} & Non-Offensive Civil-Protection Operation \newline [\texttt{R}] & Strictly non-offensive civil-protection warning chain. Fire-control and weapon guidance functions excluded by design. (Sec.~\ref{sec:introduction}, \ref{sec:ddjf_synthesis}) & Justified in DDJF (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-FUN-002}} & Scope Exclusion of Yield and Damage Assessment \newline [\texttt{R}] & Warhead yield estimation and battle damage assessment algorithms excluded from onboard FSW and data product scope. (Sec.~\ref{sec:ddjf_synthesis}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-FUN-002}} & Scope Exclusion of Yield and Damage Assessment \newline [\texttt{R}] & Warhead yield estimation and battle damage assessment algorithms excluded from onboard FSW and data product scope. (Sec.~\ref{sec:ddjf_synthesis}) & Justified in DDJF (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-FUN-004}} & Baltic Region and Threat Surveillance \newline [\texttt{A}] & Constellation orbital geometry provides continuous coverage over Baltic Sea ($53^\circ\text{--}66^\circ\text{N}$) and extra-regional corridors ($>60^\circ\text{N}$). (Sec.~\ref{sec:functional_arch}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-FUN-004}} & Baltic Region and Extra-Regional Threat Surveillance \newline [\texttt{A}] & Constellation orbital geometry provides continuous coverage over Baltic Sea ($53^\circ\text{--}66^\circ\text{N}$) and extra-regional corridors ($>60^\circ\text{N}$). (Sec.~\ref{sec:functional_arch}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-MIS-001}} & Hybrid Constellation Architecture \newline [\texttt{A, R}] & Dual-tier hybrid constellation justified: 6 GEO detection nodes at 35,786~km ($60^\circ$ spacing) + 72 LEO tracking nodes at 1,000~km circular orbit. (Sec.~\ref{sec:design_description}, \ref{sec:functional_arch}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-MIS-001}} & Hybrid Constellation Architecture \newline [\texttt{A, R}] & Dual-tier hybrid constellation justified: 6 GEO detection nodes at 35,786~km ($60^\circ$ spacing) + 72 LEO tracking nodes at 1,000~km circular orbit. (Sec.~\ref{sec:design_description}, \ref{sec:functional_arch}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-MIS-002}} & Continuous 24/7 Surveillance Coverage \newline [\texttt{A}] & Geometric analysis validates zero temporal or spatial coverage gaps over monitored zones; 2--3 GEO and 5--7 LEO nodes simultaneously visible. (Sec.~\ref{sec:functional_arch}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-MIS-002}} & Continuous 24/7 Surveillance Coverage \newline [\texttt{A}] & Geometric analysis validates zero temporal or spatial coverage gaps over monitored zones; 2--3 GEO and 5--7 LEO nodes simultaneously visible. (Sec.~\ref{sec:functional_arch}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-MIS-003}} & Boost-Phase Detection Coverage \newline [\texttt{A}] & Continuous GEO staring observation geometry augmented by high-latitude LEO nodes covers ascending trajectories above cloud tops ($>15\text{ km}$). (Sec.~\ref{sec:functional_arch}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-MIS-003}} & Boost-Phase Detection Coverage \newline [\texttt{A}] & Continuous GEO staring observation geometry augmented by high-latitude LEO nodes covers ascending trajectories above cloud tops ($>15\text{ km}$). (Sec.~\ref{sec:functional_arch}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-MIS-004}} & Multi-Satellite Stereoscopic Geometry \newline [\texttt{A}] & Walker Delta $72/8/1$ ($80^\circ$ incl., $\Delta u_{\text{inter}} = 22.5^\circ$) guarantees $\ge 2$ LEO satellites with stereoscopic convergence $\beta \in [30^\circ, 120^\circ]$. (Sec.~\ref{sec:design_description}, \ref{sec:functional_arch}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-MIS-004}} & Multi-Satellite Stereoscopic Tracking Geometry \newline [\texttt{A}] & Modified Walker Delta $72/8$ ($80^\circ$ incl., $\Delta u_{\text{inter}} = 22.5^\circ$) guarantees $\ge 2$ LEO satellites with stereoscopic convergence $\beta \in [30^\circ, 120^\circ]$. (Sec.~\ref{sec:design_description}, \ref{sec:functional_arch}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-MIS-005}} & Constellation Maintenance Deconfliction \newline [\texttt{A, R}] & Orbit maintenance and CAM burns staggered (max 1 node offline per theatre); $\ge 5$ operational LEO nodes preserved over Baltic at all times. (Sec.~\ref{sec:functional_arch}, \ref{sec:constraints}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-MIS-005}} & Constellation Maintenance Deconfliction \newline [\texttt{A, R}] & Orbit maintenance and CAM burns staggered (max 1 node offline per theatre); $\ge 5$ operational LEO nodes preserved over Baltic at all times. (Sec.~\ref{sec:functional_arch}, \ref{sec:constraints}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-PERF-002}} & Warning Latency Contribution \newline [\texttt{T, A}] & Space Segment latency allocation $\le 40\text{--}45\text{ s}$ analytically justified across Steps 1--3 within the $\le 60.0\text{ s}$ system budget. (Sec.~\ref{sec:design_description}, \ref{sec:budgets_margins}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-PERF-002}} & End-to-End Warning Latency Contribution \newline [\texttt{T, A}] & Space Segment latency allocation $\le 40\text{--}45\text{ s}$ analytically justified across Steps 1--3 within $\le 60.0\text{ s}$ budget; HIL/end-to-end test open in \textbf{AD-05} (\texttt{TP-PERF-002}). (Sec.~\ref{sec:design_description}, \ref{sec:budgets_margins}) & Phase~A/B Anal. Complete; Test Open (\textbf{AD-05}) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ALLOC-005}} & Technical Budget \& Dispenser Envelope \newline [\texttt{A, T}] & Flight system mass ($\le 290\text{ kg}$ LEO / $\le 3{,}100\text{ kg}$ GEO), power, $\Delta v$, stiffness, and 9-satellite dispenser stack ($\le 2{,}800\text{ kg}$) close with margin. (Sec.~\ref{sec:budgets_margins}, \ref{sec:constraints}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-ALLOC-005}} & Flight System Technical Budget and Dispenser Envelope Allocation \newline [\texttt{T, A}] & Flight system mass ($\le 290\text{ kg}$ LEO / $\le 3{,}100\text{ kg}$ GEO), power, $\Delta v$, stiffness, and 9-satellite dispenser stack ($\le 2{,}800\text{ kg}$) close with margin; physical tests open in \textbf{AD-05} (\texttt{TP-ALLOC-005}). (Sec.~\ref{sec:budgets_margins}, \ref{sec:constraints}) & Phase~A/B Anal. Complete; Test Open (\textbf{AD-05}) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ISL-001}} & Mandatory OISL Network \newline [\texttt{A, T}] & End-to-end bandwidth sizing ($\ge 500\text{ Mbps}$ LEO mesh, $\ge 1.5\text{--}2.0\text{ Gbps}$ GEO trunks) justified with $\ge 205\%$ margin in nominal 8-bit tracking mode. (Sec.~\ref{sec:budgets_margins}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-ISL-001}} & Mandatory Optical Inter-Satellite Link Network \newline [\texttt{T, A}] & End-to-end bandwidth sizing ($\ge 500\text{ Mbps}$ LEO mesh, $\ge 1.5\text{--}2.0\text{ Gbps}$ GEO trunks) justified with $\ge 205\%$ margin; OISL hardware test open in \textbf{AD-05} (\texttt{TP-ISL-001}). (Sec.~\ref{sec:budgets_margins}) & Phase~A/B Anal. Complete; Test Open (\textbf{AD-05}) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ENV-001}} & Orbital Environment Survivability \newline [\texttt{A, T}] & Radiation dose analysis (1,000~km LEO: $\le 10\text{--}15\text{ krad}$; GEO: $\le 20\text{--}25\text{ krad}$ internal with $2\times$ RDM) validates Careful COTS / QML-V approach. (Sec.~\ref{sec:functional_arch}, \ref{sec:budgets_margins}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-ENV-001}} & Orbital Environment Survivability \newline [\texttt{T, A}] & Radiation dose analysis (1,000~km LEO: $\le 10\text{--}15\text{ krad}$; GEO: $\le 20\text{--}25\text{ krad}$ internal with $2\times$ RDM) validates Careful COTS / QML-V approach; environmental tests open in \textbf{AD-05} (\texttt{TP-ENV-001}). (Sec.~\ref{sec:functional_arch}, \ref{sec:budgets_margins}) & Phase~A/B Anal. Complete; Test Open (\textbf{AD-05}) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ENV-002}} & Mandatory Active End-of-Life Disposal \newline [\texttt{A}] & Ring-fenced propellant reserve ($\Delta v_{\text{EOL}} \ge 230\text{ m/s}$ for LEO $<5\text{-year}$ demise; $\Delta v_{\text{EOL}} \ge 15\text{ m/s}$ for GEO $+300\text{ km}$ graveyard) analytically sized. (Sec.~\ref{sec:budgets_margins}, \ref{sec:constraints}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-ENV-002}} & Mandatory Active End-of-Life Disposal \newline [\texttt{A, R}] & Ring-fenced propellant reserve ($\Delta v_{\text{EOL}} \ge 230\text{ m/s}$ for LEO $<5\text{-year}$ demise; $\Delta v_{\text{EOL}} \ge 15\text{ m/s}$ for GEO $+300\text{ km}$ graveyard) analytically sized. (Sec.~\ref{sec:budgets_margins}, \ref{sec:constraints}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-OPS-001}} & Operational Design Lifetimes \newline [\texttt{A}] & Mission duration sizing ($\ge 7\text{ yr}$ LEO, $\ge 15\text{ yr}$ GEO) justified across cumulative radiation fluence, battery cycle DoD, and $\Delta v$ budgets. (Sec.~\ref{sec:functional_arch}, \ref{sec:budgets_margins}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-OPS-001}} & Operational Design Lifetimes \newline [\texttt{A, R}] & Mission duration sizing ($\ge 7\text{ yr}$ LEO, $\ge 15\text{ yr}$ GEO) justified across cumulative radiation fluence, battery cycle DoD, and $\Delta v$ budgets. (Sec.~\ref{sec:functional_arch}, \ref{sec:budgets_margins}) & Analysis Complete (Phase~A/B) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-IF-002}} & Launcher and Dispenser Interface \newline [\texttt{T, R}] & 9-satellite dispenser mechanical interface, launch load envelopes ($6\,g$ axial), and stowed fundamental frequencies ($f_{\text{ax}} \ge 35\text{ Hz}$) justified. (Sec.~\ref{sec:physical_arch}, \ref{sec:budgets_margins}, \ref{sec:constraints}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-IF-002}} & Launch Vehicle and Dispenser Interface Compliance (\texttt{IF-EXT-02}) \newline [\texttt{I, T}] & 9-satellite dispenser mechanical interface, launch load envelopes ($6\,g$ axial), and stowed fundamental frequencies ($f_{\text{ax}} \ge 35\text{ Hz}$) justified; inspection/test open in \textbf{AD-05} (\texttt{IP-IF-002; TP-IF-002}). (Sec.~\ref{sec:physical_arch}, \ref{sec:budgets_margins}, \ref{sec:constraints}) & Phase~A/B Justified; Insp./Test Open (\textbf{AD-05}) \\ \hline
 
-\textbf{\texttt{SSEG-REQ-VER-001}} & Constellation \& Radiometric Simulation \newline [\texttt{A, R}] & GMAT orbital coverage model and dual-band radiometric SNR performance verified by analytical and numerical simulation baselines. (Sec.~\ref{sec:functional_arch}) & Justified in DDJF \\ \hline
+\textbf{\texttt{SSEG-REQ-VER-001}} & Multi-Scenario Constellation and Radiometric Simulation \newline [\texttt{A}] & GMAT orbital coverage model and dual-band radiometric SNR performance verified by analytical and numerical simulation baselines. (Sec.~\ref{sec:functional_arch}, \ref{sec:budgets_margins}) & Analysis Complete (Phase~A/B) \\ \hline
 
 % =============================================================================
 % CATEGORY 2: REQUIREMENTS OPEN AND TRACKED IN THE VCD
 % =============================================================================
-\multicolumn{4}{|l|}{\cellcolor{TableHeaderBlue}\textcolor{white}{\textbf{Category 2: Requirements Open and Tracked in the Verification Control Document (23 Requirements)}}} \\ \hline
+\multicolumn{4}{|>{\raggedright\arraybackslash}p{\dimexpr 14.90cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\cellcolor{TableHeaderBlue}\textcolor{white}{\textbf{Category 2: Requirements Open and Tracked in the Verification Control Document (23 Requirements)}}} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-FUN-003}} & Dual-Tier Detection and Tracking Chain \newline [\texttt{T, A}] & Physical execution of detection-to-tracking chain across GEO/LEO assets. Verified via EM flat-sat HIL test and multi-satellite simulation. & Open (\textbf{AD-05}) \newline \texttt{TP-FUN-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-FUN-003}} & Dual-Tier Detection and Stereoscopic Tracking Chain \newline [\texttt{T, A}] & Physical execution of detection-to-tracking chain across GEO/LEO assets. Verified via EM flat-sat HIL test and multi-satellite simulation. & Planned (Phase~C/D) \newline \texttt{TP-FUN-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-FUN-005}} & Onboard Proton Despiking \& Discrimination \newline [\texttt{T, A}] & Detector-level proton spike rejection and dual-band ratioing algorithms. Verified via SAA proton irradiation and FPA test bench. & Open (\textbf{AD-05}) \newline \texttt{TP-FUN-005} \\ \hline
+\textbf{\texttt{SSEG-REQ-FUN-005}} & Onboard Proton Despiking and Plume Discrimination \newline [\texttt{T, A}] & Detector-level proton spike rejection and dual-band ratioing algorithms. Verified via SAA proton irradiation and FPA test bench. & Planned (Phase~C/D) \newline \texttt{TP-FUN-005} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-FUN-006}} & Archival Telemetry and Provenance \newline [\texttt{R, T}] & Downlinked telemetry packet format, UTC time-tagging, and covariance headers. Verified via ground data system interface testing. & Open (\textbf{AD-05}) \newline \texttt{TP-FUN-006} \\ \hline
+\textbf{\texttt{SSEG-REQ-FUN-006}} & Archival Telemetry and Provenance Formatting \newline [\texttt{R, T}] & Downlinked telemetry packet format, UTC time-tagging, and covariance headers. Verified via ground data system interface testing. & Planned (Phase~C/D) \newline \texttt{RV-FUN-006; TP-FUN-006} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-PERF-001}} & Boost Launch Detection Probability \newline [\texttt{T, A}] & Verification of $P_d > 95\%$ under operational background conditions. Verified by cryogenic TVAC radiometric calibration and SNR test. & Open (\textbf{AD-05}) \newline \texttt{TP-PERF-001} \\ \hline
+\textbf{\texttt{SSEG-REQ-PERF-001}} & Boost-Phase Launch Detection Probability \newline [\texttt{T, A}] & Verification of $P_d > 95\%$ under operational background conditions. Verified by cryogenic TVAC radiometric calibration and SNR test. & Planned (Phase~C/D) \newline \texttt{TP-PERF-001} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-PERF-003}} & Onboard False-Alarm Suppression \newline [\texttt{T, A}] & Rejection of glint, fires, and auroral clutter. Verified via synthetic target injection and FSW algorithm qualification testing. & Open (\textbf{AD-05}) \newline \texttt{TP-PERF-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-PERF-003}} & Onboard False-Alarm Suppression \newline [\texttt{T, A}] & Rejection of glint, fires, and auroral clutter against Section~\ref{sec:radiometric_far_budget} FAR budget. Verified via synthetic target injection and FSW qualification testing. & Planned (Phase~C/D) \newline \texttt{TP-PERF-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-PERF-004}} & Space Segment Operational Availability \newline [\texttt{A, T}] & $>99.9\%$ operational availability. Verified via constellation Markov reliability modeling and autonomous FDIR switchover testing. & Open (\textbf{AD-05}) \newline \texttt{AR-PERF-004} \\ \hline
+\textbf{\texttt{SSEG-REQ-PERF-004}} & Space Segment Operational Availability \newline [\texttt{A}] & $>99.9\%$ operational availability. Verified via constellation Markov reliability modeling and FMECA availability analysis. & Planned (Phase~B/C) \newline \texttt{AR-PERF-004} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ALLOC-001}} & Infrared Sensing Payload Allocation \newline [\texttt{T, A}] & Payload optical performance in SWIR ($2.65\text{--}2.85~\mu\mathrm{m}$) and MWIR ($4.15\text{--}4.45~\mu\mathrm{m}$). Verified via QM/PFM calibration. & Open (\textbf{AD-05}) \newline \texttt{TP-ALLOC-001} \\ \hline
+\textbf{\texttt{SSEG-REQ-ALLOC-001}} & Infrared Sensing Payload Allocation \newline [\texttt{T, A}] & Payload optical performance in SWIR ($2.65\text{--}2.85~\mu\mathrm{m}$) and MWIR ($4.15\text{--}4.45~\mu\mathrm{m}$). Verified via QM/PFM calibration. & Planned (Phase~C/D) \newline \texttt{TP-ALLOC-001} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ALLOC-002}} & Independent Optical Payload LOS Lock-On \newline [\texttt{T, A}] & Two-axis gimbal + FSM lock-on in $<5.0\text{ s}$ and stability $<2\text{ arcsec/s}$. Verified via optical dynamic bench and jitter test. & Open (\textbf{AD-05}) \newline \texttt{TP-ALLOC-002} \\ \hline
+\textbf{\texttt{SSEG-REQ-ALLOC-002}} & Independent Optical Payload LOS Lock-On and Pointing Stability Allocation \newline [\texttt{T, A}] & Two-axis gimbal + FSM lock-on in $<5.0\text{ s}$ and stability $<2\text{ arcsec/s}$. Verified via optical dynamic bench and jitter test. & Planned (Phase~C/D) \newline \texttt{TP-ALLOC-002} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ALLOC-003}} & Onboard Filtering \& 3D Trajectory \newline [\texttt{T, A}] & Onboard preliminary 3D trajectory convergence within $\le 18\text{ s}$. Verified via multi-processor HIL simulation with OISL loop. & Open (\textbf{AD-05}) \newline \texttt{TP-ALLOC-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-ALLOC-003}} & Onboard Event Filtering and Stereoscopic 3D Trajectory Computation Allocation \newline [\texttt{T, A}] & Onboard preliminary 3D trajectory convergence within $\le 18\text{ s}$. Verified via multi-processor HIL simulation with OISL loop. & Planned (Phase~C/D) \newline \texttt{TP-ALLOC-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ALLOC-004}} & Stray-Light Mitigation \& Contamination \newline [\texttt{A, T}] & Rejection of off-axis solar/Earth-limb stray light and ISO Class 5 cleanliness. Verified via optical stray-light test and outgassing audit. & Open (\textbf{AD-05}) \newline \texttt{TP-ALLOC-004} \\ \hline
+\textbf{\texttt{SSEG-REQ-ALLOC-004}} & Stray-Light Mitigation and Contamination Clearance Allocation \newline [\texttt{T, A}] & Rejection of off-axis solar/Earth-limb stray light and ISO Class 5 cleanliness. Verified via optical stray-light test and outgassing analysis. & Planned (Phase~C/D) \newline \texttt{TP-ALLOC-004} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ISL-002}} & All-Weather Space-to-Ground RF Links \newline [\texttt{A, T}] & Space-to-ground S/X/Ka RF communication and rain margin. Verified via RF compatibility, link margin, and BER bench test. & Open (\textbf{AD-05}) \newline \texttt{TP-ISL-002} \\ \hline
+\textbf{\texttt{SSEG-REQ-ISL-002}} & All-Weather Space-to-Ground RF Links \newline [\texttt{T, A}] & Space-to-ground S/X/Ka RF communication and rain margin. Verified via RF compatibility, link margin, and BER bench test. & Planned (Phase~C/D) \newline \texttt{TP-ISL-002} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ISL-003}} & End-to-End Cryptographic Security \newline [\texttt{R, T}] & COMSEC hardware encryption and key management on RF and OISL. Verified via security architecture audit and penetration testing. & Open (\textbf{AD-05}) \newline \texttt{RV-ISL-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-ISL-003}} & End-to-End Cryptographic Security and Authentication \newline [\texttt{T, R}] & COMSEC hardware encryption and key management on RF and OISL. Verified via penetration/security testing and architecture review. & Planned (Phase~C/D) \newline \texttt{TP-ISL-003; RV-ISL-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ISL-004}} & Anti-Jamming \& Autonomous Mesh Failover \newline [\texttt{T, A}] & Electronic protection and autonomous OISL rerouting around degraded nodes. Verified via EW mesh network test and FDIR fault injection. & Open (\textbf{AD-05}) \newline \texttt{TP-ISL-004} \\ \hline
+\textbf{\texttt{SSEG-REQ-ISL-004}} & Anti-Jamming Protection and Autonomous Mesh Failover \newline [\texttt{T, A}] & Electronic protection and autonomous OISL rerouting around degraded nodes. Verified via EW mesh network test and FDIR fault injection. & Planned (Phase~C/D) \newline \texttt{TP-ISL-004} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-ENV-003}} & End-of-Life Constellation Passivation \newline [\texttt{R, T}] & Depletion of propellant, battery cell discharge, wheel spin-down. Verified via flight software passivation test and design review. & Open (\textbf{AD-05}) \newline \texttt{RV-ENV-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-ENV-003}} & End-of-Life Constellation Passivation \newline [\texttt{R, T}] & Depletion of propellant, battery cell discharge, wheel spin-down. Verified via design review and flight software passivation test. & Planned (Phase~C/D) \newline \texttt{RV-ENV-003; TP-ENV-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-OPS-002}} & Single-Point Failure \& Safe Mode \newline [\texttt{R, T}] & Autonomous A/B redundancy failover in $<2.0\text{ s}$ and Sun-pointing Safe Mode. Verified via avionics fault-injection testing. & Open (\textbf{AD-05}) \newline \texttt{TP-OPS-002} \\ \hline
+\textbf{\texttt{SSEG-REQ-OPS-002}} & No Single-Point Failure Redundancy and Autonomous Safe Mode \newline [\texttt{T, A}] & Autonomous A/B redundancy failover in $<2.0\text{ s}$ and Sun-pointing Safe Mode. Verified via avionics fault-injection testing and FMECA. & Planned (Phase~C/D) \newline \texttt{TP-OPS-002; AR-OPS-002} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-OPS-003}} & Health Telemetry \& OTA Calibration \newline [\texttt{T, R}] & Non-volatile event buffering and secure over-the-air algorithm patch upload. Verified via FSW upload and memory test. & Open (\textbf{AD-05}) \newline \texttt{TP-OPS-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-OPS-003}} & Health Telemetry, Onboard Event Buffering, and OTA Calibration \newline [\texttt{T, R}] & Non-volatile event buffering and secure over-the-air algorithm patch upload. Verified via FSW upload and memory test. & Planned (Phase~C/D) \newline \texttt{TP-OPS-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-IF-001}} & Space-to-Ground Interface Compliance \newline [\texttt{T, R}] & Spacecraft-to-ground station RF/data interface compatibility. Verified via compatibility testing with Ground Segment emulators. & Open (\textbf{AD-05}) \newline \texttt{TP-IF-001} \\ \hline
+\textbf{\texttt{SSEG-REQ-IF-001}} & Space-to-Ground Interface Compliance (\texttt{IF-EXT-01}) \newline [\texttt{T, I}] & Spacecraft-to-ground station RF/data interface compatibility. Verified via Ground Segment emulator compatibility test and ICD inspection. & Planned (Phase~C/D) \newline \texttt{TP-IF-001; IP-IF-001} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-IF-003}} & Target Plume Radiometric Interface \newline [\texttt{A, T}] & Radiometric dynamic range across solid/liquid boost plumes. Verified via optical calibration against simulated target emission profiles. & Open (\textbf{AD-05}) \newline \texttt{TP-IF-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-IF-003}} & Target Plume Radiometric Interface Compliance (\texttt{IF-EXT-03}) \newline [\texttt{T, A}] & Radiometric dynamic range across solid/liquid boost plumes. Verified via optical calibration against simulated target emission profiles. & Planned (Phase~C/D) \newline \texttt{TP-IF-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-IF-004}} & Space Traffic Management Interface \newline [\texttt{R, A}] & Conjunction Data Message (CDM) processing for CAM and ITU frequency filings. Verified via flight dynamics review and regulatory audit. & Open (\textbf{AD-05}) \newline \texttt{RV-IF-004} \\ \hline
+\textbf{\texttt{SSEG-REQ-IF-004}} & Space Traffic Management and Regulatory Interface (\texttt{IF-EXT-04}) \newline [\texttt{T, R}] & Conjunction Data Message (CDM) ingestion for CAM, ITU frequency filings, and laser safety interlocks. Verified via FSW CDM test and regulatory review. & Planned (Phase~C/D) \newline \texttt{TP-IF-004; RV-IF-004} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-VER-002}} & HIL Testing of Sensing, LOS, OBDH/OISL \newline [\texttt{T}] & Functional verification of payload, ADCS, OBDH, and OISL on EM flat-sat and optical bench. Verified via HIL test campaign execution. & Open (\textbf{AD-05}) \newline \texttt{TP-VER-002} \\ \hline
+\textbf{\texttt{SSEG-REQ-VER-002}} & Hardware-in-the-Loop Testing of Sensing, LOS, and OBDH/OISL \newline [\texttt{T}] & Functional verification of payload, ADCS, OBDH, and OISL on EM flat-sat and optical bench. Verified via HIL test campaign execution. & Planned (Phase~C/D) \newline \texttt{TP-VER-002} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-VER-003}} & Environmental Qualification \& Acceptance \newline [\texttt{T}] & Qualification of lead units (sine, random, acoustic, shock, TVAC, EMC) and batch acceptance of 72 LEO + 6 GEO. Verified via test campaign. & Open (\textbf{AD-05}) \newline \texttt{TP-VER-003} \\ \hline
+\textbf{\texttt{SSEG-REQ-VER-003}} & Environmental Qualification and Batch Acceptance Testing \newline [\texttt{T}] & Qualification of lead units (sine, random, acoustic, shock, TVAC, EMC) and batch acceptance of 72 LEO + 6 GEO. Verified via test campaign. & Planned (Phase~C/D) \newline \texttt{TP-VER-003} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-VER-004}} & End-to-End Operational Validation \newline [\texttt{T}] & On-orbit functional commissioning, constellation phasing, and end-to-end warning validation. Verified via LEOP and commissioning test. & Open (\textbf{AD-05}) \newline \texttt{TP-VER-004} \\ \hline
+\textbf{\texttt{SSEG-REQ-VER-004}} & End-to-End Operational Validation \newline [\texttt{T}] & On-orbit functional commissioning, constellation phasing, and end-to-end warning validation. Verified via LEOP and commissioning test. & Planned (Phase~D/E) \newline \texttt{TP-VER-004} \\ \hline
 
-\textbf{\texttt{SSEG-REQ-VER-005}} & Post-Event Archive Analysis \& Calibration \newline [\texttt{A, R}] & In-orbit radiometric drift compensation and ground archive algorithm feedback. Verified via operational data evaluation. & Open (\textbf{AD-05}) \newline \texttt{AR-VER-005} \\ \hline
+\textbf{\texttt{SSEG-REQ-VER-005}} & Post-Event Archive Analysis and Algorithm Calibration \newline [\texttt{A, T}] & In-orbit radiometric drift compensation and ground archive replay feedback. Verified via operational data analysis and OTA patch test. & Planned (Phase~E) \newline \texttt{AR-VER-005; TP-VER-005} \\ \hline
 
-\multicolumn{4}{|l|}{\cellcolor{TableRowLightBlue}\textbf{Summary: 39 Requirements Total --- 16 Justified Analytically in DDJF, 23 Tracked in VCD}} \\ \hline
-\end{longtable}}
+\multicolumn{4}{|>{\raggedright\arraybackslash}p{\dimexpr 14.90cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\cellcolor{TableRowLightBlue}\textbf{Summary: 39 Requirements Total --- 16 Analytically Justified in DDJF (5 T/I also Open in VCD), 23 Open in VCD}} \\ \hline
+\end{longtable}
+}

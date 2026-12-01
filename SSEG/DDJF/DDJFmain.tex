@@ -25,8 +25,8 @@
 \newcommand{\ProjectName}{EWAS} % <-- Put project name here (remove \{ \})
 \newcommand{\DocTitle}{Space Segment - Design Definition and Justification File}  % <-- Put document title here
 \newcommand{\DocNumber}{EWAS-HSB-SSEG-DDJF-03}         % <-- Put document number here (DOC-NO)
-\newcommand{\DocIssue}{0.1}           % <-- Put issue/version number here (e.g., 1.0)
-\newcommand{\DocDate}{04.11.2026}             % <-- Put issue date here (e.g., 2026-11-04)
+\newcommand{\DocIssue}{0.7}           % <-- Put issue/version number here (e.g., 1.0)
+\newcommand{\DocDate}{30.11.2026}             % <-- Put issue date here (e.g., 2026-11-04)
 \newcommand{\CINumber}{03}       % <-- Put Configuration Item (CI) number here
 
 % =============================================================================
@@ -42,10 +42,10 @@
 % Paragraph settings
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{1.5em}
 
-% Disable section numbering (matching the PDF template) while keeping TOC entries.
-% To enable section numbering (e.g., 1, 1.1), change -1 to 3.
-\setcounter{secnumdepth}{-1}
+% Enable section numbering down to subsubsection level (1, 1.1, 1.1.1).
+\setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
 
 % Section, subsection, and list title styling
@@ -66,8 +66,9 @@
     {\normalfont\normalsize\bfseries\sffamily\color{SubHeadingBlue}}}
 
 % Dotted leaders in the Table of Contents for top-level sections as well
-\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.5em}}
-\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.3em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.3em}{3.2em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{5.5em}{4.1em}}
 
 % Centered blue headings for Table of Contents, List of Tables, and List of Figures
 \renewcommand{\contentsname}{Table of Contents}
@@ -180,10 +181,11 @@
 
 \newpage
 
-%% -----------------------------------------------------------------------------
-%% PAGE 2: DOCUMENT CHANGE RECORD
-%% -----------------------------------------------------------------------------
-%\section{Document Change Record}
+% -----------------------------------------------------------------------------
+% PAGE 2: DOCUMENT CHANGE RECORD
+% -----------------------------------------------------------------------------
+\section*{Document Change Record}
+\addcontentsline{toc}{section}{Document Change Record}
 %
 % --- HOW TO EDIT THE DOCUMENT CHANGE RECORD TABLE ---
 % Each row has 4 columns separated by &:
@@ -193,17 +195,20 @@
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|p{2.0cm}|p{2.5cm}|X|p{4.5cm}|}
+\begin{tabularx}{\textwidth}{|p{1.6cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{4.3cm}|}
     \hline
     \rowcolor{TableHeaderBlue}
     % COLUMN 1: Issue & COLUMN 2: Date  & COLUMN 3: Description      & COLUMN 4: Sections Affected
     \thead{Issue}     & \thead{Date}    & \thead{Description}        & \thead{Sections Affected}     \\ \hline
     \textbf{0.1}      & {13.11.2026} & Initial document template setup and configuration              & Document Info                \\ \hline
-    \textbf{0.2}      & {15.11.2026} & Added Desingn Description and Design Justification File Synthesis sections             & Desingn Description and Design Justification File Synthesis                          \\ \hline
+    \textbf{0.2}      & {15.11.2026} & Added Design Description and Design Justification File Synthesis sections             & Design Description and Design Justification File Synthesis                          \\ \hline
     \textbf{0.3}      & {17.11.2026} & Added Justification of Functional and Physical Architecture sections & Justification of Functional Architecture and Justification of Physical Architecture \\ \hline
     \textbf{0.4}      & {18.11.2026} & Added Development Activities and Verification Activities Synthesis of Results and, Justification of Technical Budgets and Margins   &   Development Activities and Synthesis of Results, Verification Activities and Synthesis of Results, Justification of Technical Budgets and Margins  \\ \hline
-    \textbf{0.5}      & {20.11.2026} & Added Bandwith Budget and Justification of Constraints Imposed by the Design section   &   Justification of Technical Budgets and Margins, Justification of Constraints Imposed by the Design  \\ \hline
+    \textbf{0.5}      & {20.11.2026} & Added Bandwidth Budget and Justification of Constraints Imposed by the Design section   &   Justification of Technical Budgets and Margins, Justification of Constraints Imposed by the Design  \\ \hline
     \textbf{0.6}      & {24.11.2026} & Corrected Propulsion, Bandwidth and power budget to match with DDF   &   Physical Architecture section, Budget Margins section, Applicable Documents \\ \hline
+    
+    \textbf{0.7}      & {30.11.2026} & Fixed formatting issues, added justification for Isotropic antenna &   Sections: Design Description, Physical Architecture, Budget Margins, Applicable Documents \\ \hline
+    
     % \textbf{1.1}    & {Put Date here} & {Put change description}   & {Put affected sections}       \\ \hline
 \end{tabularx}}
 
@@ -311,10 +316,10 @@
 %{Put Introduction content here.}
 
 
-\input{sections/02_applicable_reference_docs.tex}
+\input{sections/01_introduction.tex}
 \newpage
 
-\input{sections/01_introduction.tex}
+\input{sections/02_applicable_reference_docs.tex}
 \newpage
 
 
@@ -338,7 +343,9 @@
 % -----------------------------------------------------------------------------
 % PAGE 8: ANNEX A
 % -----------------------------------------------------------------------------
-\section{Annex A}
+\phantomsection
+\section*{Annex A}
+\addcontentsline{toc}{section}{Annex A}
 
 % ---> PUT DATA HERE (ANNEX A CONTENT) <---
 {Put Annex A content here.}
@@ -348,7 +355,9 @@
 % -----------------------------------------------------------------------------
 % PAGE 9: ANNEX B
 % -----------------------------------------------------------------------------
-\section{Annex B}
+\phantomsection
+\section*{Annex B}
+\addcontentsline{toc}{section}{Annex B}
 
 % ---> PUT DATA HERE (ANNEX B CONTENT) <---
 {Put Annex B content here.}
