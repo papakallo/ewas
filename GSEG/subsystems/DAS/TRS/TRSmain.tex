@@ -196,16 +196,11 @@
     \rowcolor{TableHeaderBlue}
     % COLUMN 1: Issue & COLUMN 2: Date  & COLUMN 3: Description      & COLUMN 4: Sections Affected
     \thead{Issue}     & \thead{Date}    & \thead{Description}        & \thead{Sections Affected}     \\ \hline
-    \textbf{0.1}      & {04.11.2026}    & Initial document template setup and CI-03 configuration baseline identification. & Document Info \\ \hline
-    \textbf{0.2}      & {05.11.2026}    & Added Applicable/Reference Documents (AD-01 to AD-14, RD-01 to RD-06), Abbreviations, Scope, Specification Tree hierarchy, and Section 1 Introduction. & References, Scope, Intro \\ \hline
-    \textbf{0.3}      & {06.11.2026}    & Added Section 3 User's Need Presentation, 60~s warning-chain latency allocation (Table 3), and external interface boundaries (Table 4). & Section 3 \\ \hline
-    \textbf{0.4}      & {06.11.2026}    & Added Section 4 Selected Concept / Product Presentation (1,000~km LEO Walker Delta 72/8/1, 6 GEO, mandatory ISL mesh, Careful COTS bus, WBS alignment). & Section 4 \\ \hline
-    \textbf{0.5}      & {07.11.2026}    & Added Section 5 Life Profile Description (ECSS-E-ST-10-03C model philosophy, plane-batch launch, LEOP, nominal modes N1--N5, FDIR, EOL disposal). & Section 5 \\ \hline
-    \textbf{0.6}      & {08.11.2026}    & Modularized LaTeX source into section subfiles and added Section 6 Environment and Constraints Description per ECSS-E-ST-10-04C. & Section 6, All \\ \hline
-    \textbf{0.7}      & {08.11.2026}    & Added Section 7 Technical Requirements (normative Space Segment requirements \texttt{SSEG-REQ-<CAT>-<NNN>} per ECSS-E-ST-10-06C Clause \texttt{<7>}). & Section 7 \\ \hline
-    \textbf{1.0}      & {09.11.2026}    & Added Annex A (Requirements Traceability Matrix per ECSS-E-ST-10C Annex N) and Annex B (Master Verification Control Matrix per ECSS-E-ST-10-02C). First complete Space Segment TRS baseline release. & Annex A, Annex B, All \\ \hline
-    \textbf{1.1}      & {10.11.2026}    & Incorporated 16 peer-review revisions: streamlined sentence readability and ECSS openings; updated Walker Delta inter-plane offset ($\Delta u_{\text{inter}} = 22.5^\circ$); unified 1,550~nm \abbr{OISL} rates ($\ge 500$~Mbps \abbr{LEO}, $\ge 1.5\text{--}2.0$~Gbps \abbr{GEO}) and link ranges ($\ge 6{,}500$~km / $45{,}000$~km); added orbit insertion propellant budgets, 35.0~min eclipse equation, \abbr{SAA}/proton despiking definitions, independent payload \abbr{LOS} steering, and $\le 2\text{--}3^\circ/\text{s}$ bus tip-off rate. & All Sections, Annex B \\ \hline
-\end{tabularx}}
+    \textbf{0.1}      & {20.11.2026}    & Initial document template setup.  & Document Info \\ \hline
+    \textbf{0.2}      & {24.11.2026}    & Added Applicable/Reference Documents (AD-01 to AD-14, RD-01 to RD-06), Abbreviations, Scope, Specification Tree hierarchy, and Section 1 Introduction. & References, Abbreviation, Introduction \\ \hline
+    \textbf{0.3}      & {24.11.2026}    & Added Section 3 User's Need Presentation. & Section 3 \\ \hline
+    \textbf{0.4}      & {02.12.2026}    & Added Section 4 Selected Concept. & Section 4 \\ \hline
+    \end{tabularx}}
 
 \newpage
 
@@ -230,5 +225,7 @@
 \input{sections/01_references_abbr}
 \newpage
 \input{sections/02_users_needs}
+\newpage
+\input{sections/03_selected_concept}
 
 \end{document}
