@@ -15,6 +15,7 @@
 \usepackage{float}
 \usepackage{fancyhdr}
 \usepackage{graphicx}
+\usepackage{tikz}
 \usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
 
@@ -160,7 +161,7 @@
     \hline
     \rowcolor{TableHeaderBlue}
     \thead{Issue} & \thead{Date} & \thead{Description} & \thead{Sections Affected} \\ \hline
-    0.1 & 02.12.2026 & Created PM structure and ECSS references; aligned stakeholder analysis; added and formatted WBS. & Cover and DCR; Sections 1-9 (structure); Section 4 (stakeholders); Section 5 (WBS). \\ \hline
+    0.1 & 02.12.2026 & Initial issue: PM framework, planning, organization, schedule and cost management. & Cover and DCR; Sections 1-7. \\ \hline
 \end{tabularx}}
 
 % PAGE 3: CONTENTS AND LISTS
@@ -182,12 +183,13 @@
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|p{1.8cm}|p{4.2cm}|X|}
+\begin{tabularx}{\textwidth}{|p{1.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
     \thead{ID} & \thead{Document} & \thead{Relevance} \\ \hline
-    AD-01 & ECSS-M-10B & Project planning and implementation. \\ \hline
+    AD-01 & ECSS-M-ST-10C Rev.1 & Project planning and implementation. \\ \hline
     AD-02 & ECSS-M-20B & Project organization. \\ \hline
+    AD-03 & ECSS-M-ST-60C & Cost and schedule management. \\ \hline
 \end{tabularx}}
 
 \subsection{1.2. Reference Documents (RD)}
@@ -195,11 +197,15 @@
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|p{1.8cm}|p{4.2cm}|X|}
+\begin{tabularx}{\textwidth}{|p{1.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
     \thead{ID} & \thead{Document} & \thead{Relevance} \\ \hline
-    RD-01 & {Put document reference here} & {Put relevance here} \\ \hline
+    RD-01 & EWAS Concept of Operations & Mission objectives and operational concept used in Section 2.1. \\ \hline
+    RD-02 & Space Segment - Design Definition File (EWAS-HSB-SSEG-DDF-03), Issue 1.2 & Spacecraft configuration, quantities and lifecycle assumptions used in Section 7. \\ \hline
+    RD-03 & Space Segment - Design Definition and Justification File (EWAS-HSB-SSEG-DDJF-03), Issue 0.7 & Spacecraft development and AIT model philosophy used in Section 7. \\ \hline
+    RD-04 & Ground Segment - Design Definition File (EWAS-HSB-GSEG-DDF-03), Issue 0.1 (Draft) & Ground Segment architecture and preliminary infrastructure sizing used in Section 7. \\ \hline
+    RD-05 & Ground Segment - Design Justification File (EWAS-HSB-GSEG-DDJF-03), Issue 0.1 (Draft) & Ground Segment technical budgets and verification basis used in Section 7. \\ \hline
 \end{tabularx}}
 
 \subsection{1.3. Terms and Abbreviations}
@@ -218,28 +224,208 @@
 \newpage
 \section{2. Project Planning}
 \subsection{2.1. Project Scope and Objectives}
+The mission objectives defined in the EWAS Concept of Operations (RD-01) are to:
+\begin{itemize}
+    \item Detect ballistic-missile launch events that threaten the Baltic region,
+    including launches originating outside the region, at the earliest feasible
+    stage of flight using infrared observations.
+    \item Track and predict detected missile trajectories and estimate potential
+    impact areas from satellite observations.
+    \item Generate secure warning products for authorized national authorities to
+    support timely alerting of potentially endangered areas.
+    \item Archive event data to support analysis and improve prediction capability.
+\end{itemize}
+The project scope required to achieve these objectives is decomposed into six
+top-level elements: Project Management (123456.01), Ground Systems (123456.02),
+Space Segment (123456.03), Systems Integration and Testing (123456.04), Systems
+Engineering (123456.05), and Safety \& Mission Assurance (123456.06). The Space and
+Ground Segments provide the mission functions; Systems Engineering defines their
+requirements, architecture, and interfaces; Systems Integration and Testing verifies
+system performance; Safety \& Mission Assurance provides safety, reliability, and
+quality evidence; and Project Management coordinates planning and control across
+the project.
+
 \subsection{2.2. Planning Basis and Assumptions}
+The product structure and coding set out in Section 5 form the scope reference for
+planning and control. Project teams decompose each element into work packages,
+assign accountable owners as listed in the OBS (Section 3.2), and define deliverables,
+schedule activities and dependencies, resource and cost estimates, risks, and
+verification or acceptance criteria.
+Cross-element interfaces are managed through the System Architecture Description
+and Interface Control Documents. Schedule, cost, performance, risk, and configuration
+baselines are integrated with the project scope and maintained under approved change
+control.
+
 \subsection{2.3. Project Phases and Reviews}
+Key project milestones and deliverable dates are summarized in
+Table~\ref{tab:project-planning-milestones}.
+The Integrated Master Schedule links each milestone to work packages, activities,
+dependencies, responsible leads, and review criteria. Reviews assess product maturity
+against requirements and traceability, architecture and interface documents, risk
+products, verification and validation evidence, integration and test results, the
+system certification data package, and safety, reliability, and quality records.
+Verification Plan updates are aligned with the Ground and Space Segment system-level
+and subsystem deliverables.
+
+\begin{table}[H]
+\centering
+\caption{Key Project Milestones and Deliverable Dates}
+\label{tab:project-planning-milestones}
+{\renewcommand{\arraystretch}{1.15}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\begin{tabularx}{\textwidth}{|p{1.5cm}|X|p{2.8cm}|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{ID} & \thead{Milestone / Deliverable} & \thead{Planned Date} \\ \hline
+    MS-01 & Verification Plan submission. & 11.11.2026 \\ \hline
+    MS-02 & GSEG and SSEG main-system documentation: TRS, DDF, and DDJF. & 25.11.2026 \\ \hline
+    MS-03 & Project Management deliverables. & 09.12.2026 \\ \hline
+    MS-04 & Systems Engineering deliverables. & 09.12.2026 \\ \hline
+    MS-05 & Customer progress review. & 09.12.2026 \\ \hline
+    MS-06 & Verification Plan aligned with GSEG and SSEG system-level deliverables. & 16.12.2026 \\ \hline
+    MS-07 & GSEG and SSEG subsystem documentation: TRS, DDF, and DDJF. & 13.01.2027 \\ \hline
+    MS-08 & Verification Plan aligned with GSEG and SSEG subsystem deliverables. & 20.01.2027 \\ \hline
+    MS-09 & Overall project completion. & 27.01.2027 \\ \hline
+\end{tabularx}}
+\end{table}
+
 \subsection{2.4. Project Plans and Deliverables}
+Project outputs are organized into six coordinated product groups:
+\begin{itemize}
+    \item \textbf{Project Management (123456.01):} Project Management Plan, scope and
+    objectives document, schedule and milestone plan, risk management plan, WBS
+    diagram, WBS dictionary and coding structure, and stakeholder, cost, configuration,
+    performance, and schedule control products.
+    \item \textbf{Ground Systems (123456.02):} data archiving, command and control,
+    mission control, data processing, ground station network, and early warning products.
+    \item \textbf{Space Segment (123456.03):} LEO and GEO satellites, their onboard
+    subsystems, and constellation configurations.
+    \item \textbf{Systems Integration and Testing (123456.04):} integrated
+    configurations, test articles and infrastructure, verification and validation
+    products, test results, and the system certification data package.
+    \item \textbf{Systems Engineering (123456.05):} Concept of Operations, interface
+    control documents, risk products, verification and validation plan, requirements
+    baseline, and functional and system architecture products.
+    \item \textbf{Safety \& Mission Assurance (123456.06):} safety, reliability,
+    mission assurance, and quality products and compliance evidence.
+\end{itemize}
+Project Management products coordinate and control delivery across the technical
+elements. The OBS and responsibility assignments will allocate accountable
+owners, while the Integrated Master Schedule, cost baseline, risk controls,
+configuration records, and verification evidence will support coordination and
+performance monitoring. Related PM controls are organized under organization
+(Section 3), stakeholder management (Section 4), schedule management (Section 6),
+cost management (Section 7), performance management
+(Section 8), and configuration management (Section 9). Detailed product definitions
+are provided in Section 5.
 
 % SECTION 3: ORGANIZATION BREAKDOWN STRUCTURE
 \newpage
 \section{3. Organization Breakdown Structure (OBS)}
 \subsection{3.1. Project Organization}
+The project is organized as a cross-functional team aligned with the WBS.
+Sergiusz Pyskowacki coordinates work and interfaces across the work packages;
+delivery accountability remains with the assigned work-package leads.
+
 \subsection{3.2. OBS}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    coordinator/.style={
+        draw=HeadingBlue, fill=HeadingBlue, text=white, rounded corners=3pt,
+        text width=6.6cm, minimum height=1.2cm, align=center, inner sep=6pt,
+        font=\small
+    },
+    workpackage/.style={
+        draw=TableBorderBlue, fill=white, rounded corners=3pt,
+        text width=6.5cm, minimum height=2.55cm, align=center, inner sep=5pt,
+        font=\small
+    },
+    coordinationlink/.style={draw=SubHeadingBlue, densely dashed, line width=0.8pt}
+]
+    \node[coordinator] (coord) at (0,7.3)
+        {\textbf{Project Coordinator}\\Sergiusz Pyskowacki\\Cross-WBS coordination};
+
+    \node[workpackage] (pm) at (-4.35,4.2)
+        {\textbf{Project Management (123456.01)}\\PM documents: Aleksandra Susmarska};
+    \node[workpackage] (gseg) at (4.35,4.2)
+        {\textbf{Ground Systems (123456.02)}\\Main system: Grzegorz Macioch\\
+        Data Archiving and other smaller GSEG subsystems: Maciej Raciniewski\\
+        Data Processing System: Aleksandra Susmarska};
+
+    \node[workpackage] (sseg) at (-4.35,0.7)
+        {\textbf{Space Segment (123456.03)}\\LEO: Jan Krajewski; GEO: Krzysztof Pankiewicz\\
+        Subsystem support: Julia Hoduń};
+    \node[workpackage] (sit) at (4.35,0.7)
+        {\textbf{Systems Integration and Testing (123456.04)}\\Sergiusz Pyskowacki};
+
+    \node[workpackage] (se) at (-4.35,-2.8)
+        {\textbf{Systems Engineering (123456.05)}\\Other SE deliverables: Michał Sugalski\\
+        Verification Plan: Sergiusz Pyskowacki};
+    \node[workpackage] (sma) at (4.35,-2.8)
+        {\textbf{Safety and Mission}\\\textbf{Assurance (123456.06)}\\Julia Hoduń};
+
+    \draw[coordinationlink] (coord.south) -- (0,-2.8);
+    \draw[coordinationlink] (0,4.2) -- (pm.east);
+    \draw[coordinationlink] (0,4.2) -- (gseg.west);
+    \draw[coordinationlink] (0,0.7) -- (sseg.east);
+    \draw[coordinationlink] (0,0.7) -- (sit.west);
+    \draw[coordinationlink] (0,-2.8) -- (se.east);
+    \draw[coordinationlink] (0,-2.8) -- (sma.west);
+\end{tikzpicture}
+\caption[EWAS Organization Breakdown Structure]{EWAS organization and WBS coordination links. Dashed lines indicate coordination interfaces; work-package assignments are listed in Table~\ref{tab:obs-wbs-responsibilities}.}
+\label{fig:ewas-obs}
+\end{figure}
+
+\newpage
 \subsection{3.3. Roles and Responsibilities}
-{\renewcommand{\arraystretch}{1.2}%
-\arrayrulecolor{TableBorderBlue}%
-\rowcolors{2}{white}{TableRowLightBlue}%
-\noindent
-\begin{tabularx}{\textwidth}{|X|X|X|}
+Table~\ref{tab:obs-wbs-responsibilities} assigns a lead to each listed WBS element.
+The Julia Hoduń entries for the Space Segment identify subsystem support; delivery
+accountability remains with the LEO and GEO leads.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{7.1cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+\caption{Work-Package Lead Assignments}
+\label{tab:obs-wbs-responsibilities}\\
     \hline
     \rowcolor{TableHeaderBlue}
-    \thead{Organization or Role} & \thead{Responsible Person} & \thead{Responsibility} \\ \hline
-    {Put organization or role here} & {Put responsible person here} & {Put responsibility here} \\ \hline
-\end{tabularx}}
+    \thead{WBS ID / Reference} & \thead{Work Package / Function} & \thead{Lead / Support} \\ \hline
+\endfirsthead
+    \multicolumn{3}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID / Reference} & \thead{Work Package / Function} & \thead{Lead / Support} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    123456.01 & Project Management documents & Aleksandra Susmarska \\ \hline
+    123456.02 & Ground Systems, system-level deliverables & Grzegorz Macioch \\ \hline
+    123456.02.01 & Data Archiving System & Maciej Raciniewski \\ \hline
+    \shortstack[l]{123456.02.02\\123456.02.03\\123456.02.05\\123456.02.06} & Other GSEG subsystem elements: Command \& Control, Mission Control Center, Ground Station Network, and Early Warning System & Maciej Raciniewski \\ \hline
+    123456.02.04 & Data Processing System & Aleksandra Susmarska \\ \hline
+    123456.03.01 & Satellite LEO & Jan Krajewski; Julia Hoduń (subsystem support) \\ \hline
+    123456.03.02 & Satellite GEO & Krzysztof Pankiewicz; Julia Hoduń (subsystem support) \\ \hline
+    123456.04 & Systems Integration and Testing & Sergiusz Pyskowacki \\ \hline
+    123456.05 & Systems Engineering deliverables other than the Verification Plan & Michał Sugalski \\ \hline
+    123456.05.04 & Verification and Validation Plan & Sergiusz Pyskowacki \\ \hline
+    123456.06 & Safety and Mission Assurance & Julia Hoduń \\ \hline
+\end{longtable}
+\endgroup
 
 \subsection{3.4. Interfaces and Reporting}
+Affected work-package leads manage technical interfaces directly.
+Sergiusz Pyskowacki coordinates cross-package dependencies and interface issues.
+The customer progress review in Section 2.3 provides the project-level customer
+interface.
 
 % SECTION 4: STAKEHOLDER MANAGEMENT
 \newpage
@@ -261,17 +447,193 @@
 \newpage
 \section{6. Schedule Management}
 \subsection{6.1. Schedule Development}
+Schedule management follows ECSS-M-ST-10C Rev.1, clause 5.3(7), and ECSS-M-ST-60C,
+clauses 8.1--8.3 and Annexes B and C. The schedule is derived from the WBS and is
+maintained at milestone and major-deliverable level, with activity detail sufficient
+to establish logical sequence, duration, resource availability and completion dates.
+The milestone dates in Section 2.3 are schedule constraints. Work-package leads
+identify the activities and resources required for their deliverables and provide
+duration estimates and predecessor relationships. The project calendar records the
+working days and non-working periods agreed for schedule calculations. The schedule
+identifies critical-path activities and available float against the agreed milestones.
+
 \subsection{6.2. Integrated Schedule and Dependencies}
+The Integrated Master Schedule shall link WBS work packages and deliverables to their
+responsible leads, planned start and finish dates, durations, dependencies, review
+points and key milestones. Dependency logic is represented using the Precedence
+Diagram Method. Dependencies among segment-level and subsystem documentation,
+Verification Plan updates, reviews and final project completion shall be represented
+as linked schedule paths.
+The baseline schedule preserves approved dates and logic; the working schedule
+records actual progress and the most probable forecast for unfinished activities.
+Both are maintained as controlled project records with approved revisions and their
+rationale recorded.
+
 \subsection{6.3. Milestones and Reviews}
+The key milestones and planned completion dates are listed in Section 2.3. Work-package
+leads report readiness against the defined deliverables before each milestone.
+Project reviews are arranged by agreement when required; their dates, purpose and
+required inputs are recorded in the schedule once agreed. Customer schedule status
+is presented at agreed progress reviews.
+
 \subsection{6.4. Schedule Monitoring and Control}
+Work-package leads provide schedule status to Sergiusz Pyskowacki each week. Status
+includes activities started and completed with actual dates, forecast completion
+dates, milestone status, and any change to activity logic, constraints or dependencies.
+Sergiusz coordinates the cross-package review, assesses effects on the critical path,
+milestone trends and deliverable status, and identifies corrective actions. Significant
+threats to agreed schedule objectives or substantial schedule changes are raised without
+waiting for the next weekly update or review. Reports state the assumptions, effects
+and causes of deviations and the proposed recovery actions. The working schedule is
+provided to the customer for review and comment at agreed progress reviews.
+
+The project team approves the baseline and proposed changes by agreement. If a
+change is disputed, Sergiusz resolves the issue before a decision is recorded.
+The baseline is submitted to the customer for approval, and changes are incorporated
+only after the required approvals. Aleksandra Susmarska records approved schedule
+changes in the Project Management document set. Actual progress and forecasts are
+recorded in the working schedule. Significant schedule changes are communicated
+to the customer promptly, independently of the review cycle.
 
 % SECTION 7: COST MANAGEMENT
 \newpage
 \section{7. Cost Management}
 \subsection{7.1. Cost Estimating Basis}
+Cost management is based on ECSS-M-ST-60C, particularly its provisions for the
+Cost Breakdown Structure (CBS), cost estimating and cost control. Contractual
+supplier/customer arrangements in the standard apply where established for the
+project.
+
+The estimate covers the EWAS mission lifecycle: system engineering and development,
+ground and space segment implementation, integration and verification, launch and
+commissioning, operations and maintenance, and end-of-life disposal. Estimates are
+structured against the WBS and time-phased against the Integrated Master Schedule.
+Each work-package estimate records its scope, quantity or resource basis, method,
+source and date, currency and price base, assumptions, exclusions, and uncertainty.
+Recurring and non-recurring costs, direct and indirect costs, and cost-risk provisions
+are distinguished to prevent omissions and double counting.
+
+The estimating method is selected to suit the maturity and evidence available.
+Bottom-up estimates use defined resources, effort, duration and applicable rates.
+Analogy or parametric methods may be used for system-level estimates when supported
+by traceable reference data; supplier quotations are used for procured items when
+available. Assumptions and the rationale for each method are retained with the
+estimate.
+
+The Space Segment design identifies 72 SATL spacecraft and 6 SATG spacecraft, an
+eight-lot production approach for SATL, distinct design lifetimes, and separate
+engineering, qualification and recurring flight-model activities (RD-02 and RD-03).
+These define cost-driving quantities and development activities, not monetary values.
+The Ground Segment design describes one site with two co-located GIS domains; its
+capacity and infrastructure values are preliminary design inputs, not priced or
+approved quantities (RD-04 and RD-05). The stated availability value is a design
+target, not demonstrated performance. Technical mass, power, storage and availability
+budgets inform the estimate basis but are not financial estimates.
+
 \subsection{7.2. Cost Breakdown}
+The CBS provides a common cost-coding framework. Estimates are prepared at work
+package level and classified, as a minimum, into labour, non-labour, and subcontract
+or other procured services. Non-labour categories may be further divided into
+hardware and materials, software, facilities, test and launch services, operations,
+and logistics. Direct and indirect costs are identified consistently for each
+applicable work package.
+Table~\ref{tab:cost-breakdown} maps the principal cost drivers to the WBS. It is an
+unpriced planning breakdown, not a financial estimate.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\renewcommand{\arraystretch}{1.1}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{9.9cm}|}
+\caption{Unpriced Cost Breakdown by Major WBS Element}
+\label{tab:cost-breakdown}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID} & \thead{Project Element} & \thead{Principal Cost Drivers to be Estimated} \\ \hline
+\endfirsthead
+    \multicolumn{3}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID} & \thead{Project Element} & \thead{Principal Cost Drivers to be Estimated} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    \texttt{123456.01} & \textbf{Project Management} &
+    Project planning and control, management effort, reporting, reviews, and
+    project-level coordination and administration. \\ \hline
+    \texttt{123456.02} & \textbf{Ground Systems} &
+    Ground Station Network, Command and Control, Mission Control Centre, Data
+    Processing System, Early Warning System, Data Archiving System and Ground
+    Infrastructure System; associated software, communications, computing, storage,
+    site utilities, operations and maintenance. \\ \hline
+    \texttt{123456.03} & \textbf{Space Segment} &
+    Development and production of the SATL and SATG fleets; spacecraft subsystems,
+    payloads, procurement, recurring production, spares, launch services, commissioning,
+    in-orbit support and end-of-life disposal. \\ \hline
+    \texttt{123456.04} & \textbf{Systems Integration and Testing} &
+    Engineering and Structural-Thermal Models, Qualification/Proto-Flight Models,
+    flight-model acceptance, integration facilities, environmental and functional
+    testing, calibration and certification evidence. \\ \hline
+    \texttt{123456.05} & \textbf{Systems Engineering} &
+    Requirements, architecture, interfaces, analyses, verification planning, risk
+    management and engineering data needed to define and control the system. \\ \hline
+    \texttt{123456.06} & \textbf{Safety and Mission Assurance} &
+    Safety, reliability, mission assurance, quality assurance, independent reviews
+    and compliance evidence across the mission lifecycle. \\ \hline
+\end{longtable}
+\endgroup
+
+Launch and early-orbit services, routine mission operations, and end-of-life services
+are assumed to be procured from external providers. Their costs are allocated to the
+relevant existing WBS elements, including Space Segment (123456.03), Ground Systems
+(123456.02), and Systems Integration and Testing (123456.04), as applicable, and
+classified as subcontract or other procured services in the CBS. No additional WBS
+elements are required for this cost treatment.
+
 \subsection{7.3. Cost Baseline}
+The Project Cost Baseline is the approved, time-phased allocation of estimated costs
+by WBS work package and CBS category. It is established from the validated cost
+estimate and aligned with the approved schedule. The baseline identifies its
+currency, price base date, escalation and exchange-rate assumptions where applicable,
+and any separately controlled cost-risk allowance. The basis and approval status of
+each input are retained with the baseline.
+
+This Project Management Plan defines the estimating method and an unpriced CBS; it
+does not establish a monetary estimate or cost baseline. The referenced segment
+documents contain technical design quantities and preliminary sizing, but no labour
+rates, supplier quotations or monetary cost data. A priced baseline requires validated
+work-package effort and rates, procurement and service prices, and approved lifecycle
+scope. Accordingly, the Preliminary Project Cost Estimate and Project Cost Baseline
+listed under WBS 123456.01.03 remain separate deliverables to be completed after
+their inputs and lifecycle scope are validated. Unpriced or preliminary inputs are not
+represented as approved budget.
+
+Work-package leads provide estimate inputs for their scope. Sergiusz Pyskowacki
+coordinates consolidation across the WBS. The project team reviews and agrees the
+baseline; customer approval is obtained where required by the applicable agreement.
+Only approved values form the baseline. The original approved baseline is retained,
+and the controlled baseline is updated only to incorporate approved changes.
+
 \subsection{7.4. Cost Monitoring and Control}
+Once a priced baseline is approved, work-package leads report actual and committed
+costs, estimate to complete, forecast completion cost, and material changes to cost
+assumptions at monthly reporting cut-offs and formal milestone reviews. Cost status
+is compared with the applicable baseline; variances, causes, schedule and technical
+effects, and proposed corrective actions are recorded. The estimate at completion
+is maintained as actual costs to date plus the estimate to complete remaining work.
+
+The cost estimate is reviewed at formal project reviews and when a material change
+affects scope, design, schedule, procurement, or identified cost risk. The project
+team assesses proposed changes before approval; changes to the baseline are made
+only after the required approvals and are recorded with their rationale. Sergiusz
+Pyskowacki coordinates cross-work-package status and escalation, and Aleksandra
+Susmarska records approved baseline changes in the Project Management document set.
+Cost status is provided to the customer at agreed progress reviews.
 
 % SECTION 8: PERFORMANCE MANAGEMENT
 \newpage
