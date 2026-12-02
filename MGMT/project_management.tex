@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+
+% =============================================================================
+% 1. PACKAGES
+% =============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, top=3.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=42pt, headsep=1.0cm]{geometry}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../main/}{../main/Figures/}{main/}{main/Figures/}}
+
+% =============================================================================
+% 2. DOCUMENT METADATA
+% =============================================================================
+\newcommand{\Organization}{HSB}
+\newcommand{\ProjectName}{EWAS}
+\newcommand{\DocTitle}{Project Management}
+\newcommand{\DocNumber}{EWAS-HSB-MGMT-PM-01}
+\newcommand{\DocIssue}{0.1}
+\newcommand{\DocDate}{02.12.2026}
+\newcommand{\CINumber}{N/A}
+
+% =============================================================================
+% 3. TEMPLATE STYLING
+% =============================================================================
+\definecolor{TitleBlue}{HTML}{1F497D}
+\definecolor{HeadingBlue}{HTML}{365F91}
+\definecolor{SubHeadingBlue}{HTML}{4F81BD}
+\definecolor{TableHeaderBlue}{HTML}{4F81BD}
+\definecolor{TableRowLightBlue}{HTML}{DBE5F1}
+\definecolor{TableBorderBlue}{HTML}{95B3D7}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+    {-3.0ex \@plus -1ex \@minus -.2ex}%
+    {1.5ex \@plus .2ex}%
+    {\normalfont\Large\bfseries\sffamily\color{HeadingBlue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+    {-2.5ex \@plus -1ex \@minus -.2ex}%
+    {1.0ex \@plus .2ex}%
+    {\normalfont\large\bfseries\sffamily\color{SubHeadingBlue}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+    {-2.0ex \@plus -1ex \@minus -.2ex}%
+    {0.8ex \@plus .2ex}%
+    {\normalfont\normalsize\bfseries\sffamily\color{SubHeadingBlue}}}
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand\tableofcontents{%
+    {\centering\normalfont\Large\bfseries\sffamily\color{HeadingBlue}\contentsname\par}%
+    \vspace{0.8em}%
+    \@starttoc{toc}%
+}
+\renewcommand\listoftables{%
+    {\centering\normalfont\Large\bfseries\sffamily\color{HeadingBlue}\listtablename\par}%
+    \vspace{0.8em}%
+    \@starttoc{lot}%
+}
+\renewcommand\listoffigures{%
+    {\centering\normalfont\Large\bfseries\sffamily\color{HeadingBlue}\listfigurename\par}%
+    \vspace{0.8em}%
+    \@starttoc{lof}%
+}
+\makeatother
+
+\newcommand{\thead}[1]{\textcolor{white}{\textbf{\textsf{#1}}}}
+\providecommand{\abbr}[1]{#1}
+\providecommand{\abbrtext}[2]{#2}
+
+% =============================================================================
+% 4. HEADERS AND FOOTERS
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.05cm]{hsb_logo.png}}}
+\fancyhead[C]{{\small\textbf{Early Warning Alarm System (\abbr{EWAS})}}}
+\fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1.2cm]{pg_logo.jpg}}}
+\fancyfoot[R]{\thepage}
+
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.05cm]{hsb_logo.png}}}
+    \fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1.2cm]{pg_logo.jpg}}}
+}
+
+\begin{document}
+
+% PAGE 1: TITLE AND DOCUMENT INFORMATION
+\thispagestyle{firstpage}
+\phantomsection
+\addcontentsline{toc}{section}{Document Information}
+
+\begin{center}
+    {\large \ProjectName}
+\end{center}
+
+\vspace*{5.5cm}
+
+\begin{center}
+    {\fontsize{24}{28}\selectfont\sffamily\color{TitleBlue}\DocTitle\par}
+    \vspace{0.35cm}
+    {\color{SubHeadingBlue}\hrule height 0.8pt}
+\end{center}
+
+\vfill
+
+{\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{black}%
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    Document Number & \DocNumber \\ \hline
+    Issue           & \DocIssue  \\ \hline
+    Issue Date      & \DocDate   \\ \hline
+    Configuration Item & \CINumber \\
+\end{tabularx}\par\nointerlineskip
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    Name & Responsibility & Signature/Date \\ \hline
+    Prepared by & & \\ \hline
+    Aleksandra Susmarska & Author & Aleksandra Susmarska 02.12.2026 \\[1.2em] \hline
+    Checked by & & \\ \hline
+    & Reviewer & \\[1.2em] \hline
+    Approved by & & \\ \hline
+    & Approver & \\[1.2em] \hline
+\end{tabularx}}
+
+% PAGE 2: DOCUMENT CHANGE RECORD
+\newpage
+\section{Document Change Record}
+
+{\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{2.0cm}|p{2.5cm}|X|p{4.5cm}|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Issue} & \thead{Date} & \thead{Description} & \thead{Sections Affected} \\ \hline
+    0.1 & 02.12.2026 & Created PM structure and ECSS references; aligned stakeholder analysis; added and formatted WBS. & Cover and DCR; Sections 1-9 (structure); Section 4 (stakeholders); Section 5 (WBS). \\ \hline
+\end{tabularx}}
+
+% PAGE 3: CONTENTS AND LISTS
+\newpage
+\tableofcontents
+
+\vspace{2.5cm}
+\listoftables
+
+\vspace{2.5cm}
+\listoffigures
+
+% SECTION 1: DOCUMENTS, TERMINOLOGY AND ABBREVIATIONS
+\newpage
+\section{1. Documents, Terminology and Abbreviations}
+
+\subsection{1.1. Applicable Documents (AD)}
+{\renewcommand{\arraystretch}{1.2}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{1.8cm}|p{4.2cm}|X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{ID} & \thead{Document} & \thead{Relevance} \\ \hline
+    AD-01 & ECSS-M-10B & Project planning and implementation. \\ \hline
+    AD-02 & ECSS-M-20B & Project organization. \\ \hline
+\end{tabularx}}
+
+\subsection{1.2. Reference Documents (RD)}
+{\renewcommand{\arraystretch}{1.2}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{1.8cm}|p{4.2cm}|X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{ID} & \thead{Document} & \thead{Relevance} \\ \hline
+    RD-01 & {Put document reference here} & {Put relevance here} \\ \hline
+\end{tabularx}}
+
+\subsection{1.3. Terms and Abbreviations}
+{\renewcommand{\arraystretch}{1.2}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Term or Abbreviation} & \thead{Definition} \\ \hline
+    {Put term or abbreviation here} & {Put definition here} \\ \hline
+\end{tabularx}}
+
+% SECTION 2: PROJECT PLANNING
+\newpage
+\section{2. Project Planning}
+\subsection{2.1. Project Scope and Objectives}
+\subsection{2.2. Planning Basis and Assumptions}
+\subsection{2.3. Project Phases and Reviews}
+\subsection{2.4. Project Plans and Deliverables}
+
+% SECTION 3: ORGANIZATION BREAKDOWN STRUCTURE
+\newpage
+\section{3. Organization Breakdown Structure (OBS)}
+\subsection{3.1. Project Organization}
+\subsection{3.2. OBS}
+\subsection{3.3. Roles and Responsibilities}
+{\renewcommand{\arraystretch}{1.2}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|X|X|X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Organization or Role} & \thead{Responsible Person} & \thead{Responsibility} \\ \hline
+    {Put organization or role here} & {Put responsible person here} & {Put responsibility here} \\ \hline
+\end{tabularx}}
+
+\subsection{3.4. Interfaces and Reporting}
+
+% SECTION 4: STAKEHOLDER MANAGEMENT
+\newpage
+\section{4. Stakeholder Management}
+\begingroup
+\setlength{\tabcolsep}{2.5pt}
+\input{stakeholder_analysis.tex}
+\endgroup
+
+% SECTION 5: WORK BREAKDOWN STRUCTURE
+\newpage
+\section{5. Work Breakdown Structure (WBS)}
+\begingroup
+\setlength{\emergencystretch}{1em}
+\input{wbs.tex}
+\endgroup
+
+% SECTION 6: SCHEDULE MANAGEMENT
+\newpage
+\section{6. Schedule Management}
+\subsection{6.1. Schedule Development}
+\subsection{6.2. Integrated Schedule and Dependencies}
+\subsection{6.3. Milestones and Reviews}
+\subsection{6.4. Schedule Monitoring and Control}
+
+% SECTION 7: COST MANAGEMENT
+\newpage
+\section{7. Cost Management}
+\subsection{7.1. Cost Estimating Basis}
+\subsection{7.2. Cost Breakdown}
+\subsection{7.3. Cost Baseline}
+\subsection{7.4. Cost Monitoring and Control}
+
+% SECTION 8: PERFORMANCE MANAGEMENT
+\newpage
+\section{8. Performance Management}
+\subsection{8.1. Performance Measurement Baseline}
+\subsection{8.2. Performance Indicators}
+\subsection{8.3. Reporting and Corrective Action}
+
+% SECTION 9: CONFIGURATION MANAGEMENT
+\newpage
+\section{9. Configuration Management}
+\subsection{9.1. Configuration Identification}
+\subsection{9.2. Configuration Baselines}
+\subsection{9.3. Change Control}
+\subsection{9.4. Configuration Status Accounting}
+\subsection{9.5. Configuration Verification and Audit}
+
+\end{document}
