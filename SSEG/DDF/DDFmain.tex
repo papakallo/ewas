@@ -13,6 +13,8 @@
 \usepackage{array}
 \usepackage{fancyhdr}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, shapes.geometric, calc}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{enumitem}
@@ -26,8 +28,8 @@
 \newcommand{\ProjectName}{EWAS}                     % <-- Put project name here (remove \{ \})
 \newcommand{\DocTitle}{Space Segment - Design Definition File}  % <-- Put document title here
 \newcommand{\DocNumber}{EWAS-HSB-SSEG-DDF-03}       % <-- Put document number here (DOC-NO)
-\newcommand{\DocIssue}{1.0}                         % <-- Put issue/version number here (e.g., 1.0)
-\newcommand{\DocDate}{20.11.2026}                   % <-- Put issue date here (e.g., 2026-11-04)
+\newcommand{\DocIssue}{1.1}                         % <-- Put issue/version number here (e.g., 1.0)
+\newcommand{\DocDate}{25.11.2026}                   % <-- Put issue date here (e.g., 2026-11-04)
 \newcommand{\CINumber}{03}                          % <-- Put Configuration Item (CI) number here
 
 % =============================================================================
@@ -192,15 +194,16 @@
     \rowcolor{TableHeaderBlue}
     \thead{Issue} & \thead{Date} & \thead{Description} & \thead{Sections Affected} \\ \hline
     \textbf{0.1}  & 04.11.2026   & Initial document template setup and CI-03 configuration baseline identification. & Document Info \\ \hline
-    \textbf{0.2}  & 20.11.2026   & Modularized LaTeX source into \texttt{sections/} subfiles; added Applicable/Reference Documents, Abbreviations, Scope, and Section 1 Introduction aligned with ECSS-E-ST-10C Annex G. & References, Scope, Sec. 1 \\ \hline
-    \textbf{0.3}  & 20.11.2026   & Added Section 3 (Summary of Project and Technical Requirements) and Section 4 (Functional Description, Annex H Function Tree, operational modes, and functional chains FC-1 to FC-4). & Sec. 3, Sec. 4 \\ \hline
-    \textbf{0.4}  & 20.11.2026   & Added Sections 5.1--5.3 (Physical Architecture, Product Tree, and Specification Tree); cleaned up Section 4.2 heading and Table~4 header formatting. & Sec. 4.2, Sec. 5.1--5.3 \\ \hline
-    \textbf{0.5}  & 20.11.2026   & Added Section~5.4 (Description of Physical Architecture Elements across \texttt{SATL}, \texttt{SATG}, and subsystems \texttt{.01}--\texttt{.08}); refined Sections~5.1--5.2, Table~4, Table~7, and \textbf{RD-06} alignment. & References, Sec.~4.2, Sec.~5.1--5.4 \\ \hline
-    \textbf{0.6}  & 20.11.2026   & Condensed Section~5.4 to strict Level-2 scope (delegating unit details to Level-3 DDFs \textbf{RD-04}/\textbf{RD-05}) and added Section~5.5 (External and Internal Interfaces, Tables~10--11). & Sec.~5.4, Sec.~5.5 \\ \hline
-    \textbf{0.7}  & 20.11.2026   & Added Section~6 (System Technical Budgets, Margins and Deviations, Tables~12--15) aligned with \textbf{RD-01}; fixed minor formatting in Tables~4 and~10. & Sec.~4.2, Sec.~5.5, Sec.~6 \\ \hline
+    \textbf{0.2}  & 10.11.2026   & Modularized LaTeX source into \texttt{sections/} subfiles; added Applicable/Reference Documents, Abbreviations, Scope, and Section 1 Introduction aligned with ECSS-E-ST-10C Annex G. & References, Scope, Sec. 1 \\ \hline
+    \textbf{0.3}  & 10.11.2026   & Added Section 3 (Summary of Project and Technical Requirements) and Section 4 (Functional Description, Annex H Function Tree, operational modes, and functional chains FC-1 to FC-4). & Sec. 3, Sec. 4 \\ \hline
+    \textbf{0.4}  & 14.11.2026   & Added Sections 5.1--5.3 (Physical Architecture, Product Tree, and Specification Tree); cleaned up Section 4.2 heading and Table~4 header formatting. & Sec. 4.2, Sec. 5.1--5.3 \\ \hline
+    \textbf{0.5}  & 14.11.2026   & Added Section~5.4 (Description of Physical Architecture Elements across \texttt{SATL}, \texttt{SATG}, and subsystems \texttt{.01}--\texttt{.08}); refined Sections~5.1--5.2, Table~4, Table~7, and \textbf{RD-06} alignment. & References, Sec.~4.2, Sec.~5.1--5.4 \\ \hline
+    \textbf{0.6}  & 14.11.2026   & Condensed Section~5.4 to strict Level-2 scope (delegating unit details to Level-3 DDFs \textbf{RD-04}/\textbf{RD-05}) and added Section~5.5 (External and Internal Interfaces, Tables~10--11). & Sec.~5.4, Sec.~5.5 \\ \hline
+    \textbf{0.7}  & 15.11.2026   & Added Section~6 (System Technical Budgets, Margins and Deviations, Tables~12--15) aligned with \textbf{RD-01}; fixed minor formatting in Tables~4 and~10. & Sec.~4.2, Sec.~5.5, Sec.~6 \\ \hline
     \textbf{0.8}  & 20.11.2026   & Added Section~7 (System Design Constraints, Table~16), Section~8 (Engineering Database, Table~17), and Section~9 (Conclusion \& Open Items, Table~18); fixed minor typos in Tables~10 and~15. & Sec.~5.5, Sec.~6, Sec.~7--9 \\ \hline
     \textbf{0.9}  & 20.11.2026   & Added Annex~A (Reference Coordinate Systems and Master Orbital Slot Allocation, Tables~19--21) and Annex~B (Design-to-TRS Requirements Compliance Matrix covering all 39 \textbf{AD-01} requirements, Table~22); fixed minor formatting in Tables~10 and~17. & Sec.~5.5, Sec.~8, Annex~A, Annex~B \\ \hline
-    \textbf{1.0}  & 20.11.2026   & First complete Space Segment DDF baseline release (39/39 \textbf{AD-01} requirements traced); removed verification-method column from Annex~B (governed by \textbf{AD-04} \abbr{VCD}) and completed final editorial and formatting audit. & All \\ \hline
+    \textbf{1.0}  & 21.11.2026   & First complete Space Segment DDF baseline release (39/39 \textbf{AD-01} requirements traced); removed verification-method column from Annex~B (governed by \textbf{AD-04} \abbr{VCD}) and completed final editorial and formatting audit. & All \\ \hline
+    \textbf{1.1}  & 25.11.2026   & Added vector LaTeX (\texttt{TikZ}) Space Segment System and Interface Architecture Diagram (Figure~1) in Section~5.1 with cross-reference in Section~5.5. & Sec.~5.1, Sec.~5.5, List of Figures \\ \hline
 \end{tabularx}}
 
 \newpage
