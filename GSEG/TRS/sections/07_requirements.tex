@@ -1,137 +1,147 @@
-\section{7. GSEG Technical Requirements (Normative)}\label{gseg-technical-requirements}
+\section{7. Technical Requirements}\label{gseg-technical-requirements}
 
-\textbf{Note:} exactly 35 identifiers and their associated verification methods from GSEG TRS Issue 0.7 have been retained; the statements are translated from the Polish editorial version, not a new issue of the requirements baseline.
+This section specifies the normative technical requirements for the integrated Ground Segment (GSEG, CI-02). Requirements derive from the EWAS system baseline, the operational concept, segment boundaries and the agreed SSEG interfaces. Allocation to individual subsystems is defined provisionally in the RTM and will be refined in subordinate specifications. The seven-subsystem structure, including GIS, provides the allocation context and does not introduce additional normative requirement identifiers.
 
-\subsection{7.1. Functional Requirements}\label{functional-and-mission-requirements}
+Each requirement has a persistent identifier, a parent requirement or segment-level basis, and planned verification methods. The designation of a method does not imply that compliance has already been demonstrated. The end-to-end performance and availability requirements of EWAS are distinct from the allocations applicable to GSEG; the latter are defined under the relevant categories below.
+
+\subsection{7.1. Functional and Mission Requirements (GSEG-REQ-FUN)}\label{functional-and-mission-requirements}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-FUN-001 — Selection of Two LEO Spacecraft} & Upon receipt of a GEO Event Report, GSEG shall select two LEO spacecraft for follow-up observations based on event location, observation geometry, spacecraft status and communications availability. & R-043 & T, A\\ \hline
-\textbf{GSEG-REQ-FUN-002 — Observation Request Handling} & GSEG shall generate requests for both selected LEO spacecraft, hand them over to the SSEG communications interface and make transmission and execution status available. & R-030, R-044 & T\\ \hline
-\textbf{GSEG-REQ-FUN-003 — Ground Event Classification} & GSEG shall automatically distinguish a potential threat, an ambiguous event in which a credible threat cannot be excluded, and a credibly non-threatening event. If the required data are missing, it shall indicate the distinct “assessment impossible” status without assigning a threat class. & R-019, R-013 & T, A\\ \hline
-\textbf{GSEG-REQ-FUN-004 — Authoritative Observation Fusion} & GSEG shall combine timestamped LOS observations and uncertainty data from two selected LEO spacecraft and the onboard preliminary trajectory to obtain a refined trajectory and probabilistic impact area. & R-012, R-026, R-027 & T, A\\ \hline
-\textbf{GSEG-REQ-FUN-005 — Automatic First Warning} & Following receipt and valid assessment of observations from two LEO spacecraft and determination of the trajectory and impact area, GSEG shall automatically deliver the first warning if there is a potential threat or if an ambiguous result does not exclude a credible threat. The warning shall include uncertainty. No external warning shall be sent in the absence of a threat or when the status is “assessment impossible”. Prior operator approval is not required. & R-011, R-013, R-045 & T\\ \hline
-\textbf{GSEG-REQ-FUN-006 — Event Assessment Updates} & GSEG shall update the trajectory and impact area following receipt of further observations associated with an active event. & R-014 & T\\ \hline
-\textbf{GSEG-REQ-FUN-007 — Warning Revision and Cancellation} & GSEG shall enable an authorized operator to confirm, revise or cancel a previously sent warning and transmit the corresponding update. & R-046 & T\\ \hline
-\textbf{GSEG-REQ-FUN-008 — Baltic Sea Region Prioritization} & GSEG shall assess events originating throughout the global surveillance area for threats to the Baltic Sea region and prioritize the relevant warnings. & R-049 & T, A\\ \hline
-\textbf{GSEG-REQ-FUN-009 — Exclusion of Offensive Functions} & GSEG shall not provide weapon guidance, fire control, interceptor control or directly control military response assets. & R-001 & R, I\\*
+\textbf{GSEG-REQ-FUN-001 — Selection of Two LEO Spacecraft} & Upon receipt of a GEO Event Report, the Ground Segment shall select two LEO spacecraft for follow-up observations based on event location, observation geometry, spacecraft status, and communication availability. & R-043 & T, A\\ \hline
+\textbf{GSEG-REQ-FUN-002 — Tracking Command Handling} & The Ground Segment shall generate tracking requests for both selected LEO spacecraft, hand them over to the Space Segment communications interface, and make their transmission and execution status available. & R-030, R-044 & T\\ \hline
+\textbf{GSEG-REQ-FUN-003 — Ground Event Classification} & The Ground Segment shall automatically distinguish assessments of valid event data among (a) potential threat, (b) indeterminate event for which a credible threat cannot be excluded, and (c) credibly non-threatening event. When the necessary valid input is missing, invalid or insufficient, the Ground Segment shall declare a separate Assessment Unavailable status instead of assigning a threat class. & R-019, R-013 & T, A\\ \hline
+\textbf{GSEG-REQ-FUN-004 — Authoritative Ground Data Fusion} & The Ground Segment shall fuse timestamped stereoscopic Line-of-Sight (LOS) observations, their uncertainty metadata, and the onboard preliminary trajectory from the two selected LEO spacecraft to produce a refined trajectory and probabilistic impact area. & R-012, R-026, R-027 & T, A\\ \hline
+\textbf{GSEG-REQ-FUN-005 — Automatic First Preliminary Warning} & After receiving and validly assessing observations from both selected LEO spacecraft and producing a refined trajectory and impact-area estimate, the Ground Segment shall automatically deliver a first preliminary warning when (a) a potential threat is assessed or (b) the classification is indeterminate and a credible threat cannot be excluded. The warning shall convey the corresponding uncertainty. No first preliminary warning shall be issued for a credibly non-threatening event or Assessment Unavailable. Delivery shall not require prior operator approval. & R-011, R-013, R-045 & T\\ \hline
+\textbf{GSEG-REQ-FUN-006 — Event Assessment Updates} & The Ground Segment shall update the refined trajectory and impact-area assessment upon receipt of additional tracking data associated with an active event. & R-014 & T\\ \hline
+\textbf{GSEG-REQ-FUN-007 — Warning Revision and Cancellation} & The Ground Segment shall enable an authorized operator to confirm, revise, or cancel a previously delivered warning and to transmit the corresponding update message. & R-046 & T\\ \hline
+\textbf{GSEG-REQ-FUN-008 — Baltic Region Threat Prioritization} & The Ground Segment shall assess events originating throughout the global surveillance area for potential threats to the Baltic region and prioritize the corresponding warning products. & R-049 & T, A\\ \hline
+\textbf{GSEG-REQ-FUN-009 — Non-Offensive Functional Scope} & The Ground Segment shall not provide weapon-guidance, fire-control, interceptor-control, or direct military-response asset control functions. & R-001 & R, I\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.2. Architecture Requirements}\label{architecture-and-configuration}
+\subsection{7.2. Ground Segment Architecture and Configuration Requirements (GSEG-REQ-ARC)}\label{architecture-and-configuration}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-ARC-001 — Single Ground Location} & Fixed operational GSEG infrastructure shall be located at one geographical site. & GSEG baseline & R, I\\ \hline
-\textbf{GSEG-REQ-ARC-002 — Critical-Path Independence} & Automatic delivery of the first warning shall not depend on completion of event archiving, historical analyses or operator review. & R-011, R-045, CONOPS & T, R\\*
+\textbf{GSEG-REQ-ARC-001 — Single-Site Ground Configuration} & The fixed operational infrastructure of the Ground Segment shall be located at one geographical site. & GSEG baseline assumption (\hyperref[scope-and-introduction]{Section 2}) & R, I\\ \hline
+\textbf{GSEG-REQ-ARC-002 — Independence of the Critical Warning Path} & The automatic delivery of the first warning shall not depend on completion of event-data archiving, historical analysis, or operator review activities. & R-011, R-045, CONOPS & T, R\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.3. Performance}\label{performance}
+\subsection{7.3. Ground Segment Performance Requirements (GSEG-REQ-PERF)}\label{performance}\label{system-warning-time-budget}
+
+\textbf{Performance measurement boundaries.} R-011 applies from the first GEO event detection to delivery at the authorized recipient interface. GSEG contributes two separate intervals: reception of the GEO Event Report at GSN to handover of both tracking requests at the GSEG/\allowbreak{}SSEG boundary (≤2 s), and reception at GSN of the complete required LEO products and onboard preliminary trajectory to first-warning delivery for a warning-eligible event (≤15 s). The detailed EWAS stage allocation, including the allocation of the combined cueing stage and integration reserves, is controlled in DDF Section 6.2 and justified in DDJF Section 9.3. These boundaries do not permit additional unaccounted GSEG delay. An unavailable assessment or a credibly non-threatening event is not a first-warning delivery timing case; it remains subject to the applicable functional and status requirements.
+
+\textbf{Operational load and verification context.} The performance requirements apply while the Ground Segment also supports ongoing assessment updates and routine services. The verification load profile is to distinguish concurrent processing jobs, active event records, initial input bursts, subsequent product arrival rates and simultaneous recipient deliveries, including the loss of a redundant equipment domain. The preliminary sizing case in DDF Section 6 is a basis for testing, not an approved upper limit on the number of events or an exclusion from PERF-001/\allowbreak{}002. The mission owner must agree the representative and limiting load conditions before performance qualification. Overload is a loss or degradation of service capability to be indicated under REL-002, not a threat classification. The treatment of an event that first becomes warning-eligible on later evidence requires agreement of the R-011 timing interpretation; receiving a later product does not reset the original detection epoch.
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-PERF-001 — Two-LEO Coordination Time} & The interval from receipt of the GEO report by GSN to handover of requests for both selected LEO spacecraft at the GSEG/\allowbreak{}SSEG boundary, including internal data transfer and selection, shall not exceed \textbf{2 s}. & R-011, R-043 & T, A\\ \hline
-\textbf{GSEG-REQ-PERF-002 — Assessment and Warning Delivery Time} & For events qualified for warning, the interval from GSN receipt of the complete set of two LEO products and the preliminary trajectory to delivery of the warning at the agreed recipient interface, including validation, fusion, the decision and dissemination, shall not exceed \textbf{15 s}. & R-011, R-045 & T, A\\*
+\textbf{GSEG-REQ-PERF-001 — LEO Selection and Tracking-Request Handover Time} & The elapsed time from receipt of the GEO Event Report by the Ground Station Network to handover of tracking requests for both selected LEO spacecraft at the GSEG/\allowbreak{}SSEG boundary, including internal report forwarding and assessment, shall not exceed 2 seconds. & R-011, R-043; \hyperref[performance]{Section 7.3} allocation & T, A\\ \hline
+\textbf{GSEG-REQ-PERF-002 — Ground Assessment and Warning-Delivery Time} & For warning-eligible events, the elapsed time from receipt by the Ground Station Network of both required LEO observation packages and the onboard preliminary trajectory to delivery of the first warning at the authorized recipient interface, including validation, fusion, the warning decision and dissemination, shall not exceed 15 seconds. & R-011, R-045; \hyperref[performance]{Section 7.3} allocation & T, A\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.4. Interfaces}\label{interfaces}
+\subsection{7.4. Segment Interface Requirements (GSEG-REQ-IF)}\label{interfaces}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-IF-001 — SSEG Interface} & GSEG shall exchange commands, telemetry, GEO reports, LEO products and preliminary trajectories through interfaces consistent with the agreed ICDs and the SSEG specification. & R-033, R-042–044, SSEG-REQ-IF-001 & T, R\\ \hline
-\textbf{GSEG-REQ-IF-002 — Warning Recipient Interface} & GSEG \textbf{shall} ensure that each warning delivered through an authorized recipient interface contains the event identifier, refined trajectory, impact-area assessment, \textbf{threat classification} as defined in \texttt{GSEG-REQ-FUN-003}, \textbf{uncertainty information} associated with the trajectory and impact-area assessment, and warning status. GSEG \textbf{shall} record available delivery acknowledgements. & R-003, R-013, R-047, R-048 & T\\ \hline
-\textbf{GSEG-REQ-IF-003 — Orbital and Conjunction Data} & GSEG shall support receipt and forwarding of applicable orbital-conjunction information to mission supervision and the agreed SSEG interface. & SSEG-REQ-IF-004 & T, R\\*
+\textbf{GSEG-REQ-IF-001 — Space Segment Interface} & The Ground Segment shall exchange commands, telemetry, GEO Event Reports, LEO Observation Packages, and Onboard Preliminary Trajectories through interfaces conforming to the agreed ICDs and the Space Segment specification. & R-033, R-042–R-044; SSEG-REQ-IF-001 & T, R\\ \hline
+\textbf{GSEG-REQ-IF-002 — Warning Recipient Interface} & GSEG shall ensure that each warning delivered through an authorized recipient interface contains the event identifier, refined trajectory, impact-area assessment, threat classification as defined in GSEG-REQ-FUN-003, uncertainty information associated with the trajectory and impact-area assessment, and warning status. GSEG shall record available delivery acknowledgements. & R-003, R-013, R-047, R-048 & T\\ \hline
+\textbf{GSEG-REQ-IF-003 — Orbital-Situation Operational Data} & The Ground Segment shall support the reception and forwarding of applicable orbital conjunction information to mission-supervision functions and the agreed Space Segment interface. & SSEG-REQ-IF-004; \hyperref[external-interfaces-and-operational-users]{Section 3.3} interface & T, R\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.5. Data}\label{data-and-retention}
+\subsection{7.5. Data Processing, Traceability and Retention Requirements (GSEG-REQ-DATA)}\label{data-and-retention}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-DATA-001 — Product Traceability} & GSEG shall preserve event identifiers, timestamps and data provenance during reception, processing, exchange and archiving of mission products. & R-012, R-037, R-047 & T\\ \hline
-\textbf{GSEG-REQ-DATA-002 — Input Data Validation} & Before using data in an assessment that can trigger the first warning, GSEG shall check that the packages correspond to the event and contain all data and metadata required for fusion. & R-012, R-027, R-045 & T\\ \hline
-\textbf{GSEG-REQ-DATA-003 — Uncertainty Representation} & GSEG shall associate an impact-area estimate with a defined confidence level and a description of the uncertainty boundaries. & R-013 & T, A\\ \hline
-\textbf{GSEG-REQ-DATA-004 — Complete Event History} & GSEG shall archive applicable source data, classifications, results, decisions to issue or withhold warnings with the reason, warning versions and acknowledgements, and audit data, including after revision or cancellation of a message. & R-037, R-047 & T, I\\ \hline
-\textbf{GSEG-REQ-DATA-005 — Historical Data Retention} & GSEG shall retain mission data for \textbf{at least 5 years}, preserving integrity and availability to authorized users. & R-036 & A, T\\ \hline
-\textbf{GSEG-REQ-DATA-006 — Controlled Archive Use} & GSEG shall make historical data available only to authorized users and processes, for the purposes permitted by R-004. & R-004, R-034, R-041 & T, R\\*
+\textbf{GSEG-REQ-DATA-001 — Mission Product Traceability} & The Ground Segment shall preserve event identifiers, timestamps, and data provenance during reception, processing, exchange between GSEG functions, and recording of mission products. & R-012, R-037, R-047; data dictionary & T\\ \hline
+\textbf{GSEG-REQ-DATA-002 — Assessment Input-Data Validation} & Before admitting received data to an assessment that can trigger the first warning, the Ground Segment shall verify that observation packages are associated with the correct event and contain the data and metadata required for authoritative ground fusion. & R-012, R-027, R-045 & T\\ \hline
+\textbf{GSEG-REQ-DATA-003 — Estimation Uncertainty Representation} & The Ground Segment shall associate impact-area estimates with a defined confidence level and the corresponding description of uncertainty boundaries. & R-013 & T, A\\ \hline
+\textbf{GSEG-REQ-DATA-004 — Complete Event-History Retention} & The Ground Segment shall archive applicable source data, the classification result or Assessment Unavailable status, the warning issue or non-issue decision and its reason, other processing results, warning versions, delivery acknowledgements and audit records, including when a previously issued warning is revised or cancelled. & R-037, R-047 & T, I\\ \hline
+\textbf{GSEG-REQ-DATA-005 — Historical Data Retention} & The Ground Segment shall retain archived mission data for at least five years while preserving their integrity and accessibility to authorized users. & R-036 & A, T\\ \hline
+\textbf{GSEG-REQ-DATA-006 — Controlled Archive Usage} & The Ground Segment shall make historical data available only to authorized users and processes for the purposes permitted by system requirement R-004. & R-004, R-034, R-041 & T, R\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.6. Security}\label{information-security-1}
+\subsection{7.6. Information Security and Access Requirements (GSEG-REQ-SEC)}\label{information-security-1}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-SEC-001 — Role-Based Access Control} & GSEG shall restrict access to operational functions and data according to permissions assigned to user roles. & R-003, R-034 & T\\ \hline
-\textbf{GSEG-REQ-SEC-002 — Transmission Protection} & GSEG shall apply encryption at interfaces according to applicable security requirements and agreed cryptographic boundaries. & R-031 & T, R\\ \hline
-\textbf{GSEG-REQ-SEC-003 — Archive Encryption} & GSEG shall store archived mission data in encrypted form. & R-035 & T, I\\ \hline
-\textbf{GSEG-REQ-SEC-004 — Protection Against Unauthorized Commands} & GSEG shall detect and reject commands whose origin or integrity has not been correctly authenticated at the applicable interface. & R-031, R-032, R-034 & T\\ \hline
-\textbf{GSEG-REQ-SEC-005 — Audit Recording} & GSEG shall record user actions, commands, system events and warning dissemination with identifiers and timestamps. & R-037 & T, I\\*
+\textbf{GSEG-REQ-SEC-001 — Role-Based Access Control} & The Ground Segment shall restrict access to operational functions and data according to permissions assigned to user roles. & R-003, R-034 & T\\ \hline
+\textbf{GSEG-REQ-SEC-002 — Protection of Transmitted Information} & The Ground Segment shall apply communications encryption at system interfaces in accordance with applicable security requirements and the agreed cryptographic boundaries. & R-031 & T, R\\ \hline
+\textbf{GSEG-REQ-SEC-003 — Encryption of Archived Mission Data} & The Ground Segment shall store archived mission data in encrypted form. & R-035 & T, I\\ \hline
+\textbf{GSEG-REQ-SEC-004 — Protection Against Unauthorized Commands} & The Ground Segment shall detect and reject control commands whose origin or integrity has not been successfully authenticated at the relevant interface. & R-031, R-032, R-034 & T\\ \hline
+\textbf{GSEG-REQ-SEC-005 — Operational and Security Audit Recording} & The Ground Segment shall maintain audit records of user activities, command-and-control operations, system events, and warning dissemination, including their identifiers and timestamps. & R-037 & T, I\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.7. Reliability and Availability}\label{reliability-and-availability}
+\subsection{7.7. Reliability and Availability Requirements (GSEG-REQ-REL)}\label{reliability-and-availability}
+
+\textbf{Critical-service availability measurement boundary.} The GSEG critical service is considered ready only when both GSEG-controlled capabilities can operate within their respective deadlines: (a) reception of a valid GEO Event Report by GSN through handover of the two tracking requests to SSEG within 2 s; and (b) reception of complete valid two-LEO observation products and the associated preliminary trajectory at GSN through first-warning delivery at the authorized recipient interface within 15 s for a warning-eligible event.
+
+The assessment uses a rolling 365-day window of continuously scheduled 24/\allowbreak{}7 mission service. Planned maintenance, unplanned outages and GSEG-controlled transport or failover interruptions that prevent either capability count as unavailable time. GSEG-owned RF terminals, site infrastructure, internal transport and controlled warning-egress facilities are included. Independent SSEG spacecraft failures, missing or invalid SSEG inputs originating beyond the agreed boundary, and downstream outages of independently operated recipient systems are excluded from this GSEG allocation and assessed at their respective system interfaces. Links contracted or otherwise controlled by GSEG and necessary for service delivery are not automatically excluded as third-party services. In the absence of real events, readiness may be assessed using controlled test inputs. The definition separates service readiness from the frequency of real events and does not modify the EWAS mission deadline. The overall EWAS requirement >99.9\% and the separate GSEG requirement ≥99.99\% are not interchangeable.
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-REL-001 — Critical-Function Redundancy} & GSEG shall provide redundant execution paths for constellation control and the first warning, allowing these functions to continue after failure of a single element covered by redundancy. & R-017, R-030 & T, A\\ \hline
-\textbf{GSEG-REQ-REL-002 — Indication of Capability Loss} & GSEG shall detect and report to supervisory functions the unavailability of services or connections required for constellation control, assessment and warning delivery. & R-015, R-017, R-030 & T\\ \hline
-\textbf{GSEG-REQ-REL-003 — Critical-Service Operational Availability} & During continuous 24/\allowbreak{}7 operation, GSEG shall provide operational availability of \textbf{at least 99.99\%} for simultaneous readiness of the observation-coordination and first-warning functions specified in Section 3.2. Maintenance downtime and recovery after failures that disable either function shall count as unavailability. & R-015, R-017 & A, T\\*
+\textbf{GSEG-REQ-REL-001 — Redundancy of Critical Functions} & The Ground Segment shall provide redundant execution paths for constellation-control functions and first-warning delivery, enabling these functions to continue following a failure of a single element covered by the redundancy. & R-017, R-030 & T, A\\ \hline
+\textbf{GSEG-REQ-REL-002 — Loss of Operational Capability Indication} & The Ground Segment shall detect and report to mission-supervision functions the unavailability of services or connections required for constellation control, ground event assessment, or warning delivery. & R-015, R-017, R-030 & T\\ \hline
+\textbf{GSEG-REQ-REL-003 — Critical-Service Operational Availability} & During 24/\allowbreak{}7 operational mission service, GSEG shall achieve at least 99.99\% operational availability for the simultaneously ready critical GSEG-controlled tasking and first-warning capabilities defined in \hyperref[reliability-and-availability]{Section 7.7}. Measured critical-service downtime shall include planned maintenance and fault recovery causing either capability to be unavailable. & R-015, R-017 & A, T\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.8. Operations}\label{supervision-and-operations}
+\subsection{7.8. Mission Operations and Supervision Requirements (GSEG-REQ-OPS)}\label{supervision-and-operations}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-OPS-001 — Operator Situational Awareness} & GSEG shall present authorized operators with the available event location, trajectory, impact area, confidence level, uncertainty bounds and classification and decision status (warning issued, withheld because of the absence of a threat, or assessment impossible). & R-028, R-029, R-046 & T, I\\ \hline
-\textbf{GSEG-REQ-OPS-002 — Mission Monitoring} & GSEG shall present operators with current spacecraft, ground-service and command status and anomalies affecting mission execution. & R-029, R-030, R-033 & T\\*
+\textbf{GSEG-REQ-OPS-001 — Operator Situational Awareness} & The Ground Segment shall present authorized operators with the available event location, refined trajectory, probabilistic impact area, confidence level and uncertainty boundaries, together with the threat classification and warning decision/\allowbreak{}status. The presentation shall distinguish a warning issued, no warning because a credible threat is excluded, and Assessment Unavailable because required valid data are missing or insufficient. & R-028, R-029, R-046 & T, I\\ \hline
+\textbf{GSEG-REQ-OPS-002 — Mission Status Monitoring} & The Ground Segment shall provide operators with current spacecraft status, ground operational service status, and command status, including identification of anomalies affecting mission execution. & R-029, R-030, R-033 & T\\*
 \end{longtable}
 \endgroup
 
-\subsection{7.9. Verification}\label{integrated-verification}
+\subsection{7.9. Integrated Ground Segment Verification Requirements (GSEG-REQ-VER)}\label{integrated-verification}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.27}|P{0.46}|P{0.16}|P{0.11}|}
+\begin{longtable}{|P{0.26}|P{0.45}|P{0.16}|P{0.13}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Identifier and title} & \GSEGHeaderText{Requirement} & \GSEGHeaderText{Source} & \GSEGHeaderText{Method}\\ \hline
+\GSEGHeaderText{Requirement ID and title} & \GSEGHeaderText{Normative requirement} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Verification}\\ \hline
 \endhead
 \hline\endlastfoot
-\textbf{GSEG-REQ-VER-001 — Scenario Verification} & GSEG functions relevant to warning shall be verified in representative simulations of different events, communications conditions and data availability. & R-038 & A, R\\ \hline
-\textbf{GSEG-REQ-VER-002 — HIL Testing of Critical Functions} & Before operational deployment, critical GSEG processing and automatic-warning functions shall undergo HIL tests with representative SSEG data or an emulator. & R-039 & T\\ \hline
-\textbf{GSEG-REQ-VER-003 — Integrated-Chain Validation} & GSEG shall participate in complete exercises with SSEG and an authorized recipient interface, measuring time and confirming assessment of data from two LEO spacecraft before the first warning. & R-011, R-040, R-045 & T\\*
+\textbf{GSEG-REQ-VER-001 — Scenario-Based Verification} & Ground Segment functions relevant to warning generation shall be verified through representative simulation scenarios covering varied events, transmission conditions, and data availability. & R-038 & A, R\\ \hline
+\textbf{GSEG-REQ-VER-002 — Hardware-in-the-Loop Testing of Critical Functions} & Before operational deployment, critical ground data-processing and automatic-warning functions shall undergo Hardware-in-the-Loop testing with representative inputs from the Space Segment or its emulator. & R-039 & T\\ \hline
+\textbf{GSEG-REQ-VER-003 — Integrated Warning-Chain Operational Validation} & The Ground Segment shall participate in end-to-end exercises involving the Space Segment and an authorized recipient interface, including measurement of time boundaries and verification that observations from two LEO spacecraft are assessed before the first warning. & R-011, R-040, R-045 & T\\*
 \end{longtable}
 \endgroup

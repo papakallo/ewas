@@ -2,27 +2,67 @@
 
 \subsection{2.1. Primary Documents}\label{primary-documents}
 
+The following documents form the basis of the GSEG design. AD and RD identifiers retain the meanings assigned in the GSEG TRS; no competing reference register is established.
+
 \begingroup\GSEGTableStyle{2}
-\begin{longtable}{|P{0.43}|P{0.57}|}
+\begin{longtable}{|P{0.48}|P{0.52}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Source} & \GSEGHeaderText{Role in the DDF}\\ \hline
+\GSEGHeaderText{Document} & \GSEGHeaderText{Relevance to the GSEG DDF}\\ \hline
 \endhead
 \hline\endlastfoot
-EWAS System Report (AD-01) & requirements R-001–R-049, mission, CONOPS, WBS\\ \hline
-EWAS-HSB-GSEG-TRS-02, Issue 0.7 & segment requirements and RTM\\ \hline
-EWAS-HSB-SSEG-TRS-03 (AD-10) & satellite interfaces and functions, particularly ISL\\ \hline
-ECSS-E-ST-10C, ECSS-E-ST-10-06C & systems engineering and requirements documentation\\ \hline
-ECSS-E-ST-10-24C Rev.1 (AD-06) & interface management\\ \hline
-ECSS-E-ST-40C Rev.1 (AD-07) & software\\ \hline
-EWAS System Data Dictionary (RD-06) & product nomenclature\\ \hline
-ECSS-Q-ST-30-09C /\allowbreak{} ECSS-Q-ST-40-12C (RD-07/\allowbreak{}RD-08) & availability and fault tree analysis\\*
+AD-01 — EWAS System Report & Mission concept and parent system requirements R-001–R-049.\\ \hline
+EWAS-HSB-GSEG-TRS-02 — GSEG TRS, Issue 0.7 working baseline & Segment requirements and RTM underpinning the design.\\ \hline
+AD-10 — EWAS-HSB-SSEG-TRS-03, Issue 1.5 (2026) & Peer SSEG requirements and GSEG–SSEG interface conditions.\\ \hline
+EWAS-HSB-SSEG-DDF-03, Section 6.4 & Peer segment timing allocation and budget context.\\ \hline
+AD-02 — ECSS-E-ST-10C Rev.1 (2017) & Systems engineering principles and scope of DDF/\allowbreak{}DJF (Annexes G and K).\\ \hline
+AD-03 — ECSS-E-ST-10-06C (2009) & Rules for specifying and identifying technical requirements.\\ \hline
+AD-06 — ECSS-E-ST-10-24C Rev.1 (2024) & Interface management and documentation.\\ \hline
+AD-07 — ECSS-E-ST-40C Rev.1 (2025) & GSEG subsystem software design and development, to the extent adopted by the project.\\ \hline
+RD-06 — EWAS System Data Dictionary & Preliminary data-product nomenclature; not a substitute for agreed ICDs.\\ \hline
+RD-07 — ECSS-Q-ST-30-09C (2008) & Methods of availability analysis and allocation; reference document without a claim of formal tailoring.\\ \hline
+RD-08 — ECSS-Q-ST-40-12C (2008) & Fault-tree analysis, including common-cause failures.\\*
 \end{longtable}
 \endgroup
 
-\subsection{2.2. Configuration and ICDs}\label{configuration-and-interface-documentation}
+Other standards and documents governing verification, security and operations remain cited in the relevant sections and controlled project document register. Their application is subject to approved tailoring.
 
-Final protocols, frames, cryptographic boundaries, delays, synchronization, number of channels and acknowledgement rules require agreed ICDs. The DDF source files and registers describe the current assumptions and do not replace the ICDs.
+The following technical background references support the preliminary definition of DPS functions in \hyperref[critical-warning-chain]{Section 4.3.1}. They are informative references local to this DDF, not additional applicable standards or changes to the TRS AD/\allowbreak{}RD register.
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.55}|P{0.45}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Reference} & \GSEGHeaderText{Relevance to the design}\\ \hline
+\endhead
+\hline\endlastfoot
+DF-R1 — F. Samadzadegan, A. Toosi and F. Dadrass Javan, \emph{A critical review on multi-sensor and multi-platform remote sensing data fusion approaches: current status and prospects}, International Journal of Remote Sensing, 46(3), 1327–1402 (2025), DOI: 10.1080/\allowbreak{}01431161.2024.2429784. & General levels of remote-sensing data fusion and the need for compatible spatial, temporal and quality information.\\ \hline
+DF-R2 — \emph{Distributed Multisensor Data Fusion under Unknown Correlation and Data Inconsistency}, Sensors, 17(11), 2472 (2017), DOI: 10.3390/\allowbreak{}s17112472. & General limitations of combining dependent estimates and inconsistent information.\\ \hline
+DF-R3 — NIST, \emph{AI Risk Management Framework (AI RMF 1.0)}, NIST AI 100-1 (2023), Section 3.1, \href{https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/}{Valid and Reliable}. & Representative validation data, reliability and assessment of classification errors if a learned component is selected.\\ \hline
+DF-R4 — FAA, \emph{Procedures for Handling Airspace Matters}, Chapter 31, Section 3, \href{https://www.faa.gov/air\_traffic/publications/atpubs/pham\_html/chap31\_section\_3.html}{Commercial Space Operations}. & Example of civil space-operation notifications; not an established EWAS operational data interface.\\ \hline
+DF-R5 — V. Franc, D. Prusa and V. Voracek, \emph{Optimal Strategies for Reject Option Classifiers}, Journal of Machine Learning Research, 24(11), 1–49 (2023), \href{https://jmlr.org/papers/v24/21-0048.html}{publication}. & General concept of classification with an option to abstain from a decision under uncertainty; not a validated EWAS classifier.\\*
+\end{longtable}
+\endgroup
+
+The following informative references concern operator information quality and subsequent civil-protection alert messages; they do not prescribe an EWAS update interval or select an alert protocol.
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.55}|P{0.45}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Reference} & \GSEGHeaderText{Relevance to the design}\\ \hline
+\endhead
+\hline\endlastfoot
+OP-R1 — NASA, \emph{NASA Spaceflight Human-System Standard, Volume 2: Human Factors, Habitability, and Environmental Health}, Chapter 10, \href{https://www.nasa.gov/reference/10-0-crew-interfaces-vol-2/}{Crew Interfaces}, including Section 10.2.7. & General human-interface principles for data currency, indication of stale or missing information, and update rates appropriate to operator tasks; used as informative guidance, not an applicable crew standard for GSEG.\\ \hline
+OP-R2 — OASIS, \emph{Common Alerting Protocol Version 1.2}, OASIS Standard, 1 July 2010, \href{https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html}{Section 3.2.1, alert element}. & Example of distinct initial, update and cancellation messages referencing earlier alerts; no CAP protocol selection is made for EWAS.\\*
+\end{longtable}
+\endgroup
+
+Additional informative reference for capacity planning: CP-R1 — Beyer et al. (eds.), \emph{Site Reliability Engineering}, O’Reilly (2016), \href{https://sre.google/sre-book/service-best-practices/}{Production Services Best Practices} and \href{https://sre.google/sre-book/handling-overload/}{Handling Overload}. Used for the principle of workload-based load testing and explicit overload behavior, not for a numerical GSEG capacity requirement.
+
+\subsection{2.2. Configuration and Interface Documentation}\label{configuration-and-interface-documentation}
+
+Definitions of shared interfaces are controlled in agreed Interface Control Documents (ICDs). Until a relevant ICD has an approved issue, the DDF description establishes interface boundaries and exchange products but does not claim approval of a format, protocol, data rate, acknowledgement rule or security boundary.
+
+When a requirement or agreed interface changes, the relevant allocations and design definitions are updated under configuration control. The DDF source and parameter registers identify the current design assumptions; they do not replace controlled ICDs or establish new parent-level requirements.
 
 \subsection{2.3. Terminology}\label{terminology}
 
-Names and abbreviations are adopted in accordance with the TRS. In particular, \textbf{GSEG} denotes one geographical site, while \textbf{GIS A/\allowbreak{}B domains} denote two independently maintainable \emph{equipment domains at the same site}; these are not two geographical centers.
+The terminology of the EWAS System Report, GSEG TRS and ECSS glossary applies. FD denotes Flight Dynamics; GIS denotes Ground Infrastructure Subsystem; ICD denotes Interface Control Document. The statuses B, P and A/\allowbreak{}V are defined in \hyperref[design-maturity]{Section 1.3}. GIS A/\allowbreak{}B refers to two equipment domains at the same GSEG site, not two geographical centers. Assessment Unavailable in the TRS and “assessment impossible” in the design documentation denote the same status.

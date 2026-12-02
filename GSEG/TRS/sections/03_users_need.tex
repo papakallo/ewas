@@ -1,36 +1,50 @@
-\section{3. User Needs}\label{user-needs}
+\section{3. User's Need Presentation}\label{user-needs}
 
-\subsection{3.1. Operational Context}\label{operational-context}
+\subsection{3.1. Operational Context and Intended Users}\label{operational-context}
 
-EWAS delivers warnings to authorized national institutions and provides GSEG operators with supervision of the constellation, observation data, events and warnings. The principal needs are timeliness, reliable data fusion, representation of uncertainty, the ability to update warnings, security, auditability and service continuity.
+The Ground Segment is developed to make the information acquired by the EWAS spacecraft useful to authorized institutions in a time-critical operational context. A detection alone is not a complete user service: the user needs an assessment supported by the available observations, an intelligible indication of uncertainty, and timely delivery of the result. GSEG is therefore a component of the larger EWAS system, not an independent product capable of satisfying the final user's needs without SSEG.
 
-\subsection{3.2. Time Budget and Availability Boundary}\label{system-warning-time-budget}
+The principal external users are authorized national crisis-management and civil-protection authorities. They need actionable situational information for their own authorized responsibilities, including the estimated trajectory and possible impact region, confidence information, warning status and subsequent corrections. The authority remains responsible for decisions and public alerting beyond the EWAS interface.
+
+Internal users include mission operators, authorized technical and maintenance personnel, and authorized users of retained mission data. Mission operators need a coherent picture of spacecraft, ground-service and event status, together with the ability to supervise mission activities and make authorized post-warning decisions. Technical personnel need information on system health, capability loss and service restoration. Authorized historical-data users need traceable source information, analysis products and operational records for purposes permitted by R-004; access is limited by the applicable permissions.
+
+\subsection{3.2. User Needs and Expected Service}\label{trs-3-2}
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.49}|P{0.28}|P{0.23}|}
+\begin{longtable}{|P{0.24}|P{0.59}|P{0.17}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Stage} & \GSEGHeaderText{Responsibility} & \GSEGHeaderText{Maximum limit}\\ \hline
+\GSEGHeaderText{Need} & \GSEGHeaderText{Required EWAS /\allowbreak{} GSEG capability} & \GSEGHeaderText{Source}\\ \hline
 \endhead
 \hline\endlastfoot
-GEO detection and report to GSN & SSEG & 10 s\\ \hline
-Selection of two LEO spacecraft and request handover & GSEG & \textbf{2 s}\\ \hline
-Command routing to the selected LEO spacecraft & SSEG & 3 s\\ \hline
-LEO observations, preliminary trajectory and data return to GSN & SSEG & 30 s\\ \hline
-Assessment and first warning (for warning-qualified events) & GSEG & \textbf{15 s}\\ \hline
-\textbf{From initial GEO detection to the recipient interface} & \textbf{EWAS} & \textbf{60 s}\\*
+Timely warning & Deliver the first warning to an authorized interface within 60 s of GEO detection for events qualified for automatic warning after assessment of two-LEO observations. & R-011, R-045\\ \hline
+Reliable assessment & Produce a refined trajectory and probabilistic impact region from validated observations and ground-based fusion. & R-012, R-026, R-027\\ \hline
+Clear presentation of results & Provide event location, trajectory, impact region, confidence level and uncertainty bounds, together with the distinction between an assessed threat and unavailable assessment. & R-013, R-028, R-029\\ \hline
+Up-to-date information & Update estimates and warning messages as additional observations or authorized revisions become available. & R-014, R-046\\ \hline
+Operational continuity & Maintain continuous readiness, supporting EWAS availability >99.9\% and the separate GSEG critical-service requirement ≥99.99\%, with appropriate redundancy. & R-015, R-017, R-030; GSEG-REQ-REL-003\\ \hline
+Secure access & Protect communications and data and restrict access to authorized persons, processes and institutions. & R-003, R-031–R-035\\ \hline
+Accountability & Retain event data, warning versions, acknowledgements and audit records for at least five years. & R-004, R-036, R-037, R-047\\ \hline
+Threat prioritization & Assess events throughout the global surveillance area for potential threats to the Baltic region and prioritize the corresponding products. & R-049\\*
 \end{longtable}
 \endgroup
 
-The 2 and 15 s limits apply to two separate periods of GSEG responsibility, respectively. No warning is sent for events assessed as non-threatening or when the status is “assessment impossible”. Subsequent operator updates do not block the first warning.
+The 60 s deadline describes the end-to-end service expected by the final user. The separate GSEG performance requirements and their measurement boundaries are defined in \hyperref[performance]{Section 7.3}; the detailed allocation across EWAS elements is documented in DDF Section 6.2. Likewise, the readiness of GSEG-controlled critical services and its availability measurement boundary are defined in \hyperref[reliability-and-availability]{Section 7.7}. These allocations are not claims that the complete EWAS system already achieves the corresponding performance.
 
-\textbf{Interface requiring agreement:} the sum of the SSEG stage limits 10+3+30 is 43 s, whereas SSEG-REQ-PERF-001 specifies an overall limit of 45 s. This does not automatically violate the 60 s limit if the stage limits cover the entire SSEG time. To demonstrate compliance of EWAS as a whole, the completeness of these stages, their measurement boundaries and the absence of additional inter-stage overheads must be confirmed; without such agreement, the inequality 45+2+15≤60 \textbf{does not hold}. The GSEG TRS does not unilaterally change SSEG requirements.
+The user also needs a clear distinction between a credible non-threatening assessment and a situation in which insufficient information prevents a valid assessment. The absence of an external warning is not itself proof that an event is harmless. The operational concept in \hyperref[selected-concept-and-product-presentation]{Section 4} and the functional requirements in \hyperref[gseg-technical-requirements]{Section 7} describe how these outcomes are represented.
 
-\textbf{GSEG critical-service availability:} simultaneous readiness to: (a) accept a GEO report and hand over requests for both LEO spacecraft within 2 s; (b) following receipt of valid products from two LEO spacecraft and the preliminary trajectory, assess and deliver a qualified warning within 15 s. Measurements cover a rolling 365-day period, 24/\allowbreak{}7, including failures, maintenance and repairs. RF equipment, network, infrastructure, egress and contracted links controlled by GSEG are included; independent failures of SSEG spacecraft and recipient systems beyond the interface are excluded. Readiness can be tested with synthetic inputs when there are no actual events.
+\subsection{3.3. Relationship with Other EWAS Products and External Interfaces}\label{external-interfaces-and-operational-users}
 
-\subsection{3.3. Users and Interfaces}\label{external-interfaces-and-operational-users}
+GSEG depends on the Space Segment for detection reports and observation products and provides the communications and ground services needed to coordinate follow-up activities. SSEG is responsible for the spacecraft and onboard communications network; GSEG uses the agreed space-to-ground interface rather than defining the internal satellite architecture. The warning service also depends on the external institutions receiving its products and on the authorized providers of orbital information used for mission operations.
 
-\begin{itemize}
-\item \textbf{SSEG:} GEO report, two LEO requests, two observation packages, onboard trajectory, telemetry/\allowbreak{}commands; interface according to ICD.
-\item \textbf{Warning recipient:} messages, revisions, cancellations, status and available acknowledgements; R-011 boundary.
-\item \textbf{Orbital-data providers:} position and conjunction data for MCC and SSEG.
-\end{itemize}
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.20}|P{0.30}|P{0.50}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Interface} & \GSEGHeaderText{External counterpart} & \GSEGHeaderText{Scope}\\ \hline
+\endhead
+\hline\endlastfoot
+Space-to-Ground & GEO/\allowbreak{}LEO spacecraft (SSEG) & Commands, telemetry, event reports and observation data; parameters consistent with agreed ICDs and SSEG TRS.\\ \hline
+Warning Delivery & Authorized national authorities & First warnings, updates, message status and available delivery acknowledgements. The authorized recipient interface is the endpoint of R-011.\\ \hline
+Operational Data Exchange & Authorized providers of space surveillance and tracking (SST) services, e.g. EU SST and Space-Track. & Orbital data for satellites and other space objects, and Conjunction Data Messages (CDMs) concerning predicted close approaches, used by MCC to assess collision risk and plan safe satellite operations.\\*
+\end{longtable}
+\endgroup
+
+MCC supervises mission operations and coordinates flight dynamics, orbit prediction, conjunction assessment and operator-approved plans. C\&C uses available orbital products for automatic observation coordination and manages command validation and execution. The exact formats, exchange protocols and responsibilities at system boundaries are defined in the applicable ICDs. The detailed selected concept and product definition are given in \hyperref[selected-concept-and-product-presentation]{Section 4} and in the DDF, respectively.

@@ -40,27 +40,28 @@ The cases below constitute a \textbf{proposed activity matrix}, not confirmed sp
 \endhead
 \hline\endlastfoot
 GSEG-QV-01 & GSN/\allowbreak{}C\&C test: GEO report, MCC data, GSN path failure, 2+1 selection & Two initial requests within ≤2 s, selection of a valid pair and reserve (where possible); status of absent candidate & To be developed\\ \hline
-GSEG-QV-02 & DPS/\allowbreak{}EWS HIL: two valid LEO packages and trajectory, load, four classification outcomes & Warning only for qualifying outcomes; correct uncertainty; delivery within ≤15 s & To be developed\\ \hline
+GSEG-QV-02 & DPS/\allowbreak{}EWS HIL: two valid LEO packages and trajectory, load, three threat classes and Assessment Unavailable & Warning only for qualifying outcomes; correct uncertainty; delivery within ≤15 s & To be developed\\ \hline
 GSEG-QV-03 & SSEG integration through emulator or representative network configuration & Valid complete products from two LEO spacecraft, preserved identifiers, times and authenticity & To be developed\\ \hline
-GSEG-QV-04 & Geometry and dynamic-routing simulation: two GEO spacecraft, node/\allowbreak{}ISL failure, QoS queues & Demonstrate applicable route and stage timing allocations for defined cases; record assumptions and boundary points & To be developed\\ \hline
-GSEG-QV-05 & Loss of GIS domain with 10 admitted events and maintenance & Demonstration of correct 2/\allowbreak{}15 s boundaries and preservation of state after a single failure covered by redundancy & To be developed\\ \hline
+GSEG-QV-04 & Geometry and dynamic-routing simulation & Demonstrate applicable route and stage timing allocations for defined cases; record assumptions and boundaries & To be developed\\ \hline
+GSEG-QV-05 & Loss of GIS domain under mixed assessment workload and maintenance & Check 2/\allowbreak{}15 s boundaries, service status and state continuity after a covered single failure & To be developed\\ \hline
 GSEG-QV-06 & RBD/\allowbreak{}FTA, common utilities, UPS/\allowbreak{}generator, failures and repairs & Demonstration of ≥99.99\% critical-service availability based on acceptable data and subsequent measurements & To be developed\\ \hline
 GSEG-QV-07 & Archive and data traceability: delayed DAS, restoration, 5-year retention & No blocking of warning, complete traceability and justified capacity/\allowbreak{}retention & To be developed\\ \hline
 GSEG-QV-08 & Security: roles, encryption, command authentication, audit and test/\allowbreak{}operations separation & No unauthorized access or commands, correct audit records and environment isolation & To be developed\\ \hline
-GSEG-QV-09 & Two EWS paths: interruption of one path, warning-version change and acknowledgement handling & Verify event identifier, refined trajectory, impact-area assessment, threat classification distinct from uncertainty, warning status and available delivery acknowledgements; preserve version, deadline and authentication without uncontrolled duplicates & To be developed\\ \hline
-GSEG-QV-10 & Integrated EWAS chain with SSEG and test recipient & Measure the complete chain against the 60 s limit and record intermediate stage boundaries, including the GSEG selection interval within the SSEG DDF Steps 1--3 subtotal & To be developed\\ \hline
+GSEG-QV-09 & EWS paths, interruption, warning-version change and acknowledgement handling & Verify all IF-002 fields, distinct classification and uncertainty, authorization, version, delivery and acknowledgement records & To be developed\\ \hline
+GSEG-QV-10 & Integrated EWAS chain with SSEG and test recipient & Measure full chain against 60 s; record stage boundaries, counting GSEG selection once & To be developed\\ \hline
 GSEG-QV-11 & Failure of one LEO spacecraft after 2+1 selection: early and late, valid/\allowbreak{}invalid reserve geometry & Correct replacement request; two valid observations \textbf{and consistent trajectory for the new pair}; no unjustified 60 s declaration & To be developed\\ \hline
-GSEG-QV-12 & Arrival of 10, 11 and 20 events, later urgent event, loss of one domain & Reservation and priorities without losing events; explicit saturation and measurement of deadlines for load covered by guarantee & To be developed\\*
+GSEG-QV-12 & Initial-only, continuing-only and mixed workload, saturation and loss of one domain & Measure initial timing, update latency, queue and saturation indication; determine limiting load without treating it as a TRS exemption & To be developed\\ \hline
+GSEG-QV-13 & Continued assessment and operator review: updated, delayed and missing products, revised assessment versions, cancellation and close-out & Verify automatic internal updates, stale-data indication, operator authorization and version association; distinguish cancellation from event closure & To be developed\\*
 \end{longtable}
 \endgroup
 
-Before testing, each case must define configuration, stimulus list, data versions, load scope, measurement start and end points, clock accuracy, expected result, anomaly handling and conditions for repetition. The proposed ten-event count is a P load scenario, not a limit on the number of actual events.
+Before testing, each case must define configuration, stimulus list, data versions, load scope, measurement start and end points, clock accuracy, expected result, anomaly handling and conditions for repetition. The mixed-load case is P; it does not limit actual events or relax TRS performance requirements.
 
 \subsubsection{8.2.3. Validation of Models}\label{ddjf-8-2-3}
 
 \textbf{ISL communications model:} predicted contacts, delays and failovers must be compared with results of independent orbit/\allowbreak{}topology simulation and HIL bench results; normal and failed options must be checked. SSEG TRS declarations are model requirements, not model validation.
 
-\textbf{Performance model:} C\&C and DPS times require measurement on a representative configuration. The model should distinguish selection of three candidates within 0.90 s from the time to issue any subsequent replacement command, and measure 10/\allowbreak{}11/\allowbreak{}20 events, queue ordering and failover to one domain.
+\textbf{Performance model:} use representative configurations and workload traces to measure initial-assessment, subsequent-update and shared-service demand, including saturation and single-domain operation. Record service times, waiting, publication and delivery timestamps; validate the model against measurements.
 
 \textbf{RBD/\allowbreak{}FTA availability model:} failure data, repair times and independence assumptions must be validated using equipment data, common-cause analysis and failure-test results. The numerical 90+10 ppm division alone is not a validated model.
 
@@ -82,19 +83,19 @@ The summary covers \textbf{all 35 requirements of Chapter 7 of GSEG TRS}. T/\all
 \hline\endlastfoot
 GSEG-REQ-FUN-001 & T, A & QV-01/\allowbreak{}04/\allowbreak{}11: selection of two LEO spacecraft, reserve candidate and valid geometry & O\\ \hline
 GSEG-REQ-FUN-002 & T & QV-01/\allowbreak{}03/\allowbreak{}11: two initial requests, status and conditional replacement request & O\\ \hline
-GSEG-REQ-FUN-003 & T, A & QV-02: four classification outcomes, criteria and reference data & O\\ \hline
+GSEG-REQ-FUN-003 & T, A & QV-02: three threat classes and Assessment Unavailable, criteria and reference data & O\\ \hline
 GSEG-REQ-FUN-004 & T, A & QV-02/\allowbreak{}03: fusion of both observations and onboard trajectory & O\\ \hline
 GSEG-REQ-FUN-005 & T & QV-02/\allowbreak{}09: automatic warning only for applicable cases & O\\ \hline
-GSEG-REQ-FUN-006 & T & QV-02: update of estimates after additional observations & O\\ \hline
-GSEG-REQ-FUN-007 & T & QV-09: authorized revision, cancellation and version control & O\\ \hline
+GSEG-REQ-FUN-006 & T & QV-02/\allowbreak{}13: automatic assessment updates after valid additional observations & O\\ \hline
+GSEG-REQ-FUN-007 & T & QV-09/\allowbreak{}13: authorized confirmation, revision, cancellation and version control & O\\ \hline
 GSEG-REQ-FUN-008 & T, A & QV-02/\allowbreak{}12: preliminary and verified priority without replacing DPS decision & O\\ \hline
 GSEG-REQ-FUN-009 & R, I & Review of functions and configuration: absence of offensive functions & O\\ \hline
 GSEG-REQ-ARC-001 & R, I & Review of facility layout and single-site boundaries & O\\ \hline
 GSEG-REQ-ARC-002 & T, R & QV-05/\allowbreak{}07: warning with unavailable MCC and DAS & O\\ \hline
 GSEG-REQ-PERF-001 & T, A & QV-01/\allowbreak{}11/\allowbreak{}12: ≤2 s for 2+1 selection and handover of two initial requests; load within TRS boundaries must be formally established & O\\ \hline
-GSEG-REQ-PERF-002 & T, A & QV-02/\allowbreak{}09/\allowbreak{}12: ≤15 s for qualified events; load >10 must not be considered excluded from TRS without agreement & O\\ \hline
+GSEG-REQ-PERF-002 & T, A & QV-02/\allowbreak{}09/\allowbreak{}12: ≤15 s for qualified events under agreed representative workload; no unilateral load exclusion & O\\ \hline
 GSEG-REQ-IF-001 & T, R & QV-03: formats, authenticity and SSEG interface boundaries & O\\ \hline
-GSEG-REQ-IF-002 & T & QV-09: verify required warning fields (event identifier, refined trajectory, impact area, threat classification, associated uncertainty and warning status), field separation, version and available delivery-acknowledgement records & O\\ \hline
+GSEG-REQ-IF-002 & T & QV-09: required warning fields, classification distinct from uncertainty, versions and acknowledgement records & O\\ \hline
 GSEG-REQ-IF-003 & T, R & QV-01/\allowbreak{}03: currency and flow of orbital products & O\\ \hline
 GSEG-REQ-DATA-001 & T & QV-03/\allowbreak{}07: identifiers, timestamps, provenance & O\\ \hline
 GSEG-REQ-DATA-002 & T & QV-02: completeness and consistency check of event products & O\\ \hline
@@ -110,8 +111,8 @@ GSEG-REQ-SEC-005 & T, I & QV-08: traceable audit records & O\\ \hline
 GSEG-REQ-REL-001 & T, A & QV-05/\allowbreak{}12: failure of a \textbf{GSEG} element and continuity of critical services; loss of a spacecraft is an SSEG interface scenario, not a GSEG failure & O\\ \hline
 GSEG-REQ-REL-002 & T & QV-05/\allowbreak{}06/\allowbreak{}12: explicit saturation and capability-loss status in MCC & O\\ \hline
 GSEG-REQ-REL-003 & A, T & QV-06: RBD/\allowbreak{}FTA and 24/\allowbreak{}7 readiness ≥99.99\%, including maintenance & O\\ \hline
-GSEG-REQ-OPS-001 & T, I & QV-02: MCC display of assessments, uncertainty and decision status & O\\ \hline
-GSEG-REQ-OPS-002 & T & QV-05: spacecraft, service and command states and anomalies & O\\ \hline
+GSEG-REQ-OPS-001 & T, I & QV-02/\allowbreak{}13: assessment, uncertainty, currency and decision status in MCC & O\\ \hline
+GSEG-REQ-OPS-002 & T & QV-05/\allowbreak{}13: spacecraft, service, command status, anomalies and information currency & O\\ \hline
 GSEG-REQ-VER-001 & A, R & Review of simulation scenarios and scope of their results & O\\ \hline
 GSEG-REQ-VER-002 & T & QV-02/\allowbreak{}03/\allowbreak{}05: HIL of critical functions before operation & O\\ \hline
 GSEG-REQ-VER-003 & T & QV-10: full chain with SSEG and recipient interface & O\\*
@@ -138,7 +139,7 @@ Test/\allowbreak{}operations configuration and commissioning & Isolation of SSEG
 \end{longtable}
 \endgroup
 
-\textbf{Additional verification condition:} GSEG-QV-10 should measure the complete end-to-end interval against the 60 s limit and record intermediate boundaries so that no handover or delay is omitted or counted twice. The current allocation is 43 s of SSEG-owned stages plus 17 s of GSEG-owned stages; the SSEG DDF's 40--45 s Steps 1--3 subtotal includes GSEG's 2 s selection interval. Any future increase in elapsed SSEG time beyond the current 43 s allocation must be assessed against the system limit; an additional 2 s with GSEG unchanged would produce a 62 s total. A single nominal result at or below 60 s does not close analysis of boundary cases, queues and failovers.
+\textbf{Additional verification condition:} QV-10 records the complete 60 s interval and stage boundaries; QV-13 separately records observation epoch, product reception, assessment publication and authorized subsequent delivery. The 15 s MCC status-review test is not a recurring warning deadline. The interpretation of the first warning after a later qualifying assessment requires agreement with the system requirement owner; T0 is not reset.
 
 \subsection{8.3. Acceptance Verification}\label{ddjf-8-3}
 
@@ -154,6 +155,6 @@ Pass criteria are linked to TRS requirements and qualification results. In parti
 
 The register covers 35 TRS requirements. \textbf{0 of 35 can currently be designated verified on the basis of the available reports}; additional verification records are required for all. This does not mean the design cannot meet requirements, but that formally identified and accepted evidence is not yet available.
 
-The principal closure conditions are: (1) approved VP and VCD register; (2) agreed ICDs; (3) ISL communications and topology report; (4) validated DPS performance and qualification analyses; (5) availability model with common failures; (6) complete critical-utilities balance; (7) HIL and integrated test of the full chain; and (8) acceptance of a defined configuration. Results and open actions must be transferred to the DDJF Chapter 4 synthesis.
+The principal closure conditions are: (1) approved VP and VCD register; (2) agreed ICDs; (3) ISL communications and topology report; (4) validated DPS performance and qualification analyses; (5) availability model with common failures; (6) complete critical-utilities balance; (7) HIL and integrated test of the full chain; and (8) acceptance of a defined configuration. Results and open actions must be transferred to the DDJF \hyperref[ddjf-4]{Chapter 4} synthesis.
 
 \par\noindent{\color{TableBorderBlue}\rule{\linewidth}{0.4pt}}\par

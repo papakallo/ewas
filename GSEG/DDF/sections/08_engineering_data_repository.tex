@@ -1,34 +1,40 @@
 \section{8. Engineering Data Repository}\label{engineering-data-repository}
 
-\subsection{8.1. Scope}\label{identification-and-scope}
+\subsection{8.1. Identification and Scope}\label{identification-and-scope}
 
-The GSEG design repository comprises controlled requirements, parameters, ICDs, calculations and configurations. It \textbf{is not} the DAS operational data archive. Repository source version control does not substitute for a register of values and evidence.
+The GSEG engineering data repository contains controlled definitions of the segment design, particularly parameters, configurations, source documents and links among them. It is not the operational DAS archive, which stores EWAS mission data.
+
+Project-documentation sources are maintained in the GitHub repository \texttt{papakallo/\allowbreak{}ewas}, including \texttt{GSEG/\allowbreak{}TRS/\allowbreak{}}, \texttt{GSEG/\allowbreak{}DDF/\allowbreak{}} and \texttt{GSEG/\allowbreak{}DDJF/\allowbreak{}}. Version control of source files does not itself constitute a complete register of all engineering parameters. GSEG therefore provides for a controlled project parameter register linked to document versions.
 
 \subsection{8.2. Data Collections and Their Status}\label{engineering-data-collections}
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.27}|P{0.38}|P{0.35}|}
+\begin{longtable}{|P{0.28}|P{0.38}|P{0.34}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Element} & \GSEGHeaderText{Source} & \GSEGHeaderText{Status}\\ \hline
+\GSEGHeaderText{Data collection} & \GSEGHeaderText{Location /\allowbreak{} reference} & \GSEGHeaderText{Status}\\ \hline
 \endhead
 \hline\endlastfoot
-Requirements and RTM & GSEG TRS, Chapters 7 and 8 & exist, 35 requirements\\ \hline
-Functional/\allowbreak{}physical architecture & this DDF, Chapters 4–5 & preliminary\\ \hline
-Parameters and availability & DDF 6, CSV registers in \texttt{GSEG/\allowbreak{}DDF/\allowbreak{}engineering\_\allowbreak{}data} & P, to be updated after harmonization\\ \hline
-ICDs & applicable interface documents & not fully agreed\\ \hline
-Analysis reports & DDJF 7, identifiers GSEG-AN-01…09 & planned, not completed reports\\ \hline
-Verification evidence & DDJF 8, VP, VCD and reports & open\\*
+Segment requirements and identifiers & GSEG/\allowbreak{}TRS/\allowbreak{}, Section 7 and Annex A RTM & Exists; 35 requirements, seven-subsystem structure\\ \hline
+Functional and physical architecture & GSEG/\allowbreak{}DDF/\allowbreak{}, Sections 4–5 & Preliminary DDF definition\\ \hline
+Technical allocations and margins & GSEG/\allowbreak{}DDF/\allowbreak{}, \hyperref[system-technical-budgets-margins-and-deviations]{Section 6}; \texttt{GSEG/\allowbreak{}DDF/\allowbreak{}engineering\_\allowbreak{}data/\allowbreak{}GSEG\_\allowbreak{}availability\_\allowbreak{}budget.csv} & Preliminary allocations, including 100 ppm unavailability: 90 ppm allocated and 10 ppm reserve\\ \hline
+Central GSEG parameter register & \texttt{GSEG/\allowbreak{}DDF/\allowbreak{}engineering\_\allowbreak{}data/\allowbreak{}GSEG\_\allowbreak{}parameters\_\allowbreak{}register.csv} & Preliminary register; P entries not approved\\ \hline
+GSEG–SSEG and inter-subsystem interface definitions & Relevant ICDs/\allowbreak{}IRDs & Agreement and controlled issues required\\ \hline
+Subsystem design data and justifications & Subsystem TRS/\allowbreak{}DDF/\allowbreak{}DDJF and GSEG DDJF & Not yet complete\\ \hline
+Supporting analysis reports & DDJF Section 7, GSEG-AN-01–09 & Planned or preliminary checks; not completed qualification reports\\ \hline
+Verification evidence & DDJF Section 8, VP, VCD and verification reports & Open\\*
 \end{longtable}
 \endgroup
 
 \subsection{8.3. Parameter and Status Register}\label{parameter-identification-and-status}
 
-The register contains ID, name, value, unit, owner, status B/\allowbreak{}P/\allowbreak{}A-V and source. The controlled version should additionally contain: configuration issue, required/\allowbreak{}planned value, calculated/\allowbreak{}measured result, uncertainty, allocation and achieved margin, evidence, approval status and date. Missing evidence \textbf{must not} be assigned A/\allowbreak{}V status.
+Each register entry should identify, at a minimum, a stable parameter identifier, name, responsible element, value with unit, B/\allowbreak{}P/\allowbreak{}A/\allowbreak{}V status, source requirement or design decision, reference version and confirmation method. Calculated or measured results, uncertainty, evidence reference, achieved margin and approval status are added when available. Entry of a proposed value in the register does not confer A/\allowbreak{}V status.
+
+Links between parent parameters and allocations to GSN, C\&C, DPS, EWS, MCC, DAS and GIS permit assessment of the impact of changes on the design and interfaces. Supporting calculations remain in the DDJF; the register identifies the corresponding controlled evidence rather than duplicating the derivation.
 
 \subsection{8.3.1. Consolidated Design Parameter Register}\label{ddf-8-3-1}
 
 \begingroup\GSEGTableStyle{4}
-\begin{longtable}{|P{0.24}|P{0.40}|P{0.24}|P{0.12}|}
+\begin{longtable}{|P{0.24}|P{0.40}|P{0.25}|P{0.11}|}
 \hline\rowcolor{TableHeaderBlue}
 \GSEGHeaderText{Register ID} & \GSEGHeaderText{Parameter} & \GSEGHeaderText{Value} & \GSEGHeaderText{Status}\\ \hline
 \endhead
@@ -39,29 +45,34 @@ GSEG-PAR-003 & EWAS system time & ≤60 s & B\\ \hline
 GSEG-PAR-004 & Data retention & ≥5 years & B\\ \hline
 GSEG-PAR-005 & GEO count & 6 & B\\ \hline
 GSEG-PAR-006 & LEO count & 72 & B\\ \hline
-GSEG-PAR-007 & HK generation & ≥1 Hz & B\\ \hline
-GSEG-PAR-008 & Concurrent events & 10 & P\\ \hline
+GSEG-PAR-007 & HK generation (inherited input; source to be reconfirmed, \hyperref[budget-status-and-sizing-case]{Section 6.1}) & ≥1 Hz & P\\ \hline
+GSEG-PAR-008 & Initial-assessment reference cohort (concurrent jobs) & 10 & P\\ \hline
 GSEG-PAR-009 & Coordination reserve & 0.50 s & P\\ \hline
 GSEG-PAR-010 & Warning reserve & 2.50 s & P\\ \hline
 GSEG-PAR-011 & GIS domains & 2 & P\\ \hline
 GSEG-PAR-012 & GIS network/\allowbreak{}domain & ≥10 Gb/\allowbreak{}s & P\\ \hline
-GSEG-PAR-013 & GIS CPU/\allowbreak{}domain & ≥160 vCPU & P\\ \hline
-GSEG-PAR-014 & GIS RAM/\allowbreak{}domain & ≥320 GiB & P\\ \hline
+GSEG-PAR-013 & GIS CPU/\allowbreak{}domain, mixed-load illustration & ≥272 vCPU & P\\ \hline
+GSEG-PAR-014 & GIS RAM/\allowbreak{}domain, mixed-load illustration & ≥544 GiB & P\\ \hline
 GSEG-PAR-015 & DAS archive/\allowbreak{}copy & ≥50 TiB usable & P\\ \hline
 GSEG-PAR-016 & DAS copy count & 2 local & P\\ \hline
 GSEG-PAR-017 & EWS egress & ≥100 Mb/\allowbreak{}s & P\\ \hline
-GSEG-PAR-018 & Critical IT power, narrow scope & 12 kW & P\\ \hline
-GSEG-PAR-019 & Critical IT cooling, narrow scope & ≥15 kW & P\\ \hline
-GSEG-PAR-020 & Critical IT UPS energy, scope not closed & ≥5 kWh & P\\ \hline
+GSEG-PAR-018 & Former critical IT power envelope, reference only; re-sizing open & 12 kW & P (historical estimate)\\ \hline
+GSEG-PAR-019 & Former critical IT cooling envelope, reference only; re-sizing open & ≥15 kW & P (historical estimate)\\ \hline
+GSEG-PAR-020 & Former critical IT UPS example, reference only; re-sizing open & ≥5 kWh & P (historical estimate)\\ \hline
 GSEG-PAR-021 & GSEG critical-service availability & ≥99.99\% & B\\ \hline
 GSEG-PAR-022 & Unavailability allocation & 90 ppm & P\\ \hline
 GSEG-PAR-023 & Unavailability reserve & 10 ppm & P\\ \hline
-GSEG-PAR-024 & Number of initially selected reserve LEO candidates & 1 per primary pair (if available) & P\\*
+GSEG-PAR-024 & Number of initially selected reserve LEO candidates & 1 per primary pair (if available) & P\\ \hline
+GSEG-PAR-025 & Nominal MCC information-currency and service-status review interval (operator-interface test case) & 15 s & P\\ \hline
+GSEG-PAR-026 & Continued-assessment reference cohort (concurrent jobs) & 10 & P\\ \hline
+GSEG-PAR-027 & Total mixed assessment workload per surviving domain & 20 jobs & P\\*
 \end{longtable}
 \endgroup
 
-Rows GSEG-PAR-001--023 represent the 23 identifiers in the existing DDF register; GSEG-PAR-024 is a new working P parameter. The source and owner of each parameter remain defined in Chapters 3 and 6; the revised wording of UPS and domain scope does not constitute approval of P values.
+Rows GSEG-PAR-001–023 represent the 23 identifiers in the existing DDF register; GSEG-PAR-024–027 are working P parameters. GSEG-PAR-008/\allowbreak{}026/\allowbreak{}027 define the illustrative workload in \hyperref[budget-status-and-sizing-case]{Section 6.1}; GSEG-PAR-013/\allowbreak{}014 are calculated envelopes, while GSEG-PAR-018–020 are former planning values retained only for traceability. GSEG-PAR-025 belongs to MCC and is defined in \hyperref[ddf-6-2-4]{Section 6.2.4}. The source and owner of each parameter remain defined in Chapters 3, 4 and 6; the revised wording of UPS and domain scope does not constitute approval of P values.
 
 \subsection{8.4. Completeness}\label{completeness-status}
 
-Missing material: list of actual A/\allowbreak{}B equipment and connections, antennas and RF parameters, DAS data catalog, GSN+GIS+EWS energy budget, load distributions, timing analysis, RBD/\allowbreak{}FTA and ICD/\allowbreak{}VP/\allowbreak{}VCD documents and tests. Most P values remain unsupported by measurement results.
+The GSEG engineering data repository is not declared complete. Detailed ICDs, physical-item configuration identifiers, lower-level allocations and verification evidence remain to be brought under control. Open material includes the selected equipment and connection definitions, DAS product catalogue, complete critical-load budget, event-load model, timing results and availability analyses.
+
+The register accompanying this working version is an initial list of selected segment parameters, not an approved parameter baseline for all seven subsystems. It will be extended and agreed as lower-level documentation develops.

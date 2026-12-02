@@ -2,12 +2,16 @@
 
 \subsection{1.1. Purpose of the Document}\label{purpose-of-the-document}
 
-The Design Definition File presents the design solution for the integrated GSEG (CI-02, WBS 123456.02): its functional and physical architecture, product, interfaces, parameters, constraints and completeness status. The \textbf{TRS} is the source of requirements, and the \textbf{DDJF} provides their justification. The DDF itself does not establish new parent-level requirements.
+This Design Definition File (DDF) defines the EWAS Ground Segment (GSEG, CI-02) design at the integrated-segment level. It establishes the functional and physical architecture, product structure, interface boundaries, technical allocations and design constraints that form the basis for documentation of the seven subsystems.
+
+The DDF describes the selected design solution. Applicable requirements are defined by the GSEG Technical Requirements Specification (TRS), while design rationale, supporting analyses and compliance evidence belong to the Design Justification File (DDJF). The DDF does not independently establish new parent-level requirements.
 
 \subsection{1.2. Product Scope}\label{product-scope}
 
-GSEG comprises DAS, C\&C, MCC, DPS, GSN, EWS and GIS. Internal subsystem responsibilities will be developed in lower-level documents; common interfaces must remain consistent with this solution and the ICDs. SSEG and warning recipients beyond the adopted interfaces are not part of the GSEG product.
+GSEG comprises seven subsystems: Data Archiving System (DAS), Command \& Control (C\&C), Mission Control Center (MCC), Data Processing System (DPS), Ground Station Network (GSN), Early Warning System (EWS), and Ground Infrastructure Subsystem (GIS).
 
-\subsection{1.3. Maturity}\label{design-maturity}
+This DDF defines the interaction between these subsystems. Their internal construction and implementation are developed in the respective subsystem DDFs without altering agreed segment interfaces and allocations. SSEG and recipient systems beyond the adopted interfaces are outside the GSEG product boundary.
 
-The following designations are adopted: \textbf{B} — value derived from current TRS or parent requirements; \textbf{P} — proposed design allocation, without approved evidence; \textbf{A/\allowbreak{}V} — only after presentation of analysis or verification evidence. No P value has been assigned A/\allowbreak{}V status here.
+\subsection{1.3. Design Maturity}\label{design-maturity}
+
+The document presents a preliminary design definition. \textbf{B} identifies values originating from the existing requirements baseline; \textbf{P} identifies proposed design solutions and allocations that have not yet been approved or demonstrated. \textbf{A/\allowbreak{}V} identifies a value supported by controlled analysis or verification evidence. No P value has been assigned A/\allowbreak{}V status in this working version. The absence of analysis or test results is not evidence of compliance.
