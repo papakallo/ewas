@@ -1,5 +1,5 @@
 % =============================================================================
-% FIGURE 1: SPACE SEGMENT (CI-03) SYSTEM & INTERFACE ARCHITECTURE DIAGRAM
+% FIGURE 1: SPACE SEGMENT (CI-03) PHYSICAL & INTERFACE ARCHITECTURE DIAGRAM
 % =============================================================================
 \definecolor{OISLAmber}{HTML}{C86D00}
 \definecolor{IRTeal}{HTML}{1F7A6E}
@@ -25,12 +25,8 @@
         fill=white, rounded corners=3pt, align=center
     },
     groundframe/.style={
-        draw=ExtSlate, line width=1.0pt,
-        fill=gray!10, rounded corners=4pt
-    },
-    groundsub/.style={
-        draw=ExtSlate!80, line width=0.7pt,
-        fill=white, rounded corners=2.5pt, align=center
+        draw=ExtSlate, line width=1.1pt,
+        fill=gray!14, rounded corners=4pt
     },
     extbox/.style={
         draw=ExtSlate, line width=0.9pt,
@@ -40,237 +36,171 @@
         draw=IRTeal, line width=0.9pt,
         fill=IRTeal!7, rounded corners=3pt, align=center
     },
-    authbox/.style={
-        draw=TitleBlue, line width=1.0pt,
-        fill=TableRowLightBlue!45, rounded corners=3pt, align=center
-    },
     rfarrow/.style={<->, draw=TitleBlue, line width=1.25pt},
     oislarrow/.style={<->, draw=OISLAmber, line width=1.25pt},
     irarrow/.style={->, draw=IRTeal, dashed, line width=1.15pt},
     extarrow/.style={<->, draw=ExtSlate, dotted, line width=1.15pt},
-    cdmarrow/.style={->, draw=ExtSlate, dotted, line width=1.05pt},
-    step4arrow/.style={->, draw=TitleBlue, line width=1.6pt},
-    lblpill/.style={fill=white, inner sep=1.5pt, align=center}
+    lblpill/.style={fill=white, inner sep=2pt, align=center}
 ]
 
 % -------------------------------------------------------------------------
-% 1. OUTER CONTAINERS: SPACE SEGMENT (CI-03) & GROUND SEGMENT
+% 1. OUTER CONTAINERS: SPACE SEGMENT (CI-03) & GROUND SEGMENT (BLACK BOX)
 % -------------------------------------------------------------------------
-\draw[ssegframe] (4.60, 3.80) rectangle (15.40, 13.15);
-\node[anchor=north west, align=left] at (4.80, 12.98) {%
+\draw[ssegframe] (4.40, 3.80) rectangle (15.20, 12.85);
+\node[anchor=north west, align=left] at (4.60, 12.68) {%
     {\small\bfseries\color{TitleBlue}SPACE SEGMENT (\texttt{CI-03}, WBS 123456.03)}%
 };
 
-\draw[groundframe] (4.60, -0.30) rectangle (15.40, 2.40);
-\node[anchor=north west, align=left] at (4.80, 2.27) {%
-    {\small\bfseries\color{ExtSlate}GROUND SEGMENT (WBS 123456.02)}%
+\draw[groundframe] (4.40, 0.20) rectangle (15.20, 2.00);
+\node[align=center, text width=10.2cm] (groundbb) at (9.80, 1.10) {%
+    {\small\bfseries\color{ExtSlate}GROUND SEGMENT (WBS 123456.02)}\\[4pt]
+    {\scriptsize\color{ExtSlate}External Peer Segment (Black Box --- Exclusive Spacecraft Control \& Data Gateway)}%
 };
 
 % -------------------------------------------------------------------------
 % 2. SPACE SEGMENT INTERNAL TIERS & NODES
 % -------------------------------------------------------------------------
-% Upper Tier: SATG (top clearance >= 0.40 cm below SPACE SEGMENT header)
-\node[tierbox, minimum width=7.8cm, minimum height=1.75cm, text width=7.4cm]
-    (satg) at (9.40, 11.20) {%
-    {\footnotesize\bfseries\color{TitleBlue}GEO Detection \& Relay Layer --- \texttt{SATG} (\texttt{123456.03.02})}\\[2pt]
-    {\scriptsize $6\times$ \texttt{SATG} at 35,786~km ($60^\circ$ ring)}\\[1pt]
-    {\scriptsize Dual-band SWIR/MWIR WFOV staring ($\ge 10\text{ Hz}$, $P_d > 95\%$), proton despiking, OISL relay}%
+% Upper Tier: SATG
+\node[tierbox, minimum width=8.20cm, minimum height=1.40cm, text width=7.80cm]
+    (satg) at (9.20, 11.00) {%
+    {\footnotesize\bfseries\color{TitleBlue}GEO Detection \& Relay Layer --- \texttt{SATG} (\texttt{123456.03.02})}\\[3pt]
+    {\scriptsize $6\times$ Geostationary Satellites}%
 };
 
-% Lower Tier Frame: SATL Constellation Layer (leaves >= 1.8 cm gap below SATG)
-\draw[satlframe] (4.85, 4.85) rectangle (13.95, 8.15);
-\node[anchor=north west, align=left, text width=8.8cm] at (5.05, 8.02) {%
-    {\footnotesize\bfseries\color{HeadingBlue}LEO Stereoscopic Tracking Layer --- \texttt{SATL} (\texttt{123456.03.01})}\\[1pt]
-    {\scriptsize $72\times$ \texttt{SATL} at 1,000~km (Walker Delta 72/8/1, $i = 80^\circ$, 5--7 Baltic nodes)}%
+% Lower Tier Frame: SATL Constellation Layer (>= 1.6 cm gap below SATG)
+\draw[satlframe] (4.70, 4.95) rectangle (13.70, 8.40);
+\node[anchor=north west, align=left, text width=8.60cm] at (4.90, 8.24) {%
+    {\footnotesize\bfseries\color{HeadingBlue}LEO Tracking Layer --- \texttt{SATL} (\texttt{123456.03.01})}\\[2pt]
+    {\scriptsize $72\times$ Low Earth Orbit Satellites (8 Orbital Planes)}%
 };
 
-% Two side-by-side cued tracking nodes inside SATL (>= 3.5 cm horizontal gap)
-\node[tierbox, minimum width=2.65cm, minimum height=1.70cm, text width=2.45cm]
-    (satla) at (6.30, 5.95) {%
+% Two side-by-side structural tracking nodes inside SATL (>= 3.6 cm gap)
+\node[tierbox, minimum width=2.30cm, minimum height=1.35cm, text width=2.10cm]
+    (satla) at (6.10, 6.05) {%
     {\footnotesize\bfseries\color{TitleBlue}SATL Node A}\\[2pt]
-    {\scriptsize NFOV Gimbal+FSM}\\[-1pt]
-    {\scriptsize $<5\text{ s}$, $<2^{\prime\prime}/\mathrm{s}$}\\[1pt]
-    {\scriptsize GNSS $<50~\mu\mathrm{s}$}\\[-1pt]
-    {\scriptsize Onboard 3D Fit}%
+    {\scriptsize Tracking Spacecraft}%
 };
 
-\node[tierbox, minimum width=2.65cm, minimum height=1.70cm, text width=2.45cm]
-    (satlb) at (12.55, 5.95) {%
+\node[tierbox, minimum width=2.30cm, minimum height=1.35cm, text width=2.10cm]
+    (satlb) at (12.30, 6.05) {%
     {\footnotesize\bfseries\color{TitleBlue}SATL Node B}\\[2pt]
-    {\scriptsize NFOV Gimbal+FSM}\\[-1pt]
-    {\scriptsize $<5\text{ s}$, $<2^{\prime\prime}/\mathrm{s}$}\\[1pt]
-    {\scriptsize GNSS $<50~\mu\mathrm{s}$}\\[-1pt]
-    {\scriptsize Onboard 3D Fit}%
+    {\scriptsize Tracking Spacecraft}%
 };
 
-% Internal spacecraft boundary note pill in dedicated bottom strip of SSEG
+% Dedicated bottom strip inside SSEG for IF-INT-03 (clear of SATL & RF paths)
 \node[fill=white, draw=TableBorderBlue, rounded corners=2.5pt,
-      inner sep=2.5pt, align=center] (ifint3) at (10.30, 4.32) {%
-    {\scriptsize Onboard Bus--Payload Boundary: \textbf{\texttt{IF-INT-03}} (Subsystems \texttt{.01}--\texttt{.08})}%
+      inner sep=2.5pt, align=center] (ifint3) at (10.00, 4.38) {%
+    {\scriptsize\textbf{\texttt{IF-INT-03}}: Internal Spacecraft Bus--Payload Interface (Subsystems \texttt{.01}--\texttt{.08})}%
 };
 
 % -------------------------------------------------------------------------
-% 3. GROUND SEGMENT SUB-BLOCKS (4 EQUAL COLUMNS IN ONE HORIZONTAL ROW)
-% -------------------------------------------------------------------------
-\node[groundsub, minimum width=2.38cm, minimum height=1.48cm, text width=2.16cm]
-    (gstation) at (6.04, 0.72) {%
-    {\scriptsize\bfseries Ground Station Network}\\[2pt]
-    {\scriptsize (\texttt{.02.05})}%
-};
-
-\node[groundsub, minimum width=2.38cm, minimum height=1.48cm, text width=2.16cm]
-    (gc2) at (8.68, 0.72) {%
-    {\scriptsize\bfseries C2 \& MCC}\\[2pt]
-    {\scriptsize (\texttt{.02.02/.03})}%
-};
-
-\node[groundsub, minimum width=2.38cm, minimum height=1.48cm, text width=2.16cm]
-    (gproc) at (11.32, 0.72) {%
-    {\scriptsize\bfseries Data Processing \& Archive}\\[2pt]
-    {\scriptsize (\texttt{.02.04/.01})}%
-};
-
-\node[groundsub, minimum width=2.38cm, minimum height=1.48cm, text width=2.16cm]
-    (gews) at (13.96, 0.72) {%
-    {\scriptsize\bfseries Early Warning System}\\[2pt]
-    {\scriptsize (\texttt{.02.06})}%
-};
-
-% -------------------------------------------------------------------------
-% 4. EXTERNAL ENTITIES
+% 3. EXTERNAL ENTITIES
 % -------------------------------------------------------------------------
 % Left: Target Plume & Background Scene
-\node[irbox, minimum width=2.60cm, minimum height=2.70cm, text width=2.32cm]
-    (plume) at (1.30, 8.35) {%
-    {\footnotesize\bfseries\color{IRTeal}Target Plume \& Background Scene}\\[3pt]
-    {\scriptsize Baltic \& Extra-Regional Boost/Post-Boost Plumes}%
+\node[irbox, minimum width=2.80cm, minimum height=2.40cm, text width=2.50cm]
+    (plume) at (0.20, 8.50) {%
+    {\footnotesize\bfseries\color{IRTeal}Target Plume \& Background Scene}\\[4pt]
+    {\scriptsize Observable Infrared Environment}%
 };
 
 % Upper Right: Launch Service Providers
-\node[extbox, minimum width=3.40cm, minimum height=1.60cm, text width=3.15cm]
-    (launch) at (18.90, 11.20) {%
-    {\footnotesize\bfseries\color{ExtSlate}Launch Service Providers}\\[2pt]
-    {\scriptsize 9-SATL Dispenser $\le 2{,}800\text{ kg}$; SATG Heavy-Lift Adapter}%
+\node[extbox, minimum width=3.60cm, minimum height=1.50cm, text width=3.35cm]
+    (launch) at (20.80, 11.00) {%
+    {\footnotesize\bfseries\color{ExtSlate}Launch Service Providers}\\[3pt]
+    {\scriptsize Launch Vehicles \& Dispenser Adapters}%
 };
 
-% Mid Right: SSA & ITU
-\node[extbox, minimum width=3.40cm, minimum height=1.60cm, text width=3.15cm]
-    (ssa) at (18.90, 6.60) {%
-    {\footnotesize\bfseries\color{ExtSlate}Space Surveillance (SSA) \& ITU}\\[2pt]
-    {\scriptsize CDMs, RF Spectrum, Laser Safety, EOL Debris}%
-};
-
-% Bottom Right: Authorized National Authorities
-\node[authbox, minimum width=3.40cm, minimum height=1.45cm, text width=3.15cm]
-    (auth) at (18.90, 0.72) {%
-    {\footnotesize\bfseries\color{TitleBlue}Authorized National Authorities}\\[2pt]
-    {\scriptsize (External Recipients)}%
+% Lower Right: SSA & ITU (aligned strictly with GROUND SEGMENT, NO SSEG link)
+\node[extbox, minimum width=3.60cm, minimum height=1.80cm, text width=3.35cm]
+    (ssa) at (20.80, 1.10) {%
+    {\footnotesize\bfseries\color{ExtSlate}Space Surveillance (SSA) \& Regulatory (ITU)}\\[3pt]
+    {\scriptsize Conjunction Data \& Regulatory Bodies}%
 };
 
 % -------------------------------------------------------------------------
-% 5. INTERNAL OPTICAL LINKS (IF-INT-01, IF-INT-02)
+% 4. INTERNAL OPTICAL INTER-SATELLITE LINKS (IF-INT-01, IF-INT-02)
 % -------------------------------------------------------------------------
 % IF-INT-01: Horizontal bidirectional OISL between SATL Node A & Node B
 \draw[oislarrow] (satla.east) -- (satlb.west);
-\node[align=center, fill=white!92!TableRowLightBlue, inner sep=1pt] at (9.425, 6.46) {%
-    {\scriptsize\bfseries\color{OISLAmber}\texttt{IF-INT-01} (LEO Mesh)}\\[-1pt]
-    {\scriptsize 1,550~nm Laser}%
+\node[align=center, fill=white!92!TableRowLightBlue, inner sep=1.5pt] at (9.20, 6.40) {%
+    {\scriptsize\bfseries\color{OISLAmber}\texttt{IF-INT-01}}%
 };
-\node[align=center, fill=white!92!TableRowLightBlue, inner sep=1pt] at (9.425, 5.44) {%
-    {\scriptsize $\ge 500\text{ Mbps}$, $\ge 6{,}500\text{ km}$}\\[-1pt]
-    {\scriptsize 10--20~Hz LOS Vectors}%
+\node[align=center, fill=white!92!TableRowLightBlue, inner sep=1.5pt] at (9.20, 5.70) {%
+    {\scriptsize LEO Optical ISL Mesh}%
 };
 
 % IF-INT-02: Vertical cross-layer OISL trunk between SATG and SATL
 \coordinate (satg_bot) at (satg.south);
-\coordinate (satl_top) at (satg.south |- 0, 8.15);
+\coordinate (satl_top) at (satg.south |- 0, 8.40);
 \draw[oislarrow] (satg_bot) -- (satl_top);
 \node[lblpill, draw=OISLAmber!55, rounded corners=2pt, inner sep=2.5pt]
     at ($(satg_bot)!0.5!(satl_top)$) {%
-    {\scriptsize\bfseries\color{OISLAmber}\texttt{IF-INT-02} (GEO--LEO OISL Trunk):} {\scriptsize 1,550~nm}\\[-1pt]
-    {\scriptsize $\ge 1.5\text{--}2.0\text{ Gbps}$, $34.8\text{--}45\text{k~km}$ | \textbf{Step 2: Cueing $\le 3\text{ s}$}}%
+    {\scriptsize\bfseries\color{OISLAmber}\texttt{IF-INT-02}:} {\scriptsize GEO--LEO Optical ISL Trunk}%
 };
 
 % -------------------------------------------------------------------------
-% 6. EXTERNAL INTERFACES & WARNING FLOW
+% 5. EXTERNAL INTERFACES (IF-EXT-01 TO IF-EXT-04)
 % -------------------------------------------------------------------------
 % IF-EXT-03: Target Plume -> SATG and SATL
-\draw[irarrow] (2.60, 9.10) -- (3.60, 9.10) -- (3.60, 11.20) -- (satg.west);
-\draw[irarrow] (2.60, 7.60) -- (3.60, 7.60) -- (3.60, 5.95) -- (4.85, 5.95);
+\draw[irarrow] (1.60, 9.25) -- (3.00, 9.25) -- (3.00, 11.00) -- (satg.west);
+\draw[irarrow] (1.60, 7.75) -- (3.00, 7.75) -- (3.00, 6.05) -- (4.70, 6.05);
 
-\node[lblpill, draw=IRTeal!55, rounded corners=2pt, inner sep=2pt] at (3.60, 8.35) {%
-    {\scriptsize\bfseries\color{IRTeal}\texttt{IF-EXT-03}}\\[-1pt]
-    {\scriptsize SWIR $2.65\text{--}2.85\,\mu\mathrm{m}$}\\[-1pt]
-    {\scriptsize MWIR $4.15\text{--}4.45\,\mu\mathrm{m}$}%
-};
-\node[lblpill, inner sep=1.5pt] at (3.55, 11.58) {%
-    {\scriptsize\bfseries Step 1: Detection}%
-};
-\node[lblpill, inner sep=1.5pt] at (3.60, 5.38) {%
-    {\scriptsize\bfseries Step 3: Stereo Track}\\[-1pt]
-    {\scriptsize $\beta \in [30^\circ, 120^\circ]$}%
+\node[lblpill, draw=IRTeal!55, rounded corners=2pt, inner sep=2.5pt] at (3.00, 8.50) {%
+    {\scriptsize\bfseries\color{IRTeal}\texttt{IF-EXT-03}}\\[1pt]
+    {\scriptsize SWIR/MWIR}\\[-1pt]
+    {\scriptsize Optical Interface}%
 };
 
-% IF-EXT-01: SATL <-> Ground Station Network (straight drop on left)
-\draw[rfarrow] (5.65, 4.85) -- (5.65, 1.46);
+% IF-EXT-01: SATL <-> GROUND SEGMENT (clean vertical drop on left)
+\draw[rfarrow] (5.40, 4.95) -- (5.40, 2.00);
 
-% IF-EXT-01: SATG <-> Ground Station Network (right corridor x=14.68 to gstation)
-\draw[rfarrow] (satg.east) -- (14.68, 11.20) -- (14.68, 3.05) -- (6.50, 3.05) -- (6.50, 1.46);
+% IF-EXT-01: SATG <-> GROUND SEGMENT (open right corridor inside SSEG)
+\draw[rfarrow] (satg.east) -- (14.55, 11.00) -- (14.55, 2.00);
 
-\node[lblpill, draw=TitleBlue!50, rounded corners=2pt, inner sep=2pt] at (10.50, 3.05) {%
-    {\scriptsize\bfseries\color{TitleBlue}\texttt{IF-EXT-01} (S/X/Ka TBC, CCSDS, COMSEC)}\\[-1pt]
-    {\scriptsize Step 2: Tracking Req. / Step 3: LOS Pkg \& Prelim. 3D Traj.}%
-};
-\node[lblpill, rotate=90, inner sep=1.5pt] at (14.68, 6.50) {%
-    {\scriptsize\bfseries\color{TitleBlue}\texttt{IF-EXT-01}} {\scriptsize | Step 1: GEO Event Report ($\le 10\text{ s}$)}%
+% Clean white pill across the IF-EXT-01 corridor
+\node[lblpill, draw=TitleBlue!50, rounded corners=2.5pt, inner sep=3pt] at (9.98, 2.90) {%
+    {\scriptsize\bfseries\color{TitleBlue}\texttt{IF-EXT-01}: All-Weather RF Link (TT\&C \& Mission Data)}%
 };
 
-% IF-EXT-02: Launch Providers <-> SSEG
-\draw[extarrow] (17.20, 11.20) -- (15.40, 11.20);
-\node[lblpill, inner sep=1.5pt] at (16.30, 11.52) {%
+% IF-EXT-02: Launch Service Providers <-> SPACE SEGMENT right boundary
+\draw[extarrow] (launch.west) -- (15.20, 11.00);
+\node[lblpill, inner sep=1.5pt] at (17.10, 11.35) {%
     {\scriptsize\bfseries\color{ExtSlate}\texttt{IF-EXT-02}}%
 };
+\node[lblpill, inner sep=1.5pt] at (17.10, 10.50) {%
+    {\scriptsize Mechanical \&}\\[-1pt]
+    {\scriptsize Launch Interface}%
+};
 
-% IF-EXT-04: SSA & ITU <-> SSEG and CDM Relay -> Ground Segment top-right border
-\draw[extarrow] (17.20, 6.60) -- (15.40, 6.60);
-\node[lblpill, inner sep=1.5pt] at (16.30, 6.92) {%
+% IF-EXT-04: SSA & ITU <-> GROUND SEGMENT ONLY (Zero direct link to SSEG)
+\draw[extarrow] (ssa.west) -- (15.20, 1.10);
+\node[lblpill, inner sep=1.5pt] at (17.10, 1.44) {%
     {\scriptsize\bfseries\color{ExtSlate}\texttt{IF-EXT-04}}%
 };
-
-\draw[cdmarrow] (17.20, 6.05) -- (16.15, 6.05) -- (16.15, 2.15) -- (15.40, 2.15);
-\node[lblpill, inner sep=1.5pt] at (16.15, 4.10) {%
-    {\scriptsize CDM Relay}\\[-1pt]
-    {\scriptsize (to MCC)}%
-};
-
-% Step 4: Ground Early Warning System -> Authorized National Authorities
-\draw[step4arrow] (gews.east) -- (auth.west);
-\node[lblpill, inner sep=1pt] at (16.30, 1.12) {%
-    {\scriptsize\bfseries Step 4: Auto}\\[-1pt]
-    {\scriptsize\bfseries Prelim. Warning}%
-};
-\node[lblpill, inner sep=1pt] at (16.30, 0.34) {%
-    {\scriptsize ($\le 60\text{ s}$ Total)}%
+\node[lblpill, inner sep=1.5pt] at (17.10, 0.56) {%
+    {\scriptsize CDMs \& Coordination}\\[-1pt]
+    {\tiny\itshape (via Ground only; no direct SSEG link)}%
 };
 
 % -------------------------------------------------------------------------
-% 7. COMPACT LEGEND BAR (WIDE PITCH, ZERO OVERLAPS)
+% 6. COMPACT LEGEND BAR (4 WELL-SPACED ITEMS, ZERO OVERLAP)
 % -------------------------------------------------------------------------
-\draw[draw=gray!45, fill=gray!5, rounded corners=2.5pt] (0.20, -1.32) rectangle (20.40, -0.68);
-\draw[rfarrow]   (0.50, -1.00) -- (1.15, -1.00);
-\node[anchor=west, inner sep=2pt] at (1.25, -1.00) {\scriptsize All-Weather RF (\texttt{IF-EXT-01})};
+\draw[draw=gray!45, fill=gray!5, rounded corners=2.5pt] (-1.20, -0.95) rectangle (22.60, -0.30);
 
-\draw[oislarrow] (5.30, -1.00) -- (5.95, -1.00);
-\node[anchor=west, inner sep=2pt] at (6.05, -1.00) {\scriptsize 1,550~nm Laser OISL (\texttt{IF-INT-01/02})};
+\draw[rfarrow]   (-0.80, -0.625) -- (-0.05, -0.625);
+\node[anchor=west, inner sep=2pt] at (0.05, -0.625) {\scriptsize All-Weather RF (\texttt{IF-EXT-01})};
 
-\draw[irarrow]   (11.00, -1.00) -- (11.65, -1.00);
-\node[anchor=west, inner sep=2pt] at (11.75, -1.00) {\scriptsize IR Plume Scene (\texttt{IF-EXT-03})};
+\draw[oislarrow] (5.30, -0.625) -- (6.05, -0.625);
+\node[anchor=west, inner sep=2pt] at (6.15, -0.625) {\scriptsize Optical ISL (\texttt{IF-INT-01/02})};
 
-\draw[extarrow]  (15.65, -1.00) -- (16.30, -1.00);
-\node[anchor=west, inner sep=2pt] at (16.40, -1.00) {\scriptsize Launch \& Regulatory (\texttt{IF-EXT-02/04})};
+\draw[irarrow]   (11.10, -0.625) -- (11.85, -0.625);
+\node[anchor=west, inner sep=2pt] at (11.95, -0.625) {\scriptsize Optical Scene (\texttt{IF-EXT-03})};
+
+\draw[extarrow]  (16.60, -0.625) -- (17.35, -0.625);
+\node[anchor=west, inner sep=2pt] at (17.45, -0.625) {\scriptsize Launch / External Coordination (\texttt{IF-EXT-02/04})};
 
 \end{tikzpicture}%
 }
-\caption{EWAS Space Segment (\texttt{CI-03}) System and Interface Architecture Diagram (Hybrid Constellation, Mandatory \abbr{OISL} Backbone, External Boundaries, and 4-Step Warning Chain)}
+\caption{EWAS Space Segment (\texttt{CI-03}) Physical and Interface Architecture Diagram (Structural View; Ground Segment shown as a Black Box and External SSA Coordination Routed Exclusively via Ground)}
 \label{fig:sseg_architecture}
 \end{figure}

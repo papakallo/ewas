@@ -28,8 +28,8 @@
 \newcommand{\ProjectName}{EWAS}                     % <-- Put project name here (remove \{ \})
 \newcommand{\DocTitle}{Space Segment - Design Definition File}  % <-- Put document title here
 \newcommand{\DocNumber}{EWAS-HSB-SSEG-DDF-03}       % <-- Put document number here (DOC-NO)
-\newcommand{\DocIssue}{1.1}                         % <-- Put issue/version number here (e.g., 1.0)
-\newcommand{\DocDate}{25.11.2026}                   % <-- Put issue date here (e.g., 2026-11-04)
+\newcommand{\DocIssue}{1.2}                         % <-- Put issue/version number here (e.g., 1.0)
+\newcommand{\DocDate}{02.12.2026}                   % <-- Put issue date here (e.g., 2026-11-04)
 \newcommand{\CINumber}{03}                          % <-- Put Configuration Item (CI) number here
 
 % =============================================================================
@@ -204,6 +204,7 @@
     \textbf{0.9}  & 20.11.2026   & Added Annex~A (Reference Coordinate Systems and Master Orbital Slot Allocation, Tables~19--21) and Annex~B (Design-to-TRS Requirements Compliance Matrix covering all 39 \textbf{AD-01} requirements, Table~22); fixed minor formatting in Tables~10 and~17. & Sec.~5.5, Sec.~8, Annex~A, Annex~B \\ \hline
     \textbf{1.0}  & 21.11.2026   & First complete Space Segment DDF baseline release (39/39 \textbf{AD-01} requirements traced); removed verification-method column from Annex~B (governed by \textbf{AD-04} \abbr{VCD}) and completed final editorial and formatting audit. & All \\ \hline
     \textbf{1.1}  & 25.11.2026   & Added vector LaTeX (\texttt{TikZ}) Space Segment System and Interface Architecture Diagram (Figure~1) in Section~5.1 with cross-reference in Section~5.5. & Sec.~5.1, Sec.~5.5, List of Figures \\ \hline
+    \textbf{1.2}  & 02.12.2026   & Refactored Figure~1 into a pure structural/interface architecture view per instructor review: removed behavioral steps and exact performance parameters, represented Ground Segment as a black box, and routed all \abbr{SSA}/\texttt{IF-EXT-04} coordination exclusively through the Ground Segment for security. & Sec.~5.1, Sec.~5.5 \\ \hline
 \end{tabularx}}
 
 \newpage
