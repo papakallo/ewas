@@ -1,0 +1,27 @@
+\section{9. Conclusions and Design Compliance Status}\label{conclusion-and-design-compliance-status}
+
+\subsection{9.1. Maturity}\label{design-maturity-conclusion}
+
+The preliminary GSEG design definition is sufficiently structured to serve as a basis for lower-level specifications and designs. It is not yet ready for formal design closure: proposed allocations, interfaces and properties of the integrated segment require agreement and confirmation. Completion of the working DDF is not proof of compliance or authorization for operation.
+
+\subsection{9.2. Closure Conditions}\label{compliance-demonstration-status}
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.28}|P{0.72}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Area} & \GSEGHeaderText{Required action}\\ \hline
+\endhead
+\hline\endlastfoot
+SSEG/\allowbreak{}GSEG interfaces and time & agreement on timing boundaries and the combined cueing stage, controlled ICD and full-chain 60 s test\\ \hline
+Two GSN/\allowbreak{}GEO paths & analysis of two-GEO visibility, ISL routes, throughput, failures and latency; without guaranteeing continuity based on topology alone\\ \hline
+GIS, EWS and utilities & verification of A/\allowbreak{}B redundancy, power, cooling, LAN and egress, including common failures\\ \hline
+2/\allowbreak{}15 s & HIL test under full load and failover\\ \hline
+Reserve LEO 2+1 & reserve-pair geometry analysis, ICD/\allowbreak{}SSEG amendment, test of selection within 0.90 s and conditional activation\\ \hline
+Mixed assessment workload and saturation & agree the operational load profile, profile initial and continuing assessments and demonstrate behavior with one GIS domain and loads above the preliminary case\\ \hline
+99.99\% & RBD/\allowbreak{}FTA, actual reliability data, MTTR, maintenance, common causes\\ \hline
+DAS 50 TiB & 5-year product catalog, full data arrival and restoration\\ \hline
+B/\allowbreak{}P parameters & controlled approval of P and recording of evidence in DDJF/\allowbreak{}VCD\\*
+\end{longtable}
+\endgroup
+
+Complete compliance with the GSEG TRS has not yet been demonstrated. Analyses, design justifications, trade studies and verification results are documented in the DDJF and applicable verification records. All closure conditions without controlled evidence remain open.

@@ -1,0 +1,70 @@
+\section{4. Selected Concept /\allowbreak{} Product Presentation}\label{selected-concept-and-product-presentation}
+
+\subsection{4.1. Integrated Ground Segment Architecture}\label{integrated-gseg-architecture}
+
+The Ground Segment integrates constellation communications, mission control, observation processing, warning dissemination, operator supervision and archiving. These functions are performed by GSN, C\&C, DPS, EWS, MCC, DAS and GIS, as introduced in \hyperref[scope-and-introduction]{Section 2}.
+
+The logical architecture distinguishes the event-response and warning path from supporting operational and archiving functions. Within the warning path, GSN provides spacecraft communications, C\&C coordinates observation tasks, DPS produces the ground assessment, and EWS delivers warning messages to external recipients. MCC supervises operations and provides flight-dynamics products, while DAS retains mission data and event records. GIS supplies the shared hosting, networking, common time and site services needed by these functions.
+
+Cooperation with SSEG uses radio links and available relay paths through the onboard ISL network, including the LEO–LEO and GEO–LEO relay capabilities specified in the SSEG TRS. The ground installation does not require direct visibility of every spacecraft when a suitable relay route is available. The physical configuration and redundancy provisions remain defined in the DDF; availability of the routes requires separate confirmation. GSEG external interfaces also support warning delivery and the exchange of operational data with authorized orbital-information providers.
+
+\subsection{4.2. Nominal Event Detection and Warning Sequence}\label{nominal-event-handling-sequence}
+
+The nominal sequence comprises the following activities and information transfers between EWAS elements.
+
+\begin{enumerate}
+\item \textbf{GEO event detection.} A GEO spacecraft identifies a candidate event and produces a GEO Event Report containing detection time, approximate location and available classification and observation-quality information. The report is transferred to GSN. The initial GEO detection is the starting epoch for the end-to-end measurement specified in R-011.
+\item \textbf{Report reception and LEO selection.} GSN makes the received report available to GSEG functions. C\&C automatically identifies two LEO spacecraft suitable for follow-up observations using current MCC orbital products, event information, spacecraft status and communication-route availability (R-043). Selection does not wait for DPS classification, ad hoc MCC flight-dynamics computation or operator approval. The preliminary DDF also provides for identification of a reserve candidate, when available; this is a design provision, not an additional observation requirement.
+\item \textbf{Tracking request handover.} C\&C prepares requests for the two selected spacecraft. GSN hands them over to the SSEG communications interface for transmission through the available paths (R-044). Command transmission and execution status are available to mission supervision. The handover marks the end of the first GSEG performance interval.
+\item \textbf{LEO observation and preliminary estimation.} The selected spacecraft perform stereoscopic observations and exchange timestamped LOS observations. GSEG receives the two LEO Observation Packages, including their uncertainty metadata, and the Onboard Preliminary Trajectory. The observations and the onboard estimate refer to the same event and applicable pair of spacecraft.
+\item \textbf{Ground event assessment.} GSN makes the received products available to DPS. DPS associates them with the event and validates the required observations and preliminary trajectory. With sufficient valid data, DPS performs authoritative multi-sensor fusion and produces the Ground Refined Trajectory and Impact Area Assessment, including confidence and uncertainty information (R-012, R-013, R-026, R-027). It distinguishes potential threat, indeterminate assessment with a credible threat not excluded, and credibly non-threatening assessment. Missing, invalid or insufficient products result in the separate Assessment Unavailable status.
+\item \textbf{Conditional automatic preliminary warning delivery.} Following valid assessment and production of the refined trajectory and impact-area estimate, EWS delivers the first warning automatically when DPS identifies a potential threat or an indeterminate assessment in which a credible threat cannot be excluded. The message conveys the corresponding uncertainty and requires no prior operator approval. For a credibly non-threatening event or Assessment Unavailable, no external warning is issued; MCC receives the status and reason, and DAS receives the decision record and applicable source data. For warning-eligible events, delivery to the authorized interface terminates the R-011 measurement (R-045).
+\item \textbf{Continued observation, supervision and warning updates.} Event handling continues after the first assessment and, where applicable, the first warning. While the event remains active, SSEG provides further observation products through GSN; DPS reassesses the event as valid additional data become available and MCC presents the latest assessment, its validity and observation status. C\&C coordinates further observation requests with SSEG using the available MCC orbital products and spacecraft status; changes in the observing spacecraft are handled through the agreed segment interface. The operator reviews the updated assessment and may authorize confirmation, revision or cancellation of a previously issued warning; EWS delivers the authorized subsequent message version (R-014, R-046). The first warning remains automatic whenever the applicable qualification conditions are first met. Loss of observation data is indicated to MCC and does not by itself establish that the event is harmless. Observation and event monitoring continue while applicable; cancellation of a warning does not automatically close the event.
+\item \textbf{Recording and archiving.} In parallel with event handling, DAS stores applicable source data, processing and classification results, warning issue/\allowbreak{}non-issue decisions and their reasons, commands, warning versions, delivery acknowledgements and audit records. The event history remains available even when no warning is issued or an issued warning is subsequently cancelled (R-036, R-037, R-047).
+\end{enumerate}
+
+The segment performance limits and measurement boundaries are given in \hyperref[performance]{Section 7.3}. The concept preserves the independence of the automatic first-warning path from subsequent operator review and completion of archiving.
+
+\subsection{4.3. Data Exchange and Information Products}\label{principal-exchange-products}
+
+The integrated GSEG exchanges eight principal information products identified in the system data dictionary (RD-06). The table summarizes their principal content and exchange paths; it does not define the packet layouts.
+
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.25}|P{0.47}|P{0.28}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Product} & \GSEGHeaderText{Principal content} & \GSEGHeaderText{Exchange /\allowbreak{} use}\\ \hline
+\endhead
+\hline\endlastfoot
+GEO Event Report & Event identifier and timestamp, location, available classification and quality information & GEO → GSN → C\&C\\ \hline
+LEO Tracking Request & Event identifier, selected LEO spacecraft, observation target, priority & C\&C → GSN → SSEG\\ \hline
+LEO Observation Package & LOS observations, timestamps, geometry and uncertainty metadata; initial and subsequent products for the same event & LEO → GSN → DPS\\ \hline
+Onboard Preliminary Trajectory & Onboard trajectory estimate and associated uncertainty & LEO → GSN → DPS\\ \hline
+Ground Refined Trajectory & Refined trajectory, validity time, uncertainty and version, including subsequent assessments of an active event & DPS → EWS, MCC, DAS\\ \hline
+Impact Area Assessment & Probabilistic impact region, confidence, uncertainty, classification and warning eligibility; separate Assessment Unavailable status & DPS → EWS, MCC, DAS\\ \hline
+Warning and Status Update & Event and warning identification, recipient, refined trajectory, impact-area assessment, threat classification, uncertainty, version and delivery status & EWS → authorized authorities; status → MCC, DAS\\ \hline
+Operational and Audit Record & System events, classification or unavailable-assessment status, warning issue/\allowbreak{}non-issue decision and reason, commands, operator actions and available delivery acknowledgements & GSEG functions → DAS\\*
+\end{longtable}
+\endgroup
+
+Data exchanged among GSEG functions preserve event identification, time references and product provenance. Message formats, field definitions, versioning and exchange protocols are specified in the relevant ICDs and system data dictionary.
+
+\subsection{4.4. Operating States and Segment Integration}\label{operational-situations}
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.28}|P{0.72}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Operating situation} & \GSEGHeaderText{Ground Segment functions}\\ \hline
+\endhead
+\hline\endlastfoot
+Nominal operations & Constellation and GIS monitoring, MCC flight-dynamics products, telemetry reception, command handling and readiness to receive events.\\ \hline
+Active event & Automatic observation coordination, ground data assessment and warning decision; first-warning delivery only for qualified events.\\ \hline
+Continued observation and post-warning handling & Further observation coordination, automatic assessment updates and MCC supervision; operator-authorized warning confirmation, revision or cancellation and event close-out when justified.\\ \hline
+Degraded operations & Fault detection and indication, monitoring of available functions and operational recovery; retention of the distinction between an unavailable assessment and a non-threatening event.\\*
+\end{longtable}
+\endgroup
+
+These situations can coexist for different events. GSEG continuity and functional reliability requirements derive in particular from R-015, R-017 and R-030–R-037. The first warning remains dependent on valid ground assessment of observations from two LEO spacecraft, including in degraded operation.
+
+The selected preliminary concept addresses loss of a selected spacecraft and saturation of processing resources through the provisions defined in the DDF. A replacement requires compatible observation products for the actual pair; saturation is an operational capability limitation, not a threat classification. These provisions do not establish an exemption from the TRS performance requirements or guarantee recovery of the end-to-end deadline. Their implementation and verification remain subject to the DDF, SSEG interface agreement and DDJF.
+
+Segment integration maintains GSEG/\allowbreak{}SSEG interface consistency, traceability across processing stages and records of warning status and version changes. Technical requirements for these functions are defined in \hyperref[gseg-technical-requirements]{Section 7}.
