@@ -14,30 +14,30 @@ Table~\ref{tab:mass_budget} presents the subsystem-by-subsystem mass breakdown, 
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
 \noindent
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{1.35cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
-    \thead{Subsystem / Item} & \thead{WBS} & \thead{SATL CBE / Alloc.\ (kg)} & \thead{SATG CBE / Alloc.\ (kg)} & \thead{Notes} \\ \hline
-    Thermal Control (\abbr{TCS}) & \texttt{.01} & 16.0 & 130.0 & \abbr{MLI}, radiators, \abbr{LHP}, 65--95~K cryocoolers \\ \hline
-    Attitude Control (\abbr{ADCS}) & \texttt{.02} & 18.0 & 95.0 & Dual star trackers, \abbr{FOG} \abbr{IMU}, \abbr{GNSS}, 4 RWs \\ \hline
-    Electrical Power (\abbr{EPS}) & \texttt{.03} & 32.0 & 290.0 & $\mathrm{GaAs}$ arrays, $\mathrm{Li\text{-}ion}$ batteries, \abbr{PCDU} \\ \hline
-    Mission Payload (\abbr{PLD}) & \texttt{.04} & 48.0 & 380.0 & \abbr{SWIR}/\abbr{MWIR} optics ($+$ gimbal/\abbr{FSM} on \texttt{SATL}) \\ \hline
-    Propulsion (\abbr{PROP}, dry) & \texttt{.05} & 14.0 & 140.0 & Tanks, thrusters, feed system \\ \hline
-    Avionics --- \abbr{OBDH} \& \abbr{FSW} & \texttt{.06.01/.03} & 10.0 & 45.0 & Redundant \abbr{C\&DH}, FPGA processor, memory \\ \hline
-    Avionics --- Comms \& \abbr{OISL} & \texttt{.06.02} & 20.0 & 130.0 & $1{,}550\text{ nm}$ \abbr{OISL} terminals, S/X/Ka \abbr{RF}, \abbr{COMSEC} \\ \hline
-    Structures \& Mech.\ (\abbr{STR/MEC}) & \texttt{.08} & 42.0 & 340.0 & CFRP/Al bus, isolators, shielding, baffles \\ \hline
+    \thead{Subsystem / Item} & \thead{SATL CBE / Alloc.\ (kg)} & \thead{SATG CBE / Alloc.\ (kg)} & \thead{Notes} \\ \hline
+    Thermal Control (\abbr{TCS}) & 16.0 & 130.0 & \abbr{MLI}, radiators, \abbr{LHP}, 65--95~K cryocoolers \\ \hline
+    Attitude Control (\abbr{ADCS}) & 18.0 & 95.0 & Dual star trackers, \abbr{FOG} \abbr{IMU}, \abbr{GNSS}, 4 RWs \\ \hline
+    Electrical Power (\abbr{EPS}) & 32.0 & 290.0 & $\mathrm{GaAs}$ arrays, $\mathrm{Li\text{-}ion}$ batteries, \abbr{PCDU} \\ \hline
+    Mission Payload (\abbr{PLD}) & 48.0 & 380.0 & \abbr{SWIR}/\abbr{MWIR} optics ($+$ gimbal/\abbr{FSM} on \texttt{SATL}) \\ \hline
+    Propulsion (\abbr{PROP}, dry) & 14.0 & 140.0 & Tanks, thrusters, feed system \\ \hline
+    Avionics --- \abbr{OBDH} \& \abbr{FSW} & 10.0 & 45.0 & Redundant \abbr{C\&DH}, FPGA processor, memory \\ \hline
+    Avionics --- Comms \& \abbr{OISL} & 20.0 & 130.0 & $1{,}550\text{ nm}$ \abbr{OISL} terminals, S/X/Ka \abbr{RF}, \abbr{COMSEC} \\ \hline
+    Structures \& Mech.\ (\abbr{STR/MEC}) & 42.0 & 340.0 & CFRP/Al bus, isolators, shielding, baffles \\ \hline
     \rowcolor{TableRowLightBlue}
-    \textbf{Dry Mass Current Best Estimate (CBE)} & Subtotal & \textbf{200.0} & \textbf{1,550.0} & Sum of Level-4 subsystem CBEs \\ \hline
+    \textbf{Dry Mass Current Best Estimate (CBE)}& \textbf{200.0} & \textbf{1,550.0} & Sum of Level-4 subsystem CBEs \\ \hline
     \rowcolor{white}
-    \textbf{System Dry Mass Margin (20\%)} & Phase~A/B & \textbf{$+$40.0} & \textbf{$+$310.0} & Standard Phase~A/B maturity reserve \\ \hline
+    \textbf{System Dry Mass Margin (20\%)} & \textbf{$+$40.0} & \textbf{$+$310.0} & Standard Phase~A/B maturity reserve \\ \hline
     \rowcolor{TableRowLightBlue}
-    \textbf{Total Dry Mass (incl.\ Margin)} & Dry MEV & \textbf{240.0} & \textbf{1,860.0} & Within 200--250~kg / 1,550--1,950~kg envelope \\ \hline
+    \textbf{Total Dry Mass (incl.\ Margin)} & \textbf{240.0} & \textbf{1,860.0} & Within 200--250~kg / 1,550--1,950~kg envelope \\ \hline
     \rowcolor{white}
-    \textbf{Propellant (incl.\ residuals \& margin)} & \texttt{.05} & \textbf{40.0} & \textbf{1,100.0} & Insertion/transfer, SK, \abbr{CAM}, \abbr{EOL} reserve \\ \hline
+    \textbf{Propellant (incl.\ residuals \& margin)} & \textbf{40.0} & \textbf{1,100.0} & Insertion/transfer, SK, \abbr{CAM}, \abbr{EOL} reserve \\ \hline
     \rowcolor{TableRowLightBlue}
-    \textbf{Total Wet Launch Mass} & Wet MEV & \textbf{280.0} & \textbf{2,960.0} & \texttt{SATL} 9-sat stack: $2{,}520 + 230$ disp.\ $= 2{,}750\text{ kg}$ \\ \hline
+    \textbf{Total Wet Launch Mass} & \textbf{280.0} & \textbf{2,960.0} & \texttt{SATL} 9-sat stack: $2{,}520 + 230$ disp.\ $= 2{,}750\text{ kg}$ \\ \hline
     \rowcolor{white}
-    \textbf{Allocated Wet Mass Cap \& Margin} & Limit & \textbf{$\le 290.0$ ($+$10.0)} & \textbf{$\le 3{,}100.0$ ($+$140.0)} & Positive cap margin ($+$3.4\% / $+$4.5\%); stack $\le 2{,}800\text{ kg}$ \\ \hline
+    \textbf{Allocated Wet Mass Cap \& Margin} & \textbf{$\le 290.0$ ($+$10.0)} & \textbf{$\le 3{,}100.0$ ($+$140.0)} & Positive cap margin ($+$3.4\% / $+$4.5\%); stack $\le 2{,}800\text{ kg}$ \\ \hline
 \end{tabularx}}
 \caption{Flight System Mass Budget and Margins for SATL and SATG}
 \label{tab:mass_budget}
@@ -56,15 +56,22 @@ Table~\ref{tab:electrical_budget} details the nominal operational load \abbr{CBE
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
     \hline
     \rowcolor{TableHeaderBlue}
-    \thead{Power / Energy Parameter} & \thead{SATL (1,000~km LEO)} & \thead{SATG (35,786~km GEO)} \\ \hline
-    \textbf{Nominal Operational Load (CBE)} & 475~W (\texttt{N2} tracking $+$ \texttt{N3} \abbr{OISL} active) & 3,425~W (\texttt{N1} staring $+$ \texttt{N3} relay $+$ SK avg.) \\ \hline
-    \textbf{System Power Margin ($\ge 15.0\%$)} & $+$71~W ($\ge 15.0\%$ required; $+$75~W to min.\ EOL) & $+$514~W ($\ge 15.0\%$ required; $+$775~W to min.\ EOL) \\ \hline
+    \thead{Electrical Power Parameter} & \thead{\texttt{SATL} (1,000~km \abbr{LEO})} & \thead{\texttt{SATG} (35,786~km \abbr{GEO})} \\ \hline
+    \textbf{1. Thermal Control (\abbr{TCS})} & 85--125~W & 550--800~W \\ \hline
+    \textbf{2. Attitude Control (\abbr{ADCS})} & 45--75~W & 180--260~W \\ \hline
+    \textbf{4. Mission Payload (\abbr{PLD})} & 140--190~W & 950--1,350~W \\ \hline
+    \textbf{5. Propulsion (\abbr{PROP})} & 60--180~W & 400--1,200~W \\ \hline
+    \textbf{6a. Avionics --- \abbr{OBDH} \& \abbr{FSW}} & 45--70~W & 140--210~W \\ \hline
+    \textbf{6b. Avionics --- Comms \& \abbr{ISL}} & 75--115~W & 450--700~W \\ \hline
+    \textbf{8. Structures \& Mech.\ (\abbr{STR/MEC})} & 0--15~W & 0--40~W \\ \hline
+    \textbf{Nominal Operational Load (\abbr{CBE})} & 475~W (\texttt{N2} tracking $+$ \texttt{N3} \abbr{OISL} active) & 3,425~W (\texttt{N1} staring $+$ \texttt{N3} relay $+$ SK avg.) \\ \hline
+    \textbf{Phase~A/B System Margin ($+15.0\%$)} & $+$71~W ($+15.0\%$ req.; $+$75~W to min.\ \abbr{EOL}) & $+$514~W ($+15.0\%$ req.; $+$775~W to min.\ \abbr{EOL}) \\ \hline
     \textbf{Required Power incl.\ Margin} & \textbf{546~W} & \textbf{3,939~W} \\ \hline
-    \textbf{Minimum EOL Array Capability} & $\ge 550.0$~W (450--650~W design envelope) & $\ge 4{,}200.0$~W (3.5--5.0~kW design envelope) \\ \hline
+    \textbf{Minimum \abbr{EOL} Array Capability} & $\ge 550.0$~W (450--650~W \abbr{EPS} design envelope) & $\ge 4{,}200.0$~W (3.5--5.0~kW \abbr{EPS} design envelope) \\ \hline
     \textbf{Max Eclipse Duration} & $\le 35.0$~min/orbit & 71.5~min (equinox peak) \\ \hline
-    \textbf{Li-Ion Battery DoD Limit} & $\le 30\%$ (high cycle life over 7~yr) & $\le 65\%$ (semi-annual equinox seasons, 15~yr) \\ \hline
+    \textbf{Li-Ion Battery \abbr{DoD} Limit} & $\le 30\%$ (high cycle life over 7~yr) & $\le 65\%$ (semi-annual equinox seasons, 15~yr) \\ \hline
 \end{tabularx}}
-\caption{Electrical Power, Eclipse Duration, and Battery Depth-of-Discharge Budget}
+\caption{Electrical Power Budget, Eclipse Duration, and Battery Depth-of-Discharge Limits (\textbf{AD-02})}
 \label{tab:electrical_budget}
 \end{table}
 
