@@ -24,7 +24,7 @@ Constraints DC-O01–DC-O05 and design constraints DC-O07/\allowbreak{}O08 follo
 
 \textbf{DC-O03 and DC-O07 — prepared data and LEO reserve.} Initial 2+1 selection must use current MCC products. Ranking time for the three candidates fits within the 0.90 s P allocation, and only two initial requests within 2 s. If the reserve does not form an appropriate pair or is not reachable, C\&C reports that state. Later activation requires remaining time before T0+60 s and consistency with SSEG; it must not change the definition of the two mandatory observations.
 
-\textbf{DC-O04 and DC-O08 — allocation of limited capacity.} For the adopted 10 DPS assessments, each GIS domain is to retain the full allocation after failure of the other. New-event requests must not silently deprive critical tasks of resources. Priority and time to deadline control initiation of assessments not yet started, and saturation triggers an MCC alarm; concealed rejection of events is not provided for. This is a P policy to be verified, not a performance guarantee for arbitrary arrival rates.
+\textbf{DC-O04 and DC-O08 — allocation of limited capacity.} Protected resource shares follow from the independence of initial work and continuing updates. The mixed-load case must be verified in the surviving domain and under saturation; \hyperref[ddjf-9-4]{Section 9.4} gives the preliminary calculation.
 
 \textbf{DC-O05 — readiness monitoring.} Critical-service status is assessed at the GSN and EWS boundaries, including when no actual events occur. Scheduled inspections, automatic failovers and repairs may compromise readiness, in which case they are included in the 99.99\% statistic. Monitoring IT process availability without checking the ability to perform critical functions is insufficient.
 
@@ -52,6 +52,6 @@ For quantitative closure, MTTR for replaceable components, spare-parts availabil
 
 \subsection{10.5. Synthesis}\label{ddjf-10-5}
 
-Closure of DDF constraints requires configurations and tests of RF installation, utility separation, switching to reserve LEO and DPS pool saturation, as well as a maintenance plan consistent with the availability budget. Evidence status is given in Chapter 8.
+Closure of DDF constraints requires configurations and tests of RF installation, utility separation, switching to reserve LEO and DPS pool saturation, as well as a maintenance plan consistent with the availability budget. Evidence status is given in \hyperref[ddjf-8]{Chapter 8}.
 
 \par\noindent{\color{TableBorderBlue}\rule{\linewidth}{0.4pt}}\par

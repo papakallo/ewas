@@ -1,3 +1,4 @@
+\begingroup\setlength{\parskip}{0.45em}
 \section{3. Design Description}\label{ddjf-3}
 
 \subsection{3.1. Purpose of GSEG}\label{ddjf-3-1}
@@ -14,7 +15,7 @@ GSN receives the GEO event report. C\&C selects two LEO spacecraft and prepares 
 
 EWS delivers the first warning automatically when DPS identifies a potential threat or when a credible threat cannot be excluded. Results indicating no threat or the inability to perform an assessment do not trigger an external warning.
 
-MCC performs supervision and prepares orbital data. DAS stores the event history, and GIS provides common technical infrastructure. The first warning does not depend on an operator decision or completion of archiving.
+MCC performs supervision and prepares orbital data. DAS stores the event history, and GIS provides common technical infrastructure. The first warning does not depend on an operator decision or completion of archiving. Subsequent valid products update the internal assessment automatically; an authorized operator controls later external message versions. Observation close-out and warning cancellation are distinct.
 
 The physical architecture assumes one GSEG site and two equipment domains for the critical GIS infrastructure.
 
@@ -29,3 +30,4 @@ Qualification criteria levels derive from the limiting values and expected behav
 Qualification and acceptance results should be documented in accordance with the methods assigned to requirements in the TRS and linked to the Verification Control Document. Analyses and short-duration acceptance tests do not replace long-term confirmation of operational availability.
 
 \par\noindent{\color{TableBorderBlue}\rule{\linewidth}{0.4pt}}\par
+\par\endgroup

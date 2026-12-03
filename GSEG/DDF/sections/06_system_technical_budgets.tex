@@ -3,19 +3,21 @@
 \subsection{6.1. Value Status and Sizing Case}\label{budget-status-and-sizing-case}
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.39}|P{0.29}|P{0.32}|}
+\begin{longtable}{|P{0.38}|P{0.30}|P{0.32}|}
 \hline\rowcolor{TableHeaderBlue}
 \GSEGHeaderText{Parameter} & \GSEGHeaderText{Value} & \GSEGHeaderText{Status}\\ \hline
 \endhead
 \hline\endlastfoot
 GEO/\allowbreak{}LEO in the constellation & 6 /\allowbreak{} 72 & B: system/\allowbreak{}SSEG\\ \hline
-Housekeeping telemetry generation & ≥1 Hz/\allowbreak{}spacecraft & B: SSEG-REQ-OPS-006; not continuous reception\\ \hline
+Housekeeping telemetry generation & ≥1 Hz/\allowbreak{}spacecraft & P: inherited sizing input from the earlier SSEG-REQ-OPS-006; source requires reconfirmation against Issue 1.5; not continuous reception\\ \hline
 GSEG coordination /\allowbreak{} assessment and warning & ≤2 s /\allowbreak{} ≤15 s & B: PERF-001/\allowbreak{}002\\ \hline
 DAS retention & ≥5 years & B: DATA-005\\ \hline
 Critical availability & ≥99.99\%; ≤52.56 min/\allowbreak{}365 days & B: REL-003\\ \hline
-Number of reserved concurrent DPS assessments & 10 & P: sizing case per domain after loss of the other, not an event arrival limit\\ \hline
+Initial-assessment workload reference & 10 concurrent jobs & P: inherited burst test case, not a mission-derived event limit (GSEG-PAR-008)\\ \hline
+Continued-assessment workload reference & 10 concurrent jobs & P: additional equal-sized workload cohort for a mixed-load test, not a predicted update rate (GSEG-PAR-026)\\ \hline
+Total mixed assessment workload & 20 concurrent jobs & P: simultaneous 10+10 test case per surviving domain (GSEG-PAR-027)\\ \hline
 Reserve LEO candidate in initial selection & 1 per primary pair, if available & P: without routine third request/\allowbreak{}observation\\ \hline
-Number of archived events & 20/\allowbreak{}day & P: model\\ \hline
+Number of archived events & 20/\allowbreak{}day & P: independent archival volume model, not an arrival-rate or concurrency limit\\ \hline
 GEO report /\allowbreak{} LEO request & 4 KiB each & P: modeled sizes\\ \hline
 One LEO package /\allowbreak{} preliminary trajectory & 2 MiB /\allowbreak{} 0.25 MiB & P\\ \hline
 Warning /\allowbreak{} number of recipients & 64 KiB /\allowbreak{} 10 & P\\ \hline
@@ -24,30 +26,34 @@ Synthetic GIS LAN load & 3 Gb/\allowbreak{}s (20 streams at 150 Mb/\allowbreak{}
 \end{longtable}
 \endgroup
 
-The 1 Hz model concerns onboard HK generation, not demonstrated continuous reception at GSN. In particular, \textbf{3 Gb/\allowbreak{}s} serves only as a synthetic test of the internal GIS network and is not the predicted radio-link or DAS traffic.
+The 1 Hz model concerns onboard HK generation, not demonstrated continuous reception at GSN. The inherited 1 Hz input is retained for the current sizing case; the former SSEG-REQ-OPS-006 identifier is absent from the active Issue 1.5 and its current allocation or ICD source must be reconfirmed before design closure. In particular, \textbf{3 Gb/\allowbreak{}s} serves only as a synthetic test of the internal GIS network and is not the predicted radio-link or DAS traffic.
 
 \subsection{6.2. Timing Allocations}\label{timing-allocations}
 
 \subsubsection{6.2.1. Whole-EWAS Boundaries}\label{system-boundaries}
 
-\begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.62}|P{0.20}|P{0.18}|}
+\begingroup\GSEGTableStyle{4}
+\begin{longtable}{|P{0.20}|P{0.16}|P{0.52}|P{0.12}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Stage} & \GSEGHeaderText{Owner} & \GSEGHeaderText{B limit}\\ \hline
+\GSEGHeaderText{Stage} & \GSEGHeaderText{Responsibility} & \GSEGHeaderText{Measurement boundary} & \GSEGHeaderText{Limit}\\ \hline
 \endhead
 \hline\endlastfoot
-GEO detection and report & SSEG & 10 s\\ \hline
-LEO selection and request handover & GSEG & 2 s\\ \hline
-Command delivery & SSEG & 3 s\\ \hline
-Observation, trajectory and data to GSN & SSEG & 30 s\\ \hline
-Assessment and warning delivery & GSEG & 15 s\\ \hline
-\textbf{Total} & \textbf{EWAS} & \textbf{60 s}\\*
+GEO detection and reporting & SSEG & Initial GEO detection to receipt of the report at GSN & ≤10 s\\ \hline
+LEO selection and request handover & GSEG & Receipt of the report at GSN to handover of both requests at the GSEG/\allowbreak{}SSEG boundary & ≤2 s\\ \hline
+Command delivery & SSEG & GSEG/\allowbreak{}SSEG handover to receipt by the two selected LEO spacecraft & ≤3 s\\ \hline
+Observations and data return & SSEG & Command receipt to GSN receipt of both required products and preliminary trajectory & ≤30 s\\ \hline
+Assessment and warning delivery & GSEG & Receipt of complete required products at GSN to first-warning delivery at the authorized recipient interface, for warning-qualified events & ≤15 s\\ \hline
+\textbf{Entire EWAS} & \textbf{System} & \textbf{Initial GEO detection to first-warning delivery} & \textbf{≤60 s}\\*
 \end{longtable}
 \endgroup
 
-The planned allocation is \textbf{10 + 2 + 3 + 30 + 15 = 60 s}: 43 s for SSEG-owned activities and 17 s for GSEG-owned activities. GSEG's 2 s selection is included in the combined 5 s cueing step (2 s selection + 3 s SSEG routing) and is counted once. The \textbf{40--45 s Steps 1--3 subtotal} in the SSEG DDF, Section 6.4 (\texttt{SSEG/DDF/sections/06\_tech\_budgets.tex}), includes that GSEG selection time; it must not be added to the full 17 s GSEG allocation. The overall 60 s limit is R-011 and \texttt{SSEG-REQ-PERF-002} in the SSEG TRS, Section 7.3 (\texttt{SSEG/TRS/sections/07\_requirements.tex}); \texttt{SSEG-REQ-PERF-001} there is the detection-probability requirement. These stage allocations remain provisional pending agreement on timing boundaries and end-to-end verification. No system reserve is allocated.
+The planned allocation is \textbf{10 + 2 + 3 + 30 + 15 = 60 s}: 43 s for SSEG-owned activities and 17 s for GSEG-owned activities. GSEG's 2 s selection is included in the combined 5 s cueing step (2 s selection + 3 s SSEG routing) and is counted once. As clarified in the current GSEG DDF/\allowbreak{}DDJF, the 40–45 s Steps 1–3 subtotal in the SSEG DDF, Section 6.4, is not an independent additional 45 s SSEG-only allocation to be added to the full 17 s GSEG allocation. The overall 60 s limit is R-011 and SSEG-REQ-PERF-002 in the active SSEG TRS Issue 1.5; SSEG-REQ-PERF-001 in that issue concerns detection probability. The detailed stage allocations remain provisional pending agreement on timing boundaries and end-to-end verification. No system reserve is allocated.
 
-\subsubsection{6.2.2. GSEG Coordination (P)}\label{preliminary-2-s-budget-p}
+The GSEG reserves in the following tables are contained within its limits. The measurement endpoint is delivery at the authorized recipient interface, not a subsequent acknowledgement.
+
+\subsubsection{6.2.2. GSEG Coordination}\label{preliminary-2-s-budget-p}
+
+The values below are proposed design allocations (P).
 
 \begingroup\GSEGTableStyle{3}
 \begin{longtable}{|P{0.61}|P{0.21}|P{0.18}|}
@@ -65,7 +71,11 @@ Handover of requests to SSEG & GSN & 0.20 s\\ \hline
 \end{longtable}
 \endgroup
 
-\subsubsection{6.2.3. Assessment and First Warning (P)}\label{preliminary-15-s-budget-p}
+C\&C uses orbital data previously prepared by MCC. GIS transport allocations concern internal exchange, not RF transmission to a spacecraft. The allocation covers initial request preparation including the proposed reserve-candidate selection; it is not a measured execution time.
+
+\subsubsection{6.2.3. Assessment and First Warning}\label{preliminary-15-s-budget-p}
+
+The values below are proposed design allocations (P).
 
 \begingroup\GSEGTableStyle{3}
 \begin{longtable}{|P{0.61}|P{0.21}|P{0.18}|}
@@ -85,43 +95,55 @@ Scheduling/\allowbreak{}queuing & GIS & 0.50 s\\ \hline
 \end{longtable}
 \endgroup
 
-The P scenario concerns up to ten simultaneously admitted DPS assessments and failure of a single element covered by the proposed redundancy. The 15 s interval does not include unlimited waiting in a queue; additional arriving events must be addressed by separate load analysis. \textbf{Failover delay is not an additional allowance} beyond 2 or 15 s. Values are allocations, not measurements.
+The P sizing scenario concerns simultaneous initial-assessment and continued-update workloads (\hyperref[budget-status-and-sizing-case]{Section 6.1}), including operation after loss of one domain. The stated time budgets are unchanged; their closure requires measurement with the mixed workload. The entire elapsed time within the TRS measurement boundary includes internal transport, scheduling, queuing, failover and recovery. No additional waiting time outside the 15 s limit is implied by the allocation; the ability to meet the limit at higher event loads remains open. Values are allocations, not measurements.
 
-\subsection{6.3. Resources, Network, Archive and Utilities (P)}\label{technical-resource-allocations-corrected-version}
+Applicability: the 15 s interval covers assessment and first-warning delivery for events qualified by DPS. A credibly non-threatening result or Assessment Unavailable leads to a recorded decision and MCC notification rather than an attempted warning transmission. Such outcomes are not first-warning delivery timing cases.
+
+\subsubsection{6.2.4. Currency of Information During Continued Event Monitoring}\label{ddf-6-2-4}
+
+Observation-product delivery, DPS assessment publication in MCC and operator-authorized external message delivery have distinct timing boundaries. MCC presents each new valid assessment without waiting for a periodic refresh. The \textbf{15 s nominal status-review interval} (GSEG-PAR-025, P) is a preliminary human-interface test case for checking the indication of information currency and service status even in the absence of new data. It is not a recurring observation cadence, processing deadline or maximum permissible assessment age; no evidence currently establishes those values. External revisions and cancellations are event- and authorization-driven. Agreement with the user and SSEG is required on information-age limits and achievable assessment-update periods. Verification records distinguish the observation epoch, product-reception time, assessment publication time, and authorization and delivery of subsequent messages.
+
+\subsection{6.3. Technical Resource Allocations}\label{technical-resource-allocations-corrected-version}
+
+GIS resource sizing uses the original per-job and fixed-service allocations as an illustrative model for comparing the inherited and mixed-load cases. Every domain is dimensioned for the proposed workload after loss of the other. The allocations are not hardware specifications; shared-service overhead and resource consumption must be remeasured for the expanded workload. The calculation is given in DDJF Section 9.4.
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.27}|P{0.31}|P{0.42}|}
+\begin{longtable}{|P{0.28}|P{0.31}|P{0.41}|}
 \hline\rowcolor{TableHeaderBlue}
 \GSEGHeaderText{Resource} & \GSEGHeaderText{Proposed allocation} & \GSEGHeaderText{Boundary /\allowbreak{} interpretation}\\ \hline
 \endhead
 \hline\endlastfoot
-GIS domains A and B & ≥160 vCPU, ≥320 GiB RAM each & each accommodates full load after failure of the other\\ \hline
-C\&C per domain & 8 vCPU /\allowbreak{} 16 GiB & fixed cost for 10 events\\ \hline
-EWS per domain & 8 vCPU /\allowbreak{} 16 GiB & fixed cost\\ \hline
-DPS per domain & 10 slots × (8 vCPU /\allowbreak{} 16 GiB) = 80 vCPU /\allowbreak{} 160 GiB & reserved capacity P after loss of the other domain; does not guarantee timely handling of the 11th event\\ \hline
-Total critical services & 96 vCPU /\allowbreak{} 192 GiB & C\&C+DPS+EWS\\ \hline
-Platform overhead & 24 vCPU /\allowbreak{} 48 GiB & hypothesis\\ \hline
-Planned use per domain after failure & 120 vCPU /\allowbreak{} 240 GiB & services and overhead combined\\ \hline
-Free allocation & 40 vCPU /\allowbreak{} 80 GiB & 25\% of capacity as design reserve, not 5 additional guaranteed DPS slots or confirmed performance\\ \hline
-GIS critical network & ≥10 Gb/\allowbreak{}s per domain & synthetic 3 Gb/\allowbreak{}s, no RF calculation\\ \hline
-EWS egress & ≥100 Mb/\allowbreak{}s for 10 recipients & throughput does not demonstrate 2 s timeliness\\ \hline
-DAS & 2 logical copies of ≥50 TiB usable each & one site, no off-site copy\\ \hline
-Power of selected critical IT services & 12 kW & \textbf{not the entire chain}, excludes RF antennas and facility infrastructure\\ \hline
-Cooling of selected critical IT & ≥15 kW & nominal 3 kW reserve relative to 12 kW\\ \hline
-Usable UPS energy in narrow IT model & ≥5 kWh for 15 min example & scope of one/\allowbreak{}both domains to be established, not entire center\\*
+GIS domains A and B & ≥272 vCPU, ≥544 GiB RAM each (P) & illustrative envelope for 20 concurrent jobs per surviving domain; not approved equipment sizing\\ \hline
+C\&C per domain & 8 vCPU /\allowbreak{} 16 GiB & inherited fixed planning allowance; mixed-workload adequacy open\\ \hline
+EWS per domain & 8 vCPU /\allowbreak{} 16 GiB & inherited fixed planning allowance; combined delivery workload open\\ \hline
+DPS per domain & 20 jobs × (8 vCPU /\allowbreak{} 16 GiB) = 160 vCPU /\allowbreak{} 320 GiB & 10 initial + 10 update jobs, equal per-job cost assumed for this comparison only\\ \hline
+Total critical services & 176 vCPU /\allowbreak{} 352 GiB & C\&C+DPS+EWS\\ \hline
+Platform overhead & 24 vCPU /\allowbreak{} 48 GiB & inherited placeholder, requires profiling\\ \hline
+Planned use per domain after failure & 200 vCPU /\allowbreak{} 400 GiB & services and overhead combined\\ \hline
+Free allocation & 72 vCPU /\allowbreak{} 144 GiB & 26.47\% of nominal capacity; no measured performance headroom\\ \hline
+GIS critical network & ≥10 Gb/\allowbreak{}s per domain & retain synthetic 3 Gb/\allowbreak{}s test; mixed product, replication and protocol loads require a new traffic profile\\ \hline
+EWS egress & ≥100 Mb/\allowbreak{}s for 10 recipients & provisional effective aggregate capacity; verify simultaneous messages and authorized revisions\\ \hline
+DAS & 2 logical copies of ≥50 TiB usable each & existing limited volume model, additional observation history to be sized\\ \hline
+Power of selected critical IT services & 12 kW (former envelope, reference only) & not a load estimate for the revised capacity; re-size from selected equipment\\ \hline
+Cooling of selected critical IT & ≥15 kW (former envelope, reference only) & not an allocation for the revised capacity\\ \hline
+Usable UPS energy in narrow IT model & ≥5 kWh (former envelope, reference only) & 15 min arithmetic example only; revised IT and whole-chain autonomy open\\*
 \end{longtable}
 \endgroup
 
-\textbf{5-year archive (P case only):} 78 spacecraft ×2 KiB every second ×5 years ×1.4 = \textbf{32.072 TiB} HK; 20 events/\allowbreak{}day (GEO report 4 KiB, two LEO products of 2 MiB each, trajectory 0.25 MiB, 10 warnings of 64 KiB each) ×5 years ×1.4 = \textbf{0.238 TiB}. Total \textbf{32.310 TiB/\allowbreak{}copy}; approximately \textbf{17.690 TiB} free, i.e. \textbf{35.38\%} of 50 TiB. This does not include unspecified raw image streams, processing data and snapshots. There is no basis for treating the capacity as approved.
+The 10+10 workload is a transparent overlap test based on two equal cohorts of the former ten-job case, rather than a forecast of the mission workload. No external study establishes the selected event count or per-job CPU cost. Representative arrival profiles, service-time distributions, concurrent state retention, shared-service utilization, sustained update rates, network and storage I/\allowbreak{}O, and operator workload must be established and measured. The 15 s MCC information-currency test interval is not used as an observation-arrival or DPS workload period. Evidence must distinguish initial and ongoing jobs and demonstrate service degradation and recovery under saturation, including the single-domain case. The load profile must also include authorized external revisions. The numerical estimates remain P until those inputs are agreed and the actual implementation is profiled.
 
-\textbf{Energy:} 12 kW ×15 min = 3 kWh ideally; 5 kWh /\allowbreak{}12 kW =25 min ideally. This does not mean 25 min of actual backup for GSN, EWS, cooling or the facility. A \textbf{separate budget for the entire critical chain} is necessary, covering A/\allowbreak{}B loads, antennas, RF, gateways, network, time, EWS egress, cooling, generator start-up, losses and battery aging. Invented energy or power values are not assigned to unknown equipment.
+The archive allocation uses the sizing case in \hyperref[budget-status-and-sizing-case]{Section 6.1}, corresponding to approximately \textbf{32.310 TiB per copy} in the limited five-year initial-product model, of which 32.072 TiB is housekeeping and 0.238 TiB is event products. The retained additional observation sets, processing results, subsequent messages and event durations require a separate volume allowance; the 20-job concurrency case is not a substitute for that data-volume model. The remaining nominal allocation is 17.690 TiB (35.38\%) per 50 TiB copy. Unspecified raw image streams, additional processing products and snapshots are not included. The detailed calculation and its limitations are retained in DDJF Chapter 9. Both archive copies are local and do not establish off-site disaster recovery.
+
+The former power, cooling and UPS values are retained for traceability of the earlier narrow IT model only. They are not sizing targets for the mixed-load platform; their domain and equipment boundaries were not closed even in the earlier model. A separate complete critical-load budget is required for GSN RF, gateways, computing, networks, time, EWS, cooling and relevant utility dependencies. The DDJF records the idealized energy check and its limitations; no whole-facility autonomy or power requirement has been inferred from these allocations.
 
 \subsubsection{6.3.1. GSEG Availability Allocation}\label{preliminary-gseg-critical-service-availability-budget}
 
-The \textbf{≥99.99\% B} requirement corresponds to unavailability ≤100 ppm = ≤52.56 min/\allowbreak{}365 days. The P allocation is as follows:
+The operational availability requirement for GSEG critical services is ≥99.99\% (GSEG-REQ-REL-003, B). Over a continuous 365-day window this corresponds to at most 100 ppm unavailability or 52.56 minutes. The boundary is defined in TRS Section 7.7: both tasking (≤2 s) and qualified assessment and warning delivery (≤15 s) must be ready on valid inputs. The measurement includes GSEG-controlled links, planned maintenance, faults and recovery; independent failures beyond the agreed segment interfaces are excluded. This is a requirement limit, not a measured result.
+
+The following provisional allocations distribute the service unavailability budget among GSEG contributors and a segment reserve:
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.33}|P{0.26}|P{0.41}|}
+\begin{longtable}{|P{0.34}|P{0.25}|P{0.41}|}
 \hline\rowcolor{TableHeaderBlue}
 \GSEGHeaderText{Element} & \GSEGHeaderText{P unavailability budget} & \GSEGHeaderText{Target availability from allocation only}\\ \hline
 \endhead
@@ -147,23 +169,24 @@ GIS and segment-controlled connections. This is a service RBD, not a
 physical-wiring diagram or proof of failure independence.}
 \end{figure}
 
-The budgets are hypotheses, \textbf{not} MTBF/\allowbreak{}MTTR models or calculated performance. An RBD/\allowbreak{}FTA model should demonstrate service dependencies and common failures: loss of the center, upstream power, cooling, time, common software, GSN RF, network operators and EWS. 25 ppm for GIS/\allowbreak{}site represents only 13.14 min per year; without risk analysis, the target must not be declared actually achieved.
+The preliminary Reliability Block Diagram (RBD) represents jointly required critical-service capabilities and their dependence on GIS and GSEG-controlled integration and egress. It is a service-dependency model, not a physical wiring diagram or proof of failure independence. The provisional budgets are not calculated MTBF/\allowbreak{}MTTR results. Site-wide common-cause failures, shared utilities, software dependencies, RF and outbound paths, fault detection, failover, repair and maintenance remain within the scope of the DDJF availability analysis. The allocation does not establish that the two GIS domains alone meet the requirement.
 
 \subsection{6.4. Margins, Deviations and Measurement Data}\label{margins-and-deviations-corrected-version}
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.27}|P{0.38}|P{0.35}|}
+\begin{longtable}{|P{0.27}|P{0.39}|P{0.34}|}
 \hline\rowcolor{TableHeaderBlue}
 \GSEGHeaderText{Area} & \GSEGHeaderText{P allocation margin/\allowbreak{}reserve} & \GSEGHeaderText{Status}\\ \hline
 \endhead
 \hline\endlastfoot
 GSEG 2 s & 0.50 s = 25\% of limit & allocation, without test\\ \hline
 GSEG 15 s & 2.50 s = 16.7\% of limit & allocation, without test\\ \hline
-EWAS 60 s & 0 s for staged 43+17 & completeness of SSEG stages not agreed\\ \hline
+EWAS 60 s & 0 s unallocated for the current 43+17 s allocation & timing boundaries and end-to-end verification open\\ \hline
+GSEG critical-service availability & 100 ppm limit; 90 ppm allocated and 10 ppm reserve & proposed contributor allocation, not measured\\ \hline
 10 Gb/\allowbreak{}s network versus 3 Gb/\allowbreak{}s test & nominally 70\% of line rate & without overheads/\allowbreak{}protocol or RF contacts\\ \hline
-Domain CPU/\allowbreak{}RAM & 40 vCPU /\allowbreak{} 80 GiB, 25\% of capacity & without workload profiling\\ \hline
+Domain CPU/\allowbreak{}RAM & 72 vCPU /\allowbreak{} 144 GiB, 26.47\% of the illustrative envelope & without workload profiling\\ \hline
 DAS & 35.38\% of 50 TiB free in narrow model & incomplete product catalog\\ \hline
-IT cooling & 3 kW out of 15 kW = 20\% of capacity & not entire facility\\ \hline
+IT cooling & no current numerical margin established & earlier 12/\allowbreak{}15 kW example is historical; revised heat-load inventory required\\ \hline
 Integrated test results & none & implementation margins not demonstrated\\*
 \end{longtable}
 \endgroup

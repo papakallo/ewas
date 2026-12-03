@@ -2,11 +2,13 @@
 
 \subsection{4.1. Functional Architecture}\label{functional-architecture}
 
-The first warning proceeds through GSN/\allowbreak{}C\&C/\allowbreak{}GSN, SSEG observations, GSN/\allowbreak{}DPS/\allowbreak{}EWS; data and statuses are sent in parallel to MCC and DAS. GIS provides computing, LAN, time, power, cooling and monitoring. Critical functions do not require operator approval, completion of the archive write or a full recalculation of orbits at the time of the event.
+The GSEG functional architecture separates the critical GSN–C\&C–DPS–EWS event-response path from mission supervision (MCC), mission-record retention (DAS), cross-cutting assurance and common GIS infrastructure services. The first warning does not depend on completion of archiving or operator approval (GSEG-REQ-ARC-002). The functional relationship is not a single serial data path through every subsystem: GSN exchanges data with SSEG, C\&C coordinates the observation requests, and the returned observation products are supplied to DPS rather than being processed through C\&C. EWS distributes the products of the DPS assessment.
 
-\textbf{Logical chain:} GEO → GSN (reception) → C\&C (selection of two LEO spacecraft) → GSN (requests) → SSEG/\allowbreak{}ISL → two LEO spacecraft → GSN (products) → DPS (fusion and qualification) → EWS → recipient interface. MCC supplies previously prepared orbital products; DAS receives copies asynchronously. The respective GSEG times are 2 s and 15 s.
+MCC supplies previously prepared orbital products and receives operational and assessment status; DAS receives mission products and associated records in parallel. GIS provides computing, networking, common time, utilities and infrastructure monitoring to the other subsystems. Cross-cutting assurance applies across these functional groups. \hyperref[function-tree]{Section 4.2} identifies the function owners and \hyperref[functional-chains-and-operational-states]{Section 4.3} defines cooperation during event handling and other operational situations.
 
 \subsection{4.2. Function Tree and Responsibility}\label{function-tree}
+
+The function tree decomposes the GSEG mission-support function (F-00) into the critical event-response functions F-01–F-04 and supervision, retention and assurance functions F-05–F-08. The F-xx identifiers are working DDF function identifiers, not new TRS requirements.
 
 \begin{figure}[H]
 \centering
@@ -15,64 +17,139 @@ The first warning proceeds through GSN/\allowbreak{}C\&C/\allowbreak{}GSN, SSEG 
 \end{figure}
 
 \begingroup\GSEGTableStyle{3}
-\begin{longtable}{|P{0.20}|P{0.65}|P{0.15}|}
+\begin{longtable}{|P{0.14}|P{0.70}|P{0.16}|}
 \hline\rowcolor{TableHeaderBlue}
-\GSEGHeaderText{Working DDF function} & \GSEGHeaderText{Description} & \GSEGHeaderText{Subsystem}\\ \hline
+\GSEGHeaderText{ID} & \GSEGHeaderText{Function} & \GSEGHeaderText{Owner}\\ \hline
 \endhead
 \hline\endlastfoot
-F-01.1 & Reception and forwarding of the GEO report & GSN\\ \hline
-F-01.2 & Handover of LEO requests at the SSEG boundary & GSN\\ \hline
-F-01.3 & Reception of LEO products and preliminary trajectory & GSN\\ \hline
-F-01.4 & Telemetry and link status & GSN\\ \hline
-F-02.1 & Simultaneous selection of two primary LEO spacecraft and one reserve, assessing acceptable pair geometry & C\&C\\ \hline
-F-02.2 & Preparation of observation requests and coordination & C\&C\\ \hline
-F-02.3 & Monitoring of commands and pair status and conditional activation of reserve LEO & C\&C\\ \hline
-F-03.1 & Input correlation and validation & DPS\\ \hline
-F-03.2 & Threat classification /\allowbreak{} assessment impossible status & DPS\\ \hline
-F-03.3 & Fusion of two LEO packages and onboard trajectory & DPS\\ \hline
-F-03.4 & Impact area, trajectory, uncertainty & DPS\\ \hline
-F-03.5 & Updating assessment and priority after receipt of LEO data & DPS\\ \hline
-F-04.1 & First automatic warning after qualification & EWS\\ \hline
-F-04.2 & Delivery status, acknowledgements & EWS\\ \hline
-F-04.3 & Revisions and cancellations & EWS\\ \hline
-F-05.1 & Presentation of statuses, assessments and decisions & MCC\\ \hline
-F-05.2 & Operator actions after the first warning & MCC\\ \hline
-F-05.3 & Orbital conjunction data & MCC\\ \hline
-F-05.4 & Orbit predictions and mission plans & MCC\\ \hline
-F-06.1 & Archiving of data, commands, decisions and audit & DAS\\ \hline
-F-06.2 & Retention and controlled access & DAS\\ \hline
-F-07.1 & Access control and command authenticity & Cross-cutting\\ \hline
-F-07.2 & Data protection and traceability & Cross-cutting\\ \hline
-F-07.3 & Failure detection and redundancy support & Cross-cutting\\ \hline
-F-08.1 & Shared computing platform and network & GIS\\ \hline
-F-08.2 & Power, cooling and time & GIS\\ \hline
-F-08.3 & Infrastructure monitoring & GIS\\ \hline
-F-08.4 & Isolation and reservation of resources for 10 parallel assessments (P) and saturation indication & GIS\\*
+F-01.1 & Receive and forward GEO Event Reports. & GSN\\ \hline
+F-01.2 & Hand over LEO Tracking Requests at the SSEG interface. & GSN\\ \hline
+F-01.3 & Receive and forward LEO observation products and the onboard preliminary trajectory. & GSN\\ \hline
+F-01.4 & Exchange telemetry and link status. & GSN\\ \hline
+F-02.1 & Assess observation opportunities and select the two primary LEO spacecraft and, when available, one reserve candidate (P). & C\&C\\ \hline
+F-02.2 & Generate observation requests and coordinate their handover. & C\&C\\ \hline
+F-02.3 & Track command transmission and execution status, including the conditional replacement procedure (P). & C\&C\\ \hline
+F-03.1 & Correlate and validate event input data. & DPS\\ \hline
+F-03.2 & Automatically classify valid assessments and distinguish the Assessment Unavailable status. & DPS\\ \hline
+F-03.3 & Fuse two-LEO observations and the onboard preliminary trajectory. & DPS\\ \hline
+F-03.4 & Estimate the trajectory, impact area and uncertainty. & DPS\\ \hline
+F-03.5 & Prioritize threats to the Baltic region and update assessments and associated priorities. & DPS\\ \hline
+F-04.1 & Automatically prepare and deliver the first warning only for events qualified by DPS. & EWS\\ \hline
+F-04.2 & Manage delivery status and available acknowledgements. & EWS\\ \hline
+F-04.3 & Distribute authorized subsequent revisions and cancellations. & EWS\\ \hline
+F-05.1 & Present spacecraft and service status, event-assessment results and decisions to issue or withhold warnings, including unavailable assessments. & MCC\\ \hline
+F-05.2 & Support authorized operator actions after the first warning. & MCC\\ \hline
+F-05.3 & Coordinate orbital-conjunction information. & MCC\\ \hline
+F-05.4 & Predict orbits and prepare mission plans, including data for C\&C. & MCC\\ \hline
+F-06.1 & Record mission data, commands, classification results, decisions to issue or withhold warnings, and audit information. & DAS\\ \hline
+F-06.2 & Retain and provide controlled access to mission history. & DAS\\ \hline
+F-07.1 & Enforce access control and command authenticity. & Cross-cutting function\\ \hline
+F-07.2 & Protect information and maintain product traceability. & Cross-cutting function\\ \hline
+F-07.3 & Detect service unavailability and support redundancy. & Cross-cutting function\\ \hline
+F-08.1 & Provide the shared computing platform and internal network. & GIS\\ \hline
+F-08.2 & Provide power, cooling and a common time reference. & GIS\\ \hline
+F-08.3 & Monitor infrastructure health. & GIS\\ \hline
+F-08.4 & Provide isolated resources for concurrent assessment jobs, including initial assessments and continued-event updates, and saturation indication (P). & GIS\\*
 \end{longtable}
 \endgroup
 
-\subsection{4.3. Warning Chain, Updates and States}\label{functional-chains-and-operational-states}\label{critical-warning-chain}\label{supporting-and-update-chains}\label{states-and-degraded-operations}
+\subsection{4.3. Functional Chains and Operational States}\label{functional-chains-and-operational-states}
 
-\textbf{Coordination ≤2 s:} GSN receives the GEO Event Report, C\&C selects two LEO spacecraft using MCC data, and GSN hands over two requests at the SSEG boundary. Subsequent command distribution takes place in SSEG.
+\subsubsection{4.3.1. Critical Warning Chain}\label{critical-warning-chain}
 
-\textbf{Assessment ≤15 s:} after receipt of the complete set of two LEO packages and the preliminary trajectory, DPS validates, classifies and determines the product; EWS delivers the warning if qualified. Behavior: (1) threat → warning; (2) credible threat not excluded → warning with uncertainty; (3) no threat → no warning, MCC/\allowbreak{}DAS status; (4) “assessment impossible” → no warning, MCC/\allowbreak{}DAS status.
+Event handling involves cooperation between the Space and Ground Segments from the initial GEO report through event assessment, possible warning and subsequent supervision. The following sequence defines the responsibilities of the individual functions and the principal products exchanged.
+
+\begin{enumerate}
+\item \textbf{GEO detection and reporting.} SSEG identifies a candidate event and transmits a GEO Event Report to GSN. The report contains the event identifier, time and approximate location, as well as available classification and observation-quality information. GSN makes the report available to C\&C.
+\item \textbf{Observation coordination.} C\&C uses current orbital products prepared by MCC and selects two primary LEO spacecraft and, if available, a reserve candidate in accordance with \hyperref[ddf-4-3-4]{Section 4.3.4} (P). It prepares two initial requests, which GSN hands over to SSEG; command status is available to MCC. The activities from receipt of the report at GSN to handover of the requests are subject to the 2 s limit (GSEG-REQ-PERF-001) and do not wait for ad hoc MCC computations, DPS classification or an operator decision.
+\item \textbf{SSEG observations and product delivery.} The Space Segment performs observations and delivers two LEO Observation Packages and the Onboard Preliminary Trajectory. GSN makes these products available to DPS together with reception metadata and available GEO report context.
+\item \textbf{Ground assessment.} DPS validates the products, performs data fusion and produces the Ground Refined Trajectory and Impact Area Assessment. It determines warning eligibility on the basis of a valid assessment; it separately indicates Assessment Unavailable when the required data are insufficient.
+\item \textbf{First warning.} EWS uses the qualification outcome and DPS products to deliver a message automatically to the authorized recipient if the conditions of GSEG-REQ-FUN-005 are met. Operator approval is not required. For warning-eligible events, the interval from receipt of the complete required products at GSN to warning delivery must not exceed 15 s (GSEG-REQ-PERF-002). Detailed timing allocations are given in \hyperref[timing-allocations]{Section 6.2}.
+\item \textbf{Continued monitoring.} Subsequent observation products are used to update the DPS assessment and support MCC supervision; the operator authorizes subsequent versions of an issued warning. Further handling of an active event is defined in \hyperref[supporting-and-update-chains]{Section 4.3.2}.
+\item \textbf{Archiving.} In parallel, DAS retains the applicable source and derived products, decisions, statuses and message history, including for events for which no warning was issued. Completion of recording is not a prerequisite for first-warning delivery.
+\end{enumerate}
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.39}|P{0.61}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{DPS assessment outcome} & \GSEGHeaderText{GSEG action}\\ \hline
+\endhead
+\hline\endlastfoot
+Potential threat; valid data from two LEO spacecraft and a refined trajectory and impact area & EWS automatically delivers a preliminary warning to the authorized recipient.\\ \hline
+Indeterminate assessment; valid two-LEO data cannot exclude a credible threat & EWS automatically delivers a preliminary warning with the corresponding uncertainty.\\ \hline
+Credibly non-threatening event after valid assessment & No external warning; the result and reason are available in MCC and recorded in DAS.\\ \hline
+Assessment Unavailable (“assessment impossible”) — missing, invalid or insufficient required products & No external warning; MCC is informed of the unavailable assessment and DAS retains the event record.\\*
+\end{longtable}
+\endgroup
 
 \begin{figure}[H]
 \centering
 \input{figs/gseg_warning_chain_en.tex}
-\caption{Figure 4-2. Extended critical warning chain and conditional
-DPS/EWS decision. The 2 s and 15 s intervals remain separate; the 15 s
-limit applies when a warning is issued.}
+\caption{Figure 4-2. Initial assessment, automatic first warning and
+continued observation. Subsequent versions of an issued warning require
+operator authorization through MCC. The 2 s and 15 s GSEG limits retain
+their initial-warning measurement boundaries.}
 \end{figure}
 
-Subsequent observations may result in an updated DPS assessment. The operator may revise or cancel an earlier warning via MCC→EWS. DAS receives products and decisions asynchronously.
+The assessment outcome and warning qualification are DPS products, whereas EWS is responsible for faithful delivery of the corresponding message. Classification and uncertainty are distinct information items in the warning interface. Algorithmic thresholds, including the criterion of a credible threat, remain to be agreed and verified; no arbitrary thresholds are assigned in this DDF.
 
-\subsubsection{Reserve LEO Spacecraft — Selection and Replacement (P)}
+\textbf{Ground data fusion.} Centralized multi-sensor fusion at the observation-product and derived-product levels has been adopted within DPS (P; DF-R1, DF-R2), rather than thermal-image fusion. The function's inputs and outputs are defined below; the detailed estimation method remains to be developed and validated at DPS level.
 
-During initial selection, C\&C identifies \textbf{two primary LEO spacecraft and one reserve}, taking into account the currency of orbital data, target visibility, availability of the ISL route and stereoscopic geometry of \textbf{each possible pair involving the reserve}. If no reserve candidate is available, its availability must not be pretended; the ordinary pair can still be selected. Initially GSN hands over \textbf{two requests} for the primary spacecraft within the applicable 2 s limit. The reserve LEO spacecraft does not routinely perform a third observation. After detecting the loss of capability of one LEO spacecraft, C\&C may issue a replacement request if the status of the reserve spacecraft, communications and remaining time permit data acquisition. Reassessment of acceptable stereoscopic geometry uses current data; activation of the reserve requires agreement of functions and statuses in an ICD with SSEG. When the pair changes, the observation data set and the \textbf{onboard preliminary trajectory must correspond to the same pair and event version}; a trajectory determined for the old pair must not be combined with a new observation without validation. \textbf{Late activation is not assumed to guarantee compliance with the 60 s limit.} DPS starts assessment qualifying an event for a warning only after receiving valid data from two LEO spacecraft that actually performed observations and the preliminary trajectory. Selection of the reserve itself does not change the two-observation condition or the 2 s budget for the initial requests.
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.34}|P{0.66}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Input data} & \GSEGHeaderText{Role in fusion}\\ \hline
+\endhead
+\hline\endlastfoot
+Two LEO Observation Packages & LOS observation data from both spacecraft, measurement epochs, geometry, quality and uncertainty metadata; the primary source for ground assessment.\\ \hline
+Onboard Preliminary Trajectory & Preliminary estimate and its uncertainty associated with the same event and observing pair; a reference for ground assessment.\\ \hline
+Event identifier, reception metadata and available GEO Event Report context & Association of the products with the correct event and checking their currency and provenance; the GEO report does not replace the required observations.\\*
+\end{longtable}
+\endgroup
 
-\subsubsection{Priorities and Allocation of Limited Processing Capacity (P)}
+DPS checks the completeness, consistency and validity of the data before passing them to the estimation function. The onboard estimate is a product derived from these observations and therefore cannot be treated as a third independent measurement. The fusion output comprises the following products:
 
-Each GIS domain is provisionally sized for \textbf{10 parallel DPS assessment slots}, including after shutdown of the other domain; one slot corresponds to the model of 8 vCPU/\allowbreak{}16 GiB per active event. C\&C assigns \textbf{preliminary priority} based on the GEO report, potential relevance to the Baltic region, data quality and the T0+60 s deadline. DPS updates priority after assessment of the LEO data; only DPS determines the threat class and warning condition. Assignment to DPS slots and queuing of waiting events are controlled according to \textbf{priority class, earliest deadline and event age}. GIS provides resource limits and workload isolation; the queuing policy belongs to the cooperating C\&C/\allowbreak{}DPS and does not create an eighth subsystem. Occupied critical warning operations must not be interrupted in a manner that risks state loss or message duplication. In saturation, initiation of a less urgent assessment may be deferred and a more urgent event given precedence; \textbf{waiting in a queue must not be treated as a “no threat” assessment, and a report must not be silently discarded}. MCC receives information about saturation, queues and predicted deadline-overrun risk, and events retain their identifiers and statuses. Handling \textbf{more than 10 concurrent events has no demonstrated timing guarantee}. This is an \textbf{open compliance risk against the unconditionally stated PERF-001/\allowbreak{}002 and R-011}, not an automatically accepted TRS exception. Verification must determine the limiting load; if mission requirements encompass higher arrival rates, capacity must be changed or operational limits formally agreed at requirements level. The four DPS classification outcomes remain unchanged.
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.32}|P{0.68}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Output product} & \GSEGHeaderText{Content and use}\\ \hline
+\endhead
+\hline\endlastfoot
+Ground Refined Trajectory & Refined trajectory, validity time, version and uncertainty information; enables MCC to present the assessment result and compare subsequent versions.\\ \hline
+Impact Area Assessment & Probabilistic impact area with confidence level and uncertainty bounds; enables assessment of which areas may be subject to a threat to the population and communication of that information to the authorized recipient.\\*
+\end{longtable}
+\endgroup
 
-\textbf{Behavior after failure:} during service transfer between GIS domains, critical event data and warning versions remain available within C\&C/\allowbreak{}DPS/\allowbreak{}EWS without synchronously waiting for DAS. Replication/\allowbreak{}fencing, duplicate removal and state recovery mechanisms require definition in lower-level documents and HIL tests.
+Both products remain associated with a single event identifier and version. If the data are insufficient, the function returns Assessment Unavailable rather than an unjustified estimate. Accuracy values, the uncertainty model and achievable execution time require separate confirmation.
+
+\textbf{Automatic event qualification.} At design level, data-validity checking is separated from classification and the warning decision (P). The first function determines whether the input set permits assessment; the second uses valid fusion results, uncertainty information and available GEO report context to assign one of the three assessment outcomes in the table above. An explicit, auditable decision layer with the option to leave the classification unresolved is proposed instead of forcing a binary outcome (DF-R5). In the absence of valid data, the separate Assessment Unavailable status applies. Uncertainty in a valid assessment is not equivalent to assessment unavailability or absence of a threat. Preliminary GEO classification, including available results of thermal analysis within SSEG, is contextual information; raw thermal images are not DPS inputs. Historical DAS records support calibration, development and independent validation of qualification within the scope of R-004 (DF-R3). Civil-launch notifications (DF-R4) may supplement the context, but no operational source has yet been established and a notification alone does not demonstrate absence of a threat. DPS provides the classification, warning eligibility, assessment version, uncertainty information and reason for the decision to the relevant GSEG functions; EWS does not repeat the classification. The detailed classifier, validation data and acceptance criteria remain part of the DPS design.
+
+\subsubsection{4.3.2. Supporting and Update Chains}\label{supporting-and-update-chains}
+
+C\&C, GSN, DPS and EWS provide MCC with operational status and event-qualification results. DAS records mission products, commands, decisions to issue or withhold warnings, warning versions and audit events in parallel.
+
+\textbf{Continued observation and event review.} Figure 4-2 represents the first-warning sequence; the end of that sequence is not the end of event monitoring. While an event is active, additional observation products from SSEG are received by GSN and made available to DPS under the existing event identifier. DPS updates the assessment on receipt of valid additional data, and MCC receives each new assessment version and the associated data-quality and service status. C\&C coordinates the ongoing observation requests and, where the observing spacecraft need to change, uses its existing selection function and the current orbital and availability information supplied through the agreed interfaces (\hyperref[ddf-4-3-4]{Section 4.3.4}). The availability of further products and the continuity of the assessment depend on the SSEG interface; interruptions or insufficient data are reported explicitly. The last valid assessment remains identifiable as historical information, not a current valid estimate when the input is no longer adequate. Internal assessment updates are automatic; after the first warning, confirmation, revision and cancellation of an external warning are authorized by an operator through MCC and delivered by EWS as subsequent versions. Each version identifies the event and the assessment on which the operator's decision was based. If no warning has yet been issued, the existing automatic first-warning policy applies when a valid assessment first qualifies the event. The observation and review process continues until the event state justifies close-out or an authorized operator closes the event under the agreed operating procedures; cancellation of an external warning alone does not end observation. No fixed event lifetime or automatic cancellation on loss of data is assumed.
+
+\subsubsection{4.3.3. States and Degraded Operations}\label{states-and-degraded-operations}
+
+\begin{itemize}
+\item \textbf{Nominal monitoring:} constellation supervision, telemetry exchange, current orbital products and service readiness.
+\item \textbf{Event handling:} GEO report reception, LEO selection and request handover.
+\item \textbf{Event assessment:} LEO product reception, validation, classification and fusion.
+\item \textbf{Warning dissemination (for qualified events):} automatic delivery of the first warning.
+\item \textbf{Continued observation and post-warning actions:} updated assessment and data-currency status, operator review, authorized subsequent message versions and event close-out.
+\end{itemize}
+
+These are stages in the handling of individual events, not mutually exclusive states of GSEG as a whole. Loss of required data leads to Assessment Unavailable, not a non-threatening assessment; loss of required service capability is reported to MCC. The specific preliminary provisions for spacecraft replacement and concurrent-event processing are defined below.
+
+\subsubsection{4.3.4. Reserve LEO Spacecraft — Selection and Replacement}\label{ddf-4-3-4}
+
+Under the adopted design solution (P), during initial selection, C\&C identifies \textbf{two primary LEO spacecraft and one reserve}, taking into account the currency of orbital data, target visibility, availability of the ISL route and stereoscopic geometry of \textbf{each possible pair involving the reserve}. If no reserve candidate is available, its availability must not be pretended; the ordinary pair can still be selected. Initially GSN hands over \textbf{two requests} for the primary spacecraft within the applicable 2 s limit. The reserve LEO spacecraft does not routinely perform a third observation. After detecting the loss of capability of one LEO spacecraft, C\&C may issue a replacement request if the status of the reserve spacecraft, communications and remaining time permit data acquisition. Reassessment of acceptable stereoscopic geometry uses current data; activation of the reserve requires agreement of functions and statuses in an ICD with SSEG. When the pair changes, the observation data set and the \textbf{onboard preliminary trajectory must correspond to the same pair and event version}; a trajectory determined for the old pair must not be combined with a new observation without validation. \textbf{Late activation is not assumed to guarantee compliance with the 60 s limit.} DPS starts assessment qualifying an event for a warning only after receiving valid data from two LEO spacecraft that actually performed observations and the preliminary trajectory. Selection of the reserve itself does not change the two-observation condition or the 2 s budget for the initial requests.
+
+\textbf{Changes during continued observation.} The reserve candidate is associated with the initial selection; it is not assumed to remain available throughout an event. A subsequent change of observing spacecraft is a further observation-coordination activity, not necessarily activation of that initial reserve. C\&C reuses its existing selection capability with current MCC products and SSEG availability information. Any resulting change must be coordinated with SSEG, and DPS must retain the association between each received product, event, observation epoch and applicable spacecraft set. The observation-continuity and handover conditions, product availability and timing require an agreed SSEG interface; the initial first-warning time allocation does not establish a guaranteed period for these later activities.
+
+\subsubsection{4.3.5. Priorities and Allocation of Limited Processing Capacity}\label{ddf-4-3-5}
+
+The proposed architecture (P) distinguishes an active event record from an executable assessment job. Waiting for further products or operator review does not itself occupy a processing slot. New-event assessments and subsequent assessment updates are separate classes of work within the existing DPS/\allowbreak{}GIS allocation. The preliminary mixed-load sizing case in \hyperref[budget-status-and-sizing-case]{Section 6.1} includes both classes, and each GIS domain is provisioned for the same case after loss of the other domain. The capacity is a design hypothesis, not a limit on the number of actual events.
+
+Critical first-assessment work is protected from background and update workloads. Continued-event updates retain a separately budgeted share of processing capacity so that ongoing supervision is not indefinitely starved by new work. Existing priority policy is retained: C\&C supplies preliminary event priority and DPS updates it after valid assessment. Waiting work is managed by the applicable priority, deadline and age, with event identity and product versions preserved. Work already in progress is not interrupted in a manner that would compromise state or produce inconsistent messages. DPS remains the authority for qualification; a queued or delayed job is not classified as non-threatening. Saturation, waiting work, overdue or stale products and loss of a required capability are visible in MCC. The design does not discard applicable archival records or relax the validity criteria for an assessment to reduce load. Precise scheduling, queue sizes, permissible input load and recovery behavior must be established through subsystem profiling and integrated verification (DDJF Sections 7.4.4 and 9.4).
