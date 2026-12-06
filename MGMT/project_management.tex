@@ -28,8 +28,8 @@
 \newcommand{\ProjectName}{EWAS}
 \newcommand{\DocTitle}{Project Management}
 \newcommand{\DocNumber}{EWAS-HSB-MGMT-PM-01}
-\newcommand{\DocIssue}{0.1}
-\newcommand{\DocDate}{02.12.2026}
+\newcommand{\DocIssue}{0.2}
+\newcommand{\DocDate}{06.12.2026}
 \newcommand{\CINumber}{N/A}
 
 % =============================================================================
@@ -162,6 +162,7 @@
     \rowcolor{TableHeaderBlue}
     \thead{Issue} & \thead{Date} & \thead{Description} & \thead{Sections Affected} \\ \hline
     0.1 & 02.12.2026 & Initial issue: PM framework, planning, organization, schedule and cost management. & Cover and DCR; Sections 1-7. \\ \hline
+    0.2 & 06.12.2026 & Added performance management and configuration management processes, standardized the terms and abbreviations presentation, and included integrated baselines, indicators, reporting, corrective action, configuration identification, change control, status accounting and audits. & Cover and DCR; Sections 1.3, 8-9. \\ \hline
 \end{tabularx}}
 
 % PAGE 3: CONTENTS AND LISTS
@@ -190,6 +191,7 @@
     AD-01 & ECSS-M-ST-10C Rev.1 & Project planning and implementation. \\ \hline
     AD-02 & ECSS-M-20B & Project organization. \\ \hline
     AD-03 & ECSS-M-ST-60C & Cost and schedule management. \\ \hline
+    AD-04 & ECSS-M-ST-40C & Configuration and information management. \\ \hline
 \end{tabularx}}
 
 \subsection{1.2. Reference Documents (RD)}
@@ -208,17 +210,69 @@
     RD-05 & Ground Segment - Design Justification File (EWAS-HSB-GSEG-DDJF-03), Issue 0.1 (Draft) & Ground Segment technical budgets and verification basis used in Section 7. \\ \hline
 \end{tabularx}}
 
-\subsection{1.3. Terms and Abbreviations}
-{\renewcommand{\arraystretch}{1.2}%
+\subsection{1.3. Terms, Definitions and Abbreviations}
+
+For the purposes of this document, the project definitions and abbreviations
+from the EWAS system baseline and the Ground and Space Segment specifications
+apply. The following terms are used for project performance and configuration
+control:
+
+\textbf{Baseline:} An approved, controlled reference configuration, requirement
+set or project plan against which actual status is measured. \textbf{Change
+Request:} A formally identified proposal to modify an approved product,
+requirement or baseline. \textbf{Configuration Verification:} Confirmation that
+a product matches its approved configuration and that its supporting records are
+complete. \textbf{Earned Value:} A measure of work performed, expressed in the
+budget authorized for that work. \textbf{Performance Measurement Baseline
+(PMB):} The integrated scope, schedule, cost and technical reference used to
+measure project performance.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.04}%
 \arrayrulecolor{TableBorderBlue}%
 \rowcolors{2}{white}{TableRowLightBlue}%
-\noindent
-\begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
-    \hline
-    \rowcolor{TableHeaderBlue}
-    \thead{Term or Abbreviation} & \thead{Definition} \\ \hline
-    {Put term or abbreviation here} & {Put definition here} \\ \hline
-\end{tabularx}}
+\setlength{\LTcapwidth}{\textwidth}%
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+\caption{Terms, Definitions and Abbreviations}\label{tab:tda}\\
+\hline
+\rowcolor{TableHeaderBlue}
+\thead{Abbreviation} & \thead{Meaning / Definition} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}
+\thead{Abbreviation} & \thead{Meaning / Definition} \\ \hline
+\endhead
+\rowcolor{white}\multicolumn{2}{r}{\footnotesize\textit{Continued on next page}} \\
+\endfoot
+\endlastfoot
+\textbf{AC} & Actual Cost. \\ \hline
+\textbf{ACWP} & Actual Cost of Work Performed. \\ \hline
+\textbf{BCWP} & Budgeted Cost for Work Performed / Earned Value. \\ \hline
+\textbf{BCWS} & Budgeted Cost for Work Scheduled / Planned Value. \\ \hline
+\textbf{CCB} & Configuration Control Board. \\ \hline
+\textbf{CBS} & Cost Breakdown Structure. \\ \hline
+\textbf{CI} & Configuration Item. \\ \hline
+\textbf{CPI} & Cost Performance Index: Earned Value divided by Actual Cost. \\ \hline
+\textbf{CV} & Cost Variance: Earned Value minus Actual Cost. \\ \hline
+\textbf{DDF} & Design Definition File. \\ \hline
+\textbf{DDJF} & Design Justification File. \\ \hline
+\textbf{ECSS} & European Cooperation for Space Standardization. \\ \hline
+\textbf{ETC} & Estimate to Complete. \\ \hline
+\textbf{EAC} & Estimate at Completion. \\ \hline
+\textbf{EV} & Earned Value / Budgeted Cost for Work Performed. \\ \hline
+\textbf{EVM} & Earned Value Management. \\ \hline
+\textbf{GSEG} & Ground Segment. \\ \hline
+\textbf{OBS} & Organization Breakdown Structure. \\ \hline
+\textbf{PMB} & Performance Measurement Baseline. \\ \hline
+\textbf{PV} & Planned Value / Budgeted Cost for Work Scheduled. \\ \hline
+\textbf{SPI} & Schedule Performance Index: Earned Value divided by Planned Value. \\ \hline
+\textbf{SSEG} & Space Segment. \\ \hline
+\textbf{SV} & Schedule Variance: Earned Value minus Planned Value. \\ \hline
+\textbf{TRS} & Technical Requirements Specification. \\ \hline
+\textbf{VCD} & Verification Control Document. \\ \hline
+\textbf{VP} & Verification Plan. \\ \hline
+\textbf{WBS} & Work Breakdown Structure. \\ \hline
+\textbf{EWAS} & Early Warning Alarm System. \\ \hline
+\end{longtable}}
 
 % SECTION 2: PROJECT PLANNING
 \newpage
@@ -639,16 +693,486 @@ Cost status is provided to the customer at agreed progress reviews.
 \newpage
 \section{8. Performance Management}
 \subsection{8.1. Performance Measurement Baseline}
+\subsubsection{8.1.1. Purpose and Scope}
+Performance management integrates scope, schedule, cost and technical achievement
+to determine whether EWAS is delivering against approved baselines. It applies to
+the six WBS elements in Section~2.4 and shall provide traceable status for project
+management, the Ground Segment and the Space Segment.
+
+The process is based on ECSS-M-ST-10C Rev.1, clause 5.3(7), and
+ECSS-M-ST-60C for progress, cost and schedule control. It shall also use the
+approved requirement and verification baselines in the EWAS system, GSEG and SSEG
+documents. Actual project performance is not represented until measured actual
+data and an approved basis of estimate are available.
+
+\subsubsection{8.1.2. Performance Measurement Baseline Structure}
+The Performance Measurement Baseline (\abbr{PMB}) shall integrate four mutually
+controlled components:
+\begin{itemize}
+    \item the approved scope baseline and WBS 123456 work breakdown;
+    \item the approved, resource-loaded Integrated Master Schedule;
+    \item the approved time-phased Project Cost Baseline and its CBS mapping;
+    \item the controlled technical requirements, budgets and verification milestones
+    in the GSEG and SSEG baselines.
+\end{itemize}
+
+At the current document issue, no monetary cost baseline or earned-value actuals
+exist. The schedule and technical baselines listed in Sections 2.3, 6 and 7 are
+therefore planning and status inputs, not evidence of earned progress. No
+Performance Measurement Baseline is considered approved until the work-package
+scope, schedule logic and dates, cost estimate, CBS, work-package owners and
+technical acceptance criteria have been reviewed and authorized by the project
+team and customer, where required.
+
+Table~\ref{tab:pmb-control-record} defines the control products and their baseline
+authority. Controlled PMB changes follow the same change approval route as the
+corresponding schedule, cost or configuration baseline; cumulative re-planning
+shall not erase historical variance.
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.5cm}|}
+\caption{Performance Measurement Baseline Control Record}
+\label{tab:pmb-control-record}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{PMB Component} & \thead{Approved Baseline Content} & \thead{Status Source} & \thead{Control and Approval} \\ \hline
+\endfirsthead
+    \multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{PMB Component} & \thead{Approved Baseline Content} & \thead{Status Source} & \thead{Control and Approval} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    Scope & WBS deliverables, work-package acceptance criteria and approved
+    requirements baseline & Work-package records and controlled requirement
+    traceability & Project team and customer approval; Section~9 change control
+    \\ \hline
+    Schedule & Approved baseline dates, logic, duration and milestone criteria &
+    Integrated Master Schedule, actual start/finish and forecast completion &
+    Schedule change approval and rationale retained with the baseline \\ \hline
+    Cost & Approved time-phased budget by WBS and CBS, including separately
+    identified cost-risk provision & Actual and committed cost, estimate to
+    complete & Cost change approval; no monetary baseline is currently established
+    \\ \hline
+    Technical & GSEG/SSEG/Verification requirements, budgets, margins and
+    verification evidence & VCD, verification reports, technical budget status
+    and configuration records & Requirements and baseline changes controlled
+    through the applicable CCB process \\ \hline
+\end{longtable}
+\endgroup
+
 \subsection{8.2. Performance Indicators}
+\subsubsection{8.2.1. Earned Value Measures}
+Each work package shall be planned to an approved measure of complete. Work-package
+leads shall select, before work starts, a method proportionate to the product:
+\begin{itemize}
+    \item \emph{0/100}: for short work packages, value is earned only when the
+    acceptance output is complete and accepted;
+    \item \emph{milestone} or apportioned method: for deliverables having
+    measurable, controlled intermediate outputs;
+    \item \emph{weighted units}: for repeatable, countable work, using the same
+    authorized quantity basis in the schedule and cost baseline.
+\end{itemize}
+Progress shall not be claimed by elapsed time alone, and no percentage complete
+shall be estimated without documentary evidence.
+
+At each reporting cut-off, the project coordinator shall use:
+\[
+PV=BCWS,\qquad EV=BCWP,\qquad AC=ACWP
+\]
+\[
+SV=EV-PV,\qquad CV=EV-AC,\qquad SPI=\frac{EV}{PV},\qquad CPI=\frac{EV}{AC}
+\]
+A positive schedule or cost variance is favourable; a negative variance is
+unfavourable. SPI and CPI greater than 1.0 indicate favourable efficiency, values
+equal to 1.0 indicate the baseline value is being maintained, and values below
+1.0 indicate inefficient performance. Interpretation shall include absolute
+amount, remaining work, schedule float and technical content; ratios alone shall
+not be used to forecast completion.
+
+No performance index or forecast shall be presented as final without a controlled
+budget, actual cost or approved estimate-to-complete. For the present issue,
+PV/EV/AC records are to be established during execution and no numerical EVM
+status is claimed.
+
+\subsubsection{8.2.2. Schedule and Cost Indicators}
+Minimum schedule indicators shall include milestone forecast date, milestone
+slippage, critical-path float, completed versus planned work-package deliverables,
+and the number and maturity of open schedule changes or dependencies.
+Minimum cost indicators shall include actual and committed cost, cost variance,
+cost performance index, estimate to complete, estimate at completion and material
+changes to estimating assumptions. The cost section does not establish a monetary
+budget and this paragraph does not imply one.
+
+\subsubsection{8.2.3. Technical Performance Indicators}
+Technical indicators shall be derived from the controlled requirements and budgets
+in the GSEG and SSEG documents, then linked to the Verification Control Document
+and work-package evidence. Table~\ref{tab:technical-performance-indicators} provides
+the current project-level set. Values marked \emph{approved baseline} come from the
+current system/GSEG/SSEG baselines; values marked \emph{to be demonstrated} depend
+on verification and shall remain open until accepted evidence is issued.
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+\caption{Project Technical Performance Indicators}
+\label{tab:technical-performance-indicators}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Indicator} & \thead{Approved Baseline / Objective} & \thead{Owner / Evidence} & \thead{Reporting and Acceptance Basis} \\ \hline
+\endfirsthead
+    \multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Indicator} & \thead{Approved Baseline / Objective} & \thead{Owner / Evidence} & \thead{Reporting and Acceptance Basis} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    End-to-end warning latency & Preliminary warning product at the authorized
+    national-authority interface within $60$~seconds & Space and Ground Segment
+    leads; VCD and end-to-end verification evidence & Report measured elapsed
+    time and margin against the approved event scenario; \emph{to be demonstrated}
+    \\ \hline
+    Launch detection probability & $P_d > 95\%$ for threats within mission scope &
+    SSEG payload/OBDH teams; simulation and test evidence & Report detection
+    probability with input population and confidence basis; \emph{to be demonstrated}
+    \\ \hline
+    System and segment availability & EWAS overall $>99.9\%$; GSEG critical
+    simultaneous readiness $\ge99.99\%$ & GSEG and SSEG leads; RAMS and
+    availability evidence & Report availability model assumptions, measurement
+    period and observed failures; do not infer from short tests alone
+    \\ \hline
+    False-alarm performance & Suppress non-threat sources while retaining
+    $P_d >95\%$ & SSEG payload/OBDH; VP/VCD and clutter test evidence &
+    Report test population and false-alarm result against the controlled
+    SSEG/GSEG verification criterion; \emph{to be demonstrated} \\ \hline
+    Verification maturity &  Requirements selected for the model and review
+    stage have agreed method and evidence status & Verification lead;
+    VCD/ARPT/TRPT status & Report requirement counts by unverified, analysis,
+    test, review or inspection complete; open waivers and deviations
+    \\ \hline
+    Technical budget margin & Positive margin for applicable mass, power,
+    structural, optical/radio link and latency allocations & Segment leads;
+    DDF/DDJF budgets and review records & Report current-best-estimate,
+    allocation, remaining margin and deviation; no deviation shall be
+    reported as closed until approved \\ \hline
+    Schedule deliverable readiness & Controlled deliverables complete and
+    accepted at the dates in Section~2.3 & Work-package leads; change and
+    review records & Report accepted, in work, at risk or missed, with recovery
+    action and effects \\ \hline
+\end{longtable}
+\endgroup
+
+Technical thresholds shall not be changed merely to improve a dashboard. A
+requirement or technical-budget change requires impact assessment and approved
+change control. GSEG and SSEG acceptance criteria in the controlled documents
+take precedence over any planning summary in this chapter.
+
 \subsection{8.3. Reporting and Corrective Action}
+\subsubsection{8.3.1. Reporting Cycle and Data Cut-Off}
+Work-package leads shall provide schedule status each week, cost inputs at the
+monthly reporting cut-off once a priced cost baseline exists, and technical status
+at formal reviews or when an acceptance criterion is updated.
+
+The project coordinator consolidates schedule and cross-work-package effects,
+reviews the PMB data against the WBS and identifies trends. Aleksandra
+Susmarska maintains the controlled Project Management document set. Technical
+owners maintain the evidence and traceability in their segment or subsystem
+deliverables. The customer receives the approved status and forecasts at agreed
+progress reviews.
+
+Every report shall state the reporting date and data cut-off, PMB and baseline
+issue, actual status, forecast, variance, cause, technical and schedule effect,
+and proposed corrective action. Where data are incomplete or assumptions are
+used, the report shall identify them and shall not present the result as verified
+performance.
+
+\subsubsection{8.3.2. Variance and Trend Review}
+The team shall review:
+\begin{itemize}
+    \item schedule variance and forecast for milestone-critical work;
+    \item cost and schedule performance trends when an approved cost baseline
+    exists;
+    \item technical margin erosion or negative trends in requirement verification;
+    \item cross-package interface, verification, procurement or resource dependencies;
+    \item emerging risks that have changed a baseline or forecast.
+\end{itemize}
+The project team shall approve numeric SPI, CPI or technical trend thresholds
+before baselining execution. Until then, any negative variance, missed milestone,
+negative technical margin or failed acceptance criterion shall be escalated for
+impact assessment rather than assigned an invented threshold in this chapter.
+Forecasts shall state the work remaining and underlying assumptions.
+
+\subsubsection{8.3.3. Corrective Action}
+Corrective action shall be initiated for an adverse trend or acceptance failure.
+The owner shall document the root or most probable cause, affected work packages,
+technical and cost/schedule impact, recovery options, implementation date and
+expected result. The project coordinator shall assess cross-package dependencies
+and ensure that the action does not move the problem between schedule, cost,
+technical performance or configuration control.
+
+Actions may include replanning remaining work within unchanged scope, accelerating
+or re-sequencing activities, correcting evidence or test conditions, revising
+resources, or assessing an authorized change to scope, requirement or baseline.
+A change to a requirement, budget or configuration baseline requires the applicable
+review and approval process and shall not be implemented by informal action.
+Recovery progress shall remain open until acceptance criteria are met or the
+change is formally approved and recorded.
 
 % SECTION 9: CONFIGURATION MANAGEMENT
 \newpage
 \section{9. Configuration Management}
 \subsection{9.1. Configuration Identification}
+\subsubsection{9.1.1. Purpose and Scope}
+Configuration management shall provide and maintain an identified, approved and
+traceable description of the EWAS products and project records throughout their
+life cycle. It is based on ECSS-M-ST-40C and shall coordinate with ECSS-M-ST-10C
+Rev.1 project planning, ECSS-M-ST-60C schedule and cost control, the WBS and
+Section~9 of this Project Management Plan.
+
+The process shall control the approved characteristics and status of requirements,
+design data, interfaces, software, hardware, models, test products, verification
+evidence and project deliverables. It applies to the project management,
+Ground Segment, Space Segment, integration and test, systems engineering, and
+safety and mission assurance WBS elements. Configuration control shall not
+be used to bypass technical change assessment or the VCD.
+
+\subsubsection{9.1.2. Configuration Item Register}
+The project shall maintain a Configuration Item (\abbr{CI}) Register as the
+authoritative index of controlled products. Each entry shall identify the CI name
+and identifier, parent WBS element, owner, document or product type, current issue
+or release, physical or logical identity, applicable baseline, status, location,
+and authorized approver. The register shall distinguish an internal working
+product from a formally released or accepted configuration.
+
+Table~\ref{tab:configuration-items} identifies the principal EWAS CI classes.
+Subsystem and lower-level component CIs may be added when their specifications,
+design descriptions or acceptance evidence establish a separately controlled
+configuration. Commercial supplier documentation shall be referenced but shall
+not replace the controlled EWAS requirement, interface or acceptance record.
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.5cm}|}
+\caption{Principal EWAS Configuration Item Classes}
+\label{tab:configuration-items}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS / Domain} & \thead{CI Classes} & \thead{Examples} & \thead{Minimum Configuration Record} \\ \hline
+\endfirsthead
+    \multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS / Domain} & \thead{CI Classes} & \thead{Examples} & \thead{Minimum Configuration Record} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    123456.01 & Project management CIs & Project Management Plan, WBS, OBS,
+    schedule, cost and performance baselines & Identifier, issue/revision,
+    approval status, owner and change history \\ \hline
+    123456.02 & Ground Segment CIs & GSEG TRS, DDF, DDJF, subsystem
+    specifications and subsystem DDF/DDJF & Requirements, interfaces,
+    design allocation, budgets and verification status \\ \hline
+    123456.03 & Space Segment CIs & SSEG TRS/DDF/DDJF, SATL/SATG
+    specifications and flight-software or hardware items & Requirements,
+    orbital and physical configuration, budgets and verification evidence
+    \\ \hline
+    123456.04 & Integration and test CIs & Verification Plan, VCD, models,
+    test articles, test procedures, results and certification data &
+    As-built/as-tested identity, software and tool versions, test
+    configuration and accepted results \\ \hline
+    123456.05 & Systems engineering CIs & Concept of Operations, system
+    requirements, architectures, ICDs, risk records and requirements
+    baseline & Traceability, interfaces, approved requirement status and
+    change impact \\ \hline
+    123456.06 & Safety and mission assurance CIs & Safety, RAMS, quality,
+    nonconformance and compliance evidence & Applicable requirement,
+    analysis/test basis, status and approval \\ \hline
+\end{longtable}
+\endgroup
+
+Document identifiers and issue status shall follow the controlled document
+numbering used by each EWAS deliverable. A superseded issue shall remain
+readily identifiable and shall not be deleted or silently amended. Baselines
+shall identify the complete issue set applicable to that stage; working drafts
+and source data shall remain separately classified.
+
 \subsection{9.2. Configuration Baselines}
+\subsubsection{9.2.1. Baseline Types}
+The following baseline types shall be established and maintained:
+\begin{itemize}
+    \item \emph{Functional baseline}: approved mission and system requirements,
+    including the EWAS system requirements and the applicable GSEG/SSEG TRS;
+    \item \emph{Allocated baseline}: approved allocation of functions,
+    requirements and interfaces to the Ground Segment, Space Segment,
+    integration and test, and supporting work packages;
+    \item \emph{Product baseline}: released design definition, as-built/as-designed
+    configuration, software and firmware, operational data and acceptance evidence;
+    \item \emph{Project management baseline}: approved WBS, schedule, cost,
+    PMB, document and review records used for project control.
+\end{itemize}
+
+A baseline shall contain an issue list or CI reference list, approval authority,
+effective date, assumptions and known constraints, and the supporting review or
+acceptance record. The project may issue a draft or preliminary baseline for
+development, but it shall remain explicitly identified as unapproved. Draft status
+shall not be inherited by a later approved baseline.
+
+\subsubsection{9.2.2. Baseline Establishment and Release}
+Functional and allocated baselines shall be established at the point that their
+requirements, allocations and interfaces have undergone the applicable technical
+review and approval. Product baselines shall be established after the as-built
+and as-tested configuration and required acceptance evidence are available.
+Project management baselines shall follow the approval provisions in Sections~6,
+7 and 8.
+
+No baseline is complete if a controlled requirement remains unallocated or
+open without an agreed disposition. A baseline may contain accepted open items
+only when the item is explicitly recorded, approved, date-bound and traced to
+the owner and affected verification or acceptance method.
+
 \subsection{9.3. Change Control}
+\subsubsection{9.3.1. Change Initiation and Assessment}
+A change request shall be raised for any proposed or discovered change to an
+approved functional, allocated or product characteristic, including:
+\begin{itemize}
+    \item requirements or allocations;
+    \item system or segment architecture and ICD content;
+    \item orbital, physical, software, firmware or operational configuration;
+    \item schedule, cost or PMB impacts;
+    \item technical budgets or margins;
+    \item test configuration, verification method or acceptance evidence;
+    \item document issue or correction to an established baseline.
+\end{itemize}
+
+The Change Request and impact assessment shall identify the initiating party,
+affected CIs and baselines, scope and technical rationale, requirement and
+interface effects, schedule/cost impact, test or verification impact, risk,
+safety and mission-assurance effect, implementation lead, and transition plan.
+The work-package lead shall assess its own product and Sergiusz Pyskowacki shall
+coordinate cross-WBS impacts. Configuration, verification and technical owners
+shall confirm whether the change requires new or repeated evidence.
+
+\subsubsection{9.3.2. Configuration Control Board and Decision Authority}
+A Configuration Control Board (\abbr{CCB}) shall review change requests and record
+approval, rejection or deferral. The CCB shall include project management,
+systems engineering, the affected segment leads and safety/mission assurance
+representation. Customer or other external authority approval shall be obtained
+where the applicable agreement or baseline authority requires it.
+
+The CCB decision shall record the decision, approving authority, effective issue,
+affected CIs and related change records. The CCB shall not approve a change by
+technical compromise without a controlled impact assessment or without
+confirming which verification evidence shall demonstrate continued compliance.
+Waivers and deviations shall remain separately identified and shall not be
+invisible re-baselines.
+
+\subsubsection{9.3.3. Change Implementation and Closure}
+Approved changes shall be implemented from the approved CI issue and shall be
+placed into a controlled release or as-built/as-tested record. The implementation
+shall update the CI register, applicable requirement traceability, interface
+and technical-budget records, VCD status and affected PMB or schedule/cost
+baseline. The release shall identify the old and new configuration and the
+evidence used for acceptance.
+
+A change remains open until the product or document is released, evidence is
+accepted, and the CI and baseline status are updated. Rejected changes shall be
+retained in the change log with the reason. Emergency or temporary changes shall
+follow the CCB process as soon as practicable and shall remain traceable, with
+interim status clearly identified.
+
 \subsection{9.4. Configuration Status Accounting}
+\subsubsection{9.4.1. Status Records}
+The project shall maintain status accounting records for every controlled CI,
+including:
+\begin{itemize}
+    \item CI identity, owner and WBS allocation;
+    \item current and previous issue/revision;
+    \item baseline membership and effective status;
+    \item change requests, approval/rejection, implementation and closure status;
+    \item verification or acceptance status;
+    \item supersession and known waivers or deviations;
+    \item location and custodian of the authoritative product or document.
+\end{itemize}
+
+Aleksandra Susmarska shall maintain the Project Management document set and
+configuration logs. Work-package leads shall provide CI and change status for
+their scope. The segment and verification leads shall ensure that approved
+requirements, interfaces, budgets and VCD status remain mutually consistent.
+
+\subsubsection{9.4.2. Status Reports}
+Configuration status shall be reported at project reviews and whenever a
+material change occurs. The report shall include the number and status of CIs,
+active and closed change requests, unresolved deviations or waivers, baseline
+contents and the latest release, and discrepancies between working and approved
+configurations.
+
+Configuration status accounting shall identify, rather than hide, the difference
+between draft, approved, implemented, verified and accepted status. Reports shall
+use controlled issue numbers and dates. An obsolete or superseded document shall
+be marked as such and retained for traceability rather than presented as current.
+
 \subsection{9.5. Configuration Verification and Audit}
+\subsubsection{9.5.1. Configuration Verification}
+Configuration verification shall confirm that a product matches its approved
+functional and physical characteristics and that its supporting records are
+complete. The verification shall compare:
+\begin{itemize}
+    \item requirements and approved allocations;
+    \item the as-designed and as-built/as-tested configurations;
+    \item drawings, specifications, software/firmware and interface records;
+    \item technical budgets and margin records;
+    \item test and verification evidence in the VCD;
+    \item open nonconformance, waiver and deviation dispositions.
+\end{itemize}
+
+For EWAS, verification evidence shall be routed through the applicable segment
+or subsystem process and shall remain connected to the system requirements.
+GSEG and SSEG baseline changes shall not be incorporated in the project PM
+configuration records without confirming consistent document issues and WBS
+allocations.
+
+\subsubsection{9.5.2. Functional and Physical Configuration Audits}
+Functional and physical configuration audits shall be conducted when product
+maturity and the applicable verification baseline support them:
+\begin{itemize}
+    \item \emph{Functional Configuration Audit}: confirm that the released
+    configuration meets approved functional and performance requirements and
+    that the associated verification evidence is complete and accepted;
+    \item \emph{Physical Configuration Audit}: confirm that the delivered or
+    test article matches the approved design and that identified documentation,
+    as-built details, software/firmware loads and labels are complete and
+    consistent.
+\end{itemize}
+
+The audit plan shall define the CI, scope, audit criteria, responsible auditor,
+evidence, participants and disposition of discrepancies. Audit findings shall be
+entered into the status accounting and nonconformance processes, assigned an
+owner and closed only with accepted corrective evidence.
+
+\subsubsection{9.5.3. Audit Records and Closure}
+An audit report shall identify the approved baseline against which the audit was
+performed, all examined CIs, findings and evidence gaps, disposition, responsible
+owner and closure date. Unresolved discrepancies and unaccepted deviations shall
+be visible in baseline and project status reporting.
+
+Closure shall require correction or approved disposition and verification that
+the authoritative CI register, document issues and baseline records reflect the
+same configuration. Audit records shall be retained with the applicable project
+certification and review package.
 
 \end{document}
