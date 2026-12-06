@@ -1,0 +1,93 @@
+\section{1. References}\label{references-terminology-and-abbreviations}
+
+This chapter identifies the applicable documents (AD), reference documents (RD), and terminology used in the Ground Segment specification. Application of ECSS standards is subject to the agreed EWAS programme tailoring. The applicable issue of each standard is controlled by the programme document register; listing a document does not establish that its tailoring or approval has been completed.
+
+\subsection{1.1. Applicable Documents (AD)}\label{applicable-documents-ad}
+
+\begingroup\GSEGTableStyle{4}
+\begin{longtable}{|P{0.10}|P{0.26}|P{0.46}|P{0.18}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{ID} & \GSEGHeaderText{Document number} & \GSEGHeaderText{Title /\allowbreak{} scope} & \GSEGHeaderText{Issue}\\ \hline
+\endhead
+\hline\endlastfoot
+AD-01 & EWAS — System Report & Mission Definition, CONOPS, Overall System Requirements R-001–R-049, Functional Analysis, WBS & Current baseline\\ \hline
+AD-02 & ECSS-E-ST-10C & System engineering general requirements & Rev. 1 (2017), as listed in the current project baseline\\ \hline
+AD-03 & ECSS-E-ST-10-06C & Technical requirements specification & 2009\\ \hline
+AD-04 & ECSS-E-ST-10-02C & Verification & Rev. 1 (2018)\\ \hline
+AD-05 & ECSS-E-ST-70C & Ground systems and operations & 2008\\ \hline
+AD-06 & ECSS-E-ST-10-24C & Interface management & Rev. 1 (2024)\\ \hline
+AD-07 & ECSS-E-ST-40C & Software & Rev. 1 (2025)\\ \hline
+AD-08 & ECSS-Q-ST-80C & Software product assurance & Rev. 2 (2025)\\ \hline
+AD-09 & ECSS-E-ST-80C & Security in space systems lifecycles & 2024\\ \hline
+AD-10 & EWAS-HSB-SSEG-TRS-03 & Space Segment — Technical Requirements Specification & Issue 1.5 (2026)\\ \hline
+AD-11 & EWAS-HSB-VP-01 & Programme Verification Plan & Issue 0.2 (2026), as listed in the TRS\\ \hline
+AD-12 & EWAS-HSB-VCD-01 & Programme Verification Control Document & Issue 0.3 (2026), as listed in the TRS\\*
+\end{longtable}
+\endgroup
+
+\subsection{1.2. Reference Documents (RD)}\label{reference-documents-rd}
+
+\begingroup\GSEGTableStyle{4}
+\begin{longtable}{|P{0.10}|P{0.26}|P{0.46}|P{0.18}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{ID} & \GSEGHeaderText{Document number} & \GSEGHeaderText{Title /\allowbreak{} scope} & \GSEGHeaderText{Issue}\\ \hline
+\endhead
+\hline\endlastfoot
+RD-01 & ECSS-E-ST-70-31C & Monitoring and control data definition & 2008\\ \hline
+RD-02 & ECSS-E-ST-70-41C & Telemetry and telecommand packet utilization & 2016\\ \hline
+RD-03 & CCSDS 355.0-B-2 & Space Data Link Security Protocol & Issue 2\\ \hline
+RD-04 & ECSS-S-ST-00-01C & Glossary of terms & Rev. 1 (2023)\\ \hline
+RD-05 & ECSS-E-HB-10-02A & Verification guidelines & 2010\\ \hline
+RD-06 & EWAS — System Data Dictionary & Preliminary definition of GSEG data products and exchange paths & Current baseline\\ \hline
+RD-07 & ECSS-Q-ST-30-09C & Availability analysis (allocation and assessment methodology) & 2008\\ \hline
+RD-08 & ECSS-Q-ST-40-12C & Fault tree analysis (ECSS/\allowbreak{}IEC 61025 adoption) & 2008\\*
+\end{longtable}
+\endgroup
+
+\subsection{1.3. Terms, Definitions and Abbreviations}\label{terms-and-abbreviations}
+
+The definitions below supplement the terminology in AD-01 and RD-04.
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.23}|P{0.77}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Term} & \GSEGHeaderText{Definition}\\ \hline
+\endhead
+\hline\endlastfoot
+Candidate Event & A potential missile launch detected by a GEO spacecraft and reported for further assessment.\\ \hline
+Onboard Preliminary Trajectory & An initial trajectory estimate derived from stereoscopic observations by the selected LEO spacecraft and transferred to GSEG.\\ \hline
+Ground Multi-Sensor Fusion & Combination of relevant observations and the onboard preliminary trajectory to calculate a refined trajectory and probabilistic impact region.\\ \hline
+Probabilistic Impact Area & A predicted geographical impact region accompanied by a specified confidence level and information on estimation uncertainty.\\ \hline
+Preliminary Warning & The first warning automatically delivered to an authorized recipient after ground assessment of valid observations from two LEO spacecraft, for an event qualified for warning.\\ \hline
+Assessment Unavailable & Status indicating that missing, invalid or insufficient required data prevent the required assessment; termed “assessment impossible” in the DDF and DDJF. It is not a threat classification.\\*
+\end{longtable}
+\endgroup
+
+\begingroup\GSEGTableStyle{4}
+\begin{longtable}{|P{0.14}|P{0.36}|P{0.14}|P{0.36}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Abbreviation} & \GSEGHeaderText{Meaning} & \GSEGHeaderText{Abbreviation} & \GSEGHeaderText{Meaning}\\ \hline
+\endhead
+\hline\endlastfoot
+AD & Applicable Document & RD & Reference Document\\ \hline
+C\&C & Command and Control & RBAC & Role-Based Access Control\\ \hline
+CCSDS & Consultative Committee for Space Data Systems & RF & Radio Frequency\\ \hline
+CI & Configuration Item & RTM & Requirements Traceability Matrix\\ \hline
+CONOPS & Concept of Operations & SSEG & Space Segment\\ \hline
+DAS & Data Archiving System & TC & Telecommand\\ \hline
+DDF & Design Definition File & TM & Telemetry\\ \hline
+DDJF & Design Justification File & TRS & Technical Requirements Specification\\ \hline
+DPS & Data Processing System & TT\&C & Telemetry, Tracking and Command\\ \hline
+ECSS & European Cooperation for Space Standardization & VCD & Verification Control Document\\ \hline
+EWS & Early Warning System & VP & Verification Plan\\ \hline
+EWAS & Early Warning Alarm System & WBS & Work Breakdown Structure\\ \hline
+GEO & Geostationary Earth Orbit & HIL & Hardware-in-the-Loop\\ \hline
+GSEG & Ground Segment & HMI & Human–Machine Interface\\ \hline
+GSN & Ground Station Network & ICD & Interface Control Document\\ \hline
+IIP & Instantaneous Impact Point & ISL & Inter-Satellite Link\\ \hline
+LEO & Low Earth Orbit & LOS & Line of Sight\\ \hline
+MCC & Mission Control Center & OISL & Optical Inter-Satellite Link\\ \hline
+FD & Flight Dynamics & GIS & Ground Infrastructure Subsystem\\ \hline
+LEOP & Launch and Early Orbit Phase & LAN & Local Area Network\\*
+\end{longtable}
+\endgroup

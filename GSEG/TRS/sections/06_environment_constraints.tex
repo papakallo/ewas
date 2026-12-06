@@ -1,0 +1,85 @@
+\section{6. Environment and Constraints Description}\label{environment-and-constraints}
+
+This section identifies environmental, infrastructure, communications, operational and regulatory conditions affecting the design and operation of GSEG. These conditions apply to the terrestrial installation and to the external services on which it depends, across the relevant situations of its life profile.
+
+\subsection{6.1. Ground Site and Physical Environment}\label{site-and-physical-environment}
+
+The Ground Segment is planned as an operational installation at a single geographical location. Local environmental conditions affect the availability and reliability of communications facilities, electronic equipment and mission-support infrastructure. Relevant factors include:
+
+\begin{itemize}
+\item Ambient temperature and humidity, including the permitted operating conditions of electronic equipment.
+\item Precipitation, wind loading and other weather effects on external installations.
+\item Lightning exposure and electromagnetic interference.
+\item Site hazards, including flooding, fire and events affecting facility availability.
+\item Terrain, space and access constraints affecting antenna placement, radio visibility and maintenance.
+\end{itemize}
+
+The local environmental conditions are to be established for the selected site and applicable equipment. Installation and routine operations involve different exposure conditions; during transport and storage, permitted equipment conditions and handling restrictions are determined from the selected product data and the DDF. No numerical environmental limits are assumed before the relevant site and equipment definitions are available.
+
+\subsection{6.2. Radio-Frequency and Communication Environment}\label{radio-and-communications-environment}
+
+The Ground Segment uses RF links to exchange commands, telemetry and mission data with spacecraft. Link conditions depend on ground-station characteristics, spacecraft geometry and the propagation environment. The principal communications constraints include:
+
+\begin{itemize}
+\item Radio visibility of GEO and LEO spacecraft from the selected ground site.
+\item Atmospheric attenuation and propagation variability, particularly at higher frequencies.
+\item Radio-frequency interference from other users of the relevant bands.
+\item Frequency-allocation, antenna-performance and link-parameter restrictions.
+\item Changes in available communication paths during constellation operations, commissioning and degraded conditions.
+\end{itemize}
+
+SSEG provides direct communications and a mandatory ISL network for command and data relay. GSEG interfaces with those capabilities through the agreed SSEG communications architecture. Site conditions and the availability of complete communications paths constrain achievable service performance; existence of the ISL network does not establish continuous accessibility of all required products from one site. The physical solution and related feasibility studies are defined in the DDF and DDJF.
+
+\subsection{6.3. Infrastructure and Service Availability Constraints}\label{infrastructure-and-service-availability}
+
+Ground Segment operation depends on electrical power, cooling, computing and network infrastructure, common time-reference services and external communications services. GIS is responsible for the shared on-site infrastructure. Power interruptions, equipment failures or communications outages can affect mission operations, data reception and warning delivery.
+
+The terrestrial infrastructure is subject to system redundancy and fault-tolerance requirements (R-015, R-017, R-030). Concentration at one geographical site exposes multiple GSEG functions to common-cause events, notably loss of facility power, shared infrastructure services, common time reference or local communications. Separate on-site equipment domains do not eliminate whole-site hazards. External services under GSEG responsibility remain relevant to service continuity even when supplied by a third party.
+
+Ground Segment service availability contributes to the overall EWAS availability requirement >99.9\% (R-015). The separate GSEG critical-service requirement ≥99.99\% (GSEG-REQ-REL-003) is assessed using the boundary in \hyperref[reliability-and-availability]{Section 7.7}, including applicable maintenance and recovery periods and common-site failures. The selected infrastructure configuration is described in the DDF; its compliance is not established by the requirement alone.
+
+\subsection{6.4. Information Security and Data Protection Constraints}\label{information-security}
+
+The Ground Segment handles spacecraft operational information, observations, warning products and associated operational records intended for authorized users. Their protection encompasses confidentiality, integrity, availability and accountability throughout the life profile, including development and test configurations, operational services, maintenance and retained data after mission close-out.
+
+The governing constraints include:
+
+\begin{itemize}
+\item Access to functions and data restricted to authorized users and processes (R-003, R-034).
+\item Protection of communications against unauthorized access, spoofing and interference (R-031, R-032).
+\item Encryption of archived mission data (R-035).
+\item Retention of historical mission data for at least five years (R-036).
+\item Audit records of user actions, system events and warning activities (R-037).
+\end{itemize}
+
+Use of retained data is limited to the purposes defined by R-004. Information classification, applicable protection requirements, and arrangements with authorized institutions are addressed in the security and interface documentation. Development and test activities are separated from operational interfaces in accordance with the applicable design and verification provisions.
+
+\subsection{6.5. Operational and Mission Constraints}\label{operational-constraints}
+
+GSEG operates under a continuous-readiness requirement and depends on coordinated exchanges with the satellite constellation, external orbital-information providers and authorized warning recipients. Principal operational constraints include:
+
+\begin{itemize}
+\item The 60 s end-to-end first-warning deadline (R-011) for warning-eligible events.
+\item Receipt and valid assessment of observations from two LEO spacecraft and the associated preliminary trajectory before first warning (R-045).
+\item Variable spacecraft connectivity and availability of mission data, including during commissioning and fault recovery.
+\item Consistent time references, event identification and product provenance across data sources.
+\item Potentially incomplete, delayed, invalid or inconsistent observation data.
+\item Finite processing and communications resources under variable event load.
+\item Operator availability and execution of authorized actions under time-critical conditions.
+\end{itemize}
+
+Operator information presentation and protection against misinterpretation are governed by R-028 and R-029. The first warning is automatic; subsequent confirmation, revision or cancellation is governed by R-046. An unavailable assessment is distinguishable from a non-threatening assessment. Preliminary design cases for concurrent events and reserve spacecraft are not limitations on the normative requirements; detailed handling policies and their confirmation belong to the design and verification documentation.
+
+\subsection{6.6. Regulatory and External Constraints}\label{regulatory-and-external-conditions}
+
+Ground Segment facilities and services are subject to the applicable legal and regulatory conditions of the installation location and relevant communications operations. Principal areas include:
+
+\begin{itemize}
+\item Radio-frequency allocation and coordination of satellite communications links.
+\item Installation and operation of antenna facilities.
+\item Facility safety and access to operational premises.
+\item Information protection and disclosure to authorized entities.
+\item Agreements and conditions governing external operational-data providers and warning recipients.
+\end{itemize}
+
+The applicable obligations depend on the final Ground Segment location, the services provided and arrangements with external organizations. With respect to warning dissemination, the EWAS system boundary terminates at delivery to the authorized recipient interface (R-048). No particular site authorization or contractual service level is claimed before the corresponding agreements have been established.

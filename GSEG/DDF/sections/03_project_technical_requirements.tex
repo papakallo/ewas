@@ -1,0 +1,31 @@
+\section{3. Principal Requirements and Design Drivers}\label{principal-requirements-and-design-drivers}
+
+\subsection{3.1. Mission Purpose and System Context}\label{mission-purpose-and-system-context}
+
+The Early Warning Alarm System (EWAS) is intended to detect potential ballistic-missile launches, acquire additional observations, estimate trajectories and possible impact areas, and provide timely warnings to authorized institutions. The system combines satellite observations with ground-based event assessment. Surveillance is global, with priority given to threats affecting the Baltic region. GSEG provides the terrestrial functions of this system; weapon guidance, fire control and interceptor control are outside its scope.
+
+\subsection{3.2. Principal Design Requirements}\label{principal-design-requirements}
+
+The following table identifies the requirements that most strongly govern architectural choices. It does not replace the complete TRS or the RTM.
+
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.23}|P{0.30}|P{0.47}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Area} & \GSEGHeaderText{Basis} & \GSEGHeaderText{Design consequence}\\ \hline
+\endhead
+\hline\endlastfoot
+First warning & GSEG-REQ-FUN-001–005 & Automatic observation coordination, valid ground assessment of two LEO observations and conditional first-warning delivery without prior MCC approval.\\ \hline
+Response time & GSEG-REQ-PERF-001/\allowbreak{}002 & Two separately measured GSEG intervals: ≤2 s for coordination and ≤15 s for assessment and warning delivery.\\ \hline
+Critical-path independence & GSEG-REQ-ARC-002 & DAS archiving and the MCC operator interface do not block the first warning.\\ \hline
+Location & GSEG-REQ-ARC-001 & Fixed infrastructure at one site; common-cause failures must be considered.\\ \hline
+Operational resilience & GSEG-REQ-REL-001/\allowbreak{}002 & Redundant critical-function paths and indication of lost operational capability.\\ \hline
+GSEG critical-service availability & GSEG-REQ-REL-003 & ≥99.99\% operational availability of both GSEG-controlled critical capabilities; scheduled maintenance that interrupts service counts as unavailability.\\ \hline
+Data integrity and retention & GSEG-REQ-DATA-001–006 & Product traceability, uncertainty representation, complete event history, controlled access and at least five years of retention.\\ \hline
+Integration boundaries & GSEG-REQ-IF-001–003 & Controlled exchanges with SSEG, warning recipients and orbital-information providers.\\ \hline
+Information protection & GSEG-REQ-SEC-001–005 & Access control, protected communications, command authentication, archive encryption and audit recording.\\ \hline
+Mission supervision & GSEG-REQ-OPS-001/\allowbreak{}002 & Situational awareness, warning/\allowbreak{}assessment status and mission anomaly indication.\\ \hline
+Integrated verification & GSEG-REQ-VER-001–003 & Interfaces and critical functions capable of representative simulations, HIL and integrated exercises.\\*
+\end{longtable}
+\endgroup
+
+The >99.9\% availability requirement applies to EWAS as a whole (R-015). The separate ≥99.99\% GSEG requirement applies only to the critical GSEG-controlled capabilities defined in TRS Section 7.7. Neither value is an achieved availability result.

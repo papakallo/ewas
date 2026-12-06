@@ -1,0 +1,119 @@
+\section{5. Physical Description}\label{physical-description}
+
+\subsection{5.1. Physical Architecture}\label{physical-architecture}
+
+GSEG is located at one geographical site (GSEG-REQ-ARC-001). It comprises GSN as a separate satellite-communications layer, C\&C, DPS and EWS services, mission supervision and Flight Dynamics (MCC), mission archive (DAS) and shared GIS infrastructure. No second backup site is assumed.
+
+The GIS platform provides logical separation between critical services and archival and operator workloads. The preliminary design comprises two equipment failure domains A and B, each provisioned for the complete critical-service load after loss of the other (P). GSN RF equipment and MCC workstations remain physically separated from the shared compute hosts. The detailed equipment-domain and interface configuration is defined in \hyperref[physical-elements-and-redundancy-boundaries]{Section 5.4}.
+
+\begin{figure}[H]
+\centering
+\input{figs/gseg_physical_architecture_en.tex}
+\caption{Figure 5-1. GSEG equipment groups and logical relationships.
+The diagram does not define wiring or RF redundancy.}
+\end{figure}
+
+EWS is the sole path for delivering warnings to authorized recipients. MCC may initiate later updates but sends them to EWS, not directly to a recipient. The figure shows logical relationships and does not define wiring or RF redundancy.
+
+The GSEG availability boundary (TRS Section 7.7) includes GSN RF equipment and ground gateways, GIS, and GSEG-controlled connections and warning-delivery interfaces. Independent failures of SSEG spacecraft or recipient systems beyond the agreed interface are not attributed to GSEG availability. The single site remains a common-cause failure exposure that is not removed by the two GIS domains.
+
+\subsection{5.2. Product Tree}\label{product-tree}
+
+The product tree defines the seven GSEG subsystems and five subordinate product items: two within DAS and three within DPS. The product decomposition identifies constituent elements and does not introduce further subsystems. The GIS product identifier used in the GSEG working baseline is 123456.02.07.
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.28}|P{0.72}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{WBS} & \GSEGHeaderText{Product item}\\ \hline
+\endhead
+\hline\endlastfoot
+123456.02 & Ground Segment (CI-02)\\ \hline
+123456.02.01 & Data Archiving System (DAS)\\ \hline
+123456.02.01.01 & Raw Data Archive\\ \hline
+123456.02.01.02 & Processed Data Archive\\ \hline
+123456.02.02 & Command \& Control (C\&C)\\ \hline
+123456.02.03 & Mission Control Center (MCC)\\ \hline
+123456.02.04 & Data Processing System (DPS)\\ \hline
+123456.02.04.01 & Data Processing Software\\ \hline
+123456.02.04.02 & Event Detection Module\\ \hline
+123456.02.04.03 & Trajectory Estimation Module\\ \hline
+123456.02.05 & Ground Station Network (GSN)\\ \hline
+123456.02.06 & Early Warning System (EWS)\\ \hline
+123456.02.07 & Ground Infrastructure Subsystem (GIS)\\*
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\input{figs/gseg_product_tree_en.tex}
+\caption{Figure 5-2. GSEG product tree: seven subsystems and
+five separate DAS and DPS product items.}
+\end{figure}
+
+The subdivision is consistent with the TRS product structure. Detailed equipment, software configuration items and their subordinate product elements are to be defined in the subsystem designs.
+
+\subsection{5.3. Specification Tree}\label{specification-tree}
+
+The GSEG TRS (EWAS-HSB-GSEG-TRS-02) is the parent specification for the seven subsystem TRSs. Subsystem specifications are developed under the GSEG requirements baseline; their individual maturity and approval status are governed by the programme document register. DDFs and DDJFs define and justify the design, but are not branches of the requirements specification tree. Agreed interfaces are controlled in ICDs.
+
+\begin{figure}[H]
+\centering
+\input{figs/gseg_specification_tree_en.tex}
+\caption{Figure 5-3. GSEG requirements specification hierarchy.}
+\end{figure}
+
+\subsection{5.4. Physical Elements and Redundancy Boundaries}\label{physical-elements-and-redundancy-boundaries}
+
+\textbf{GSN (P):} two independently maintainable RF paths comprising antenna/\allowbreak{}front-end path/\allowbreak{}radio equipment/\allowbreak{}interface gateway, preferably to \textbf{two different GEO spacecraft} simultaneously visible from the same site. GEO spacecraft are gateways to SSEG OISL; LEO–LEO and GEO–LEO links can deliver commands and products from LEO spacecraft not directly visible from the ground. Direct GSN–LEO contact remains an optional path, not a prerequisite for two simultaneous LEO observations. The number of antennas, their geometry, bands, communications and availability must be justified by analysis in accordance with SSEG-REQ-ISL-001/\allowbreak{}002/\allowbreak{}003/\allowbreak{}004 and PERF-002 of Issue 1.5. Two GEO spacecraft \textbf{do not yet guarantee} distinct end-to-end ISL routes.
+
+\textbf{GIS (P):} domains A and B have separate critical servers, local switches, internal network segments, power distribution and health monitoring. Each domain has the preliminary mixed-workload resource envelope defined in \hyperref[technical-resource-allocations-corrected-version]{Section 6.3} and ≥10 Gb/\allowbreak{}s critical network capacity (P). C\&C/\allowbreak{}DPS/\allowbreak{}EWS services may operate in an active/\allowbreak{}passive redundancy configuration or another configuration justified at a lower level, but must be able to take over all tasks after loss of one domain within the existing 2 and 15 s limits. A common single host or switch must not be assumed in supposedly independent paths.
+
+\textbf{Utilities and building (P):} separate local A/\allowbreak{}B power paths and UPS, a backup source (e.g. generator), separable cooling and control of common equipment. Actual power and cooling redundancy must encompass all critical loads: GSN RF path, gateways, GIS platform, common time, EWS and required cooling elements. Final topology, usable energy, backup power start-up and maintenance scenarios depend on the detailed implementation design; resilience to building failure is not declared.
+
+\textbf{EWS (P):} two separate local communication gateways to recipients, accessible from the corresponding critical domain. Route diversity beyond the gateway is required so that a single common provider/\allowbreak{}conduit does not negate redundancy. Warning content is defined by GSEG-REQ-IF-002. The warning-recipient ICD, with identifier and issue to be assigned, will define the protocol, security boundary, acknowledgement behavior and delivery measurement endpoint.
+
+\textbf{MCC and DAS:} operational and archival workloads separate from critical resources; MCC has operator workstations, DAS two logical archive copies (at one site), but no synchronous MCC/\allowbreak{}DAS operation may block a warning. Two local copies do not substitute for resilience to complete loss of the center.
+
+\subsection{5.5. Interfaces}\label{interfaces}
+
+\subsubsection{5.5.1. External Interfaces}\label{external-interfaces}
+
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.25}|P{0.16}|P{0.59}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Boundary} & \GSEGHeaderText{GSEG owner} & \GSEGHeaderText{Exchanged products}\\ \hline
+\endhead
+\hline\endlastfoot
+GSEG–SSEG (IF-EXT-01) & GSN & Commands, telemetry, GEO Event Reports, the two initial LEO requests, possible replacement request (P), observation products of the actual pair and onboard preliminary trajectory. Reserve activation and corresponding statuses require ICD agreement.\\ \hline
+Authorized warning recipients & EWS & Each warning contains the event identifier, refined trajectory, impact-area assessment, threat classification as defined in GSEG-REQ-FUN-003, uncertainty associated with the trajectory and impact-area assessment, and warning status; revisions, cancellations and available delivery acknowledgements.\\ \hline
+Authorized orbital-data providers & MCC (operational ownership) & Predictions, orbital and conjunction data; onward transfer to SSEG through C\&C and GSN, taking IF-EXT-04 into account.\\*
+\end{longtable}
+\endgroup
+
+The physical ingress point for orbital data, external connection topology, exchange protocols and timing measurement endpoints require controlled ICDs. The onboard ISL network belongs to SSEG; its presence does not demonstrate communications availability from a single GSEG site. The warning-recipient interface is governed by GSEG-REQ-IF-002, not an already approved ICD named IF-002.
+
+\subsubsection{5.5.2. Internal Interfaces}\label{internal-interfaces}
+
+\begingroup\GSEGTableStyle{2}
+\begin{longtable}{|P{0.32}|P{0.68}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Relationship} & \GSEGHeaderText{Main products or services}\\ \hline
+\endhead
+\hline\endlastfoot
+GSN ↔ C\&C & GEO Event Reports, LEO requests, authenticated commands, orbital-data forwarding packages, command/\allowbreak{}link status and replacement-request coordination (P).\\ \hline
+GSN → DPS & LEO Observation Packages, associated onboard preliminary trajectory and reception metadata; available GEO Event Report context associated with the same event (preliminary design provision, subject to ICD agreement).\\ \hline
+DPS → EWS & Event identifier, refined trajectory, impact-area assessment, threat classification, associated uncertainty information and warning qualification/\allowbreak{}status. The first warning is dispatched only for a qualifying outcome; subsequent versions of an issued warning require authorization through MCC.\\ \hline
+GSN /\allowbreak{} C\&C /\allowbreak{} DPS /\allowbreak{} EWS /\allowbreak{} GIS → MCC & Spacecraft, command, service and event status, classification and warning decision outcome, infrastructure status and indication of processing saturation (P).\\ \hline
+MCC → C\&C & Current orbital data, conjunction assessments, approved plans and operational directives.\\ \hline
+MCC → EWS & Authorized requests for confirmation, revision or cancellation, identifying the event, applicable assessment and warning version.\\ \hline
+Authorized mission operator ↔ MCC (human–system interface) & Event assessment and its validity, observation and service status, warning history and delivery status; authorized review, confirmation, revision, cancellation and event-management actions.\\ \hline
+GSN /\allowbreak{} C\&C /\allowbreak{} DPS /\allowbreak{} EWS /\allowbreak{} MCC → DAS & Mission products, event history, decisions to issue or withhold warnings, warning versions, acknowledgements and audit records.\\ \hline
+GIS → other GSEG subsystems & Computing, networking, time, power, cooling and infrastructure management.\\*
+\end{longtable}
+\endgroup
+
+These relationships are logical and do not define distinct cables or protocols. Data schemas, security boundaries, data rates and error handling are governed by the relevant ICDs and subsystem TRSs.
+
+\textbf{Human–system interface.} MCC is the operator's point of interaction with GSEG. It presents the current assessment, confidence and uncertainty, the event identifier, observation and assessment timestamps, the availability of further data, and warning and delivery status. In accordance with the information-currency principles of OP-R1, the interface distinguishes a current valid assessment from a last valid assessment whose data have become stale or insufficient, and shows relevant service anomalies. An authorized operator reviews the available information, requests clarification through the operational functions where necessary, and decides whether to confirm, revise or cancel a previously issued warning or close an event in accordance with the operating procedures. An operator decision is associated with the applicable assessment version; a later assessment remains visible and must not silently replace the basis of an authorized decision. EWS transmits the authorized update or cancellation, identifying the earlier warning to which it refers (OP-R2 illustrates this message relationship). MCC records the action and reports its status; the corresponding audit record is retained by DAS. The operator does not approve the first automatic warning or bypass the authorized spacecraft-command and warning-delivery interfaces.
+
+\textbf{Common time-base consistency.} SSEG-REQ-FUN-006 (Issue 1.5) specifies GNSS-syn\-chro\-nized UTC timestamps in downlinked products. GSEG retains the observation timestamp received from SSEG and distinguishes it from the GSN product-reception timestamp, which marks the start of the applicable GSEG assessment interval. GIS provides common time services. Timestamp encoding on individual interfaces and allowable correlation error remain subject to ICD agreement and the accuracy budget. The SSEG synchronization accuracy of 50 µs described in its design budget is not automatically allocated to GIS. The GSEG time-base requirement and measurement accuracy must follow the agreed interface and segment-level timing and assessment needs.

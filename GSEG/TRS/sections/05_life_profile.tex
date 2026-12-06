@@ -1,0 +1,57 @@
+\section{5. Life Profile Description}\label{ground-segment-life-profile}
+
+The life profile of GSEG (CI-02) covers the development, integration, verification, commissioning, operation and decommissioning of the terrestrial EWAS infrastructure. These phases are coordinated with the deployment and operation of SSEG and define Ground Segment readiness at the relevant stages of the mission.
+
+\subsection{5.1. Ground Segment Development and Preparation}\label{development-and-preparation}
+
+The development phase comprises definition of technical requirements, interfaces and the Ground Segment configuration, followed by preparation of the infrastructure, software and operational data. The specification and interface baseline establish the allocation of functions to the seven subsystems before their integration into the segment.
+
+The subsystems are developed to provide satellite communications, constellation control, flight dynamics and operational monitoring, mission-data processing, warning delivery, data archiving and common infrastructure. Operational procedures, monitoring and control configurations, and the data needed for spacecraft operations are prepared in parallel. Preparation includes procurement or development of the equipment and software defined in the design documentation, together with the associated integration and verification arrangements.
+
+Ground Segment development is coordinated with SSEG, particularly concerning communications interfaces, exchanged data products and operational functions. The phase ends when the relevant elements, documentation and representative test inputs are available for integration; it does not imply that the integrated service has been qualified.
+
+\subsection{5.2. Integration, Verification and Operational Validation}\label{integration-verification-and-operational-validation}
+
+The integration phase comprises installation and configuration of terrestrial infrastructure and integration of the individual subsystems into the complete Ground Segment. Equipment, software and interface configurations are established and recorded so that results can be related to the actual product configuration.
+
+Technical verification addresses functions, performance and internal and external interfaces against the applicable requirements and Programme Verification Plan. Operational validation addresses readiness to conduct the mission, including personnel, procedures, operational data and cooperation with SSEG. These activities have distinct objectives: compliance with specified requirements and suitability for the intended operational use.
+
+Integration and validation activities include, as applicable, integration tests, representative operational simulations, HIL testing and end-to-end warning-chain exercises (R-038–R-040). Verification also covers GSEG/\allowbreak{}SSEG interface compatibility, data-exchange continuity, and representative nominal and degraded conditions. The detailed cases and evidence are controlled in the verification documentation and DDJF rather than defined here as additional requirements.
+
+Completion of the applicable activities establishes the Ground Segment readiness needed to support initial spacecraft operations, subject to the corresponding acceptance and operational-readiness decisions.
+
+\subsection{5.3. Launch Support and Commissioning}\label{launch-support-and-constellation-commissioning}
+
+The Ground Segment reaches the required readiness before spacecraft activities that depend on terrestrial support commence. During launches and the Launch and Early Orbit Phase (LEOP), GSEG supports spacecraft communications, telemetry reception, command transmission and spacecraft-status monitoring in coordination with SSEG and the applicable mission procedures.
+
+As GEO and LEO spacecraft are commissioned, GSEG supports their integration into constellation operations, checks communication interfaces and confirms availability of the required mission-data products. Mission commissioning includes validation of space-to-ground cooperation and the readiness of operational and warning functions. Where the constellation is deployed progressively, readiness is assessed against the applicable configuration rather than assuming that all nominal mission functions are already available.
+
+Following the applicable commissioning activities and readiness decisions, the Ground Segment enters nominal operation.
+
+\subsection{5.4. Routine Operations and Maintenance}\label{operation-and-maintenance}
+
+During operation, GSEG provides continuous mission support, including constellation control, mission-data reception and processing, system monitoring and warning delivery. GIS supports infrastructure performance monitoring and maintenance; mission operators use MCC for supervision and flight-dynamics planning.
+
+Maintenance activities include configuration management, corrective servicing, preventive maintenance and controlled software updates. Configuration changes and updates undergo appropriate verification before operational deployment. Maintenance takes account of availability, redundancy and security requirements (R-015, R-017, R-030–R-037); service interruptions that affect the defined critical-service boundary are accounted for in accordance with \hyperref[reliability-and-availability]{Section 7.7}.
+
+GSEG also supports periodic performance reviews, operator training and analysis of operational records within the purposes authorized by system requirements. During abnormal conditions, mission support includes fault indication, recovery and restoration of operational readiness. Operation and maintenance continue throughout active spacecraft operations, with changes in the constellation reflected in the applicable operational configuration and data.
+
+\subsection{5.5. End-of-Mission and Ground Segment Decommissioning}\label{end-of-mission-and-gseg-decommissioning}
+
+At the end of the mission, GSEG supports spacecraft retirement activities through the corresponding commanding and monitoring functions. End-of-life disposal and passivation of GEO and LEO spacecraft remain SSEG responsibilities (R-018).
+
+Ground infrastructure decommissioning includes termination of active operational services, preservation of mission documentation and data, and withdrawal of terrestrial equipment and software from service. Archived mission data and operational records remain subject to protection, access-control and retention requirements, particularly R-004, R-036 and R-047. Final GSEG shutdown follows completion of the required mission operations and provision for continued handling of retained records; shutdown does not terminate an outstanding retention obligation.
+
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.25}|P{0.53}|P{0.22}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Life-profile situation} & \GSEGHeaderText{Principal activities} & \GSEGHeaderText{End state}\\ \hline
+\endhead
+\hline\endlastfoot
+1. Development & Requirements, interfaces, software, infrastructure and operational-data preparation & Ready for integration\\ \hline
+2. Integration and validation & Installation, integration, verification and operational exercises & Ground readiness confirmed for the applicable configuration\\ \hline
+3. Launch support and commissioning & Launch/\allowbreak{}LEOP support, communications checkout and commissioning & Ready for nominal operation\\ \hline
+4. Routine operations and maintenance & Mission operations, maintenance, updates and fault handling & Operational capability sustained\\ \hline
+5. Decommissioning & End-of-mission support, records preservation and service retirement & Active GSEG operation terminated; retention obligations maintained\\*
+\end{longtable}
+\endgroup

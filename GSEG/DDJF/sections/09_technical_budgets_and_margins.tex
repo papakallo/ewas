@@ -1,0 +1,152 @@
+\section{9. Justification of System Technical Budgets and Margins}\label{ddjf-9}
+
+\subsection{9.1. Basis, Method and Status}\label{ddjf-9-1}
+
+This chapter presents a check of GSEG DDF Chapter 6 budgets, taking into account ECSS-E-ST-10C Rev.1 (15 February 2017), Annexes I and K. Values designated \textbf{B} originate from baseline requirements; \textbf{P} values are sizing proposals, not verified equipment parameters. The \textbf{allocation margin} (difference between the limit and the sum of planned allocations) is distinguished below from the \textbf{confirmed margin} (difference between the limit and the result of a verified calculation or test). No margin of the latter kind is currently documented.
+
+The calculations assume a year of 365 days, binary memory units (KiB, MiB, TiB) and decimal network data rates (Mb/\allowbreak{}s, Gb/\allowbreak{}s). They do not replace measurements or validated-model reports. Budget closure requires input identifiers, hardware configuration, source of loads, measurement boundary, uncertainty estimate, margin policy and parameter history according to design maturity (Annex I).
+
+\subsection{9.2. Summary of Critical Parameters}\label{ddjf-9-2}
+
+\begingroup\GSEGTableStyle{4}
+\begin{longtable}{|P{0.25}|P{0.25}|P{0.37}|P{0.13}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Parameter} & \GSEGHeaderText{Requirement or proposal} & \GSEGHeaderText{Current justification} & \GSEGHeaderText{Status}\\ \hline
+\endhead
+\hline\endlastfoot
+Observation coordination & ≤2 s (B), reserve 0.50 s (P) & Sum of allocations: 1.50 + 0.50 = 2.00 s & Arithmetic, no measurement\\ \hline
+Reserve LEO candidate (\texttt{GSEG-\allowbreak{}PAR-\allowbreak{}024}) & 1 (P), if available & 2+1 ranking within 0.90 s; replacement request outside the initial requests & No geometry analysis or tests\\ \hline
+Assessment and first warning & ≤15 s (B), reserve 2.50 s (P) & Sum of allocations: 12.50 + 2.50 = 15.00 s & Arithmetic, no measurement\\ \hline
+Whole EWAS & ≤60 s (B) & 43 s SSEG-owned + 17 s GSEG-owned; no system reserve & Boundaries and end-to-end performance open\\ \hline
+Combined critical services & ≥99.99\% (B) & 100 ppm, of which 90 ppm allocated and 10 ppm reserve (P) & No RBD/\allowbreak{}FTA with failure data\\ \hline
+GIS performance per domain & ≥272 vCPU, ≥544 GiB (P) & 200 vCPU /\allowbreak{} 400 GiB in illustrative mixed-load model; 26.47\% nominal reserve & No profiling or post-failure test\\ \hline
+GIS network per domain & ≥10 Gb/\allowbreak{}s (P) & Synthetic traffic 3 Gb/\allowbreak{}s, without overhead & No effective-throughput test\\ \hline
+EWS, connections to recipients & ≥100 Mb/\allowbreak{}s (P) & Calculation of packet transmission time, not protocol delays & No interface test\\ \hline
+DAS & ≥50 TiB usable per copy, 2 copies (P) & 5-year model approx. 32.31 TiB/\allowbreak{}copy & No approved data list\\ \hline
+Critical IT & Former 12 kW /\allowbreak{} 15 kW /\allowbreak{} 5 kWh values, reference only (P) & Earlier idealized check, not revised sizing & New equipment and utility balance required\\*
+\end{longtable}
+\endgroup
+
+\subsection{9.3. Timing Budgets}\label{ddjf-9-3}
+
+\subsubsection{9.3.1. LEO Coordination — 2 s Limit}\label{ddjf-9-3-1}
+
+The DDF allocates: GSN reception 0.20 s; GIS transfer to C\&C 0.10 s; C\&C selection of two primary LEO spacecraft and the reserve candidate and preparation of two initial requests 0.90 s; GIS transfer to GSN 0.10 s; GSN handover of two requests at the SSEG boundary 0.20 s. The sum of operations is \textbf{1.50 s}; the remaining \textbf{0.50 s} is the proposed integration reserve, i.e. 25\% of the limit. This budget does not cover subsequent request routing within SSEG.
+
+The reserve exists only in the planning sense. It must be checked whether C\&C performs 2+1 ranking within 0.90 s under the mixed workload, outdated orbital data and after GIS domain failover; subsequent activation of the reserve receives no separate system time allocation. Queues and failovers must be accounted for within 2 s, rather than added to the budget.
+
+\subsubsection{9.3.2. Assessment and Warning Delivery — 15 s Limit}\label{ddjf-9-3-2}
+
+The DDF allocates GSN 0.40 s; GIS transfer 0.40 s; DPS validation 1.00 s and fusion/\allowbreak{}classification 7.20 s; EWS preparation 1.00 s and delivery 2.00 s; GIS queues 0.50 s. Total operations \textbf{12.50 s} and reserve \textbf{2.50 s}, i.e. 16.7\% of the limit. The endpoint means delivery to the agreed recipient interface, not a subsequent acknowledgement of receipt.
+
+The accounting concerns events qualified by DPS for warning. For the “no threat” or “assessment impossible” outcome, a delivery time must not falsely be demonstrated for a warning that the architecture does not send in accordance with TRS. There are no measurements confirming DPS 7.20 s or EWS 2.00 s; these are design allocations only.
+
+\subsubsection{9.3.3. Critical Relationship Between SSEG and GSEG Limits}\label{ddjf-9-3-3}
+
+The DDF allocation is 10 + 2 + 3 + 30 + 15 = 60 s, with 43 s assigned to SSEG-owned activities and 17 s to GSEG-owned activities. As clarified in the current repository, SSEG DDF Section 6.4's 40–45 s subtotal for Steps 1–3 includes the 2 s GSEG selection interval. It is not a separate 45 s SSEG-only allocation. SSEG TRS Issue 1.5 (main) uses PERF-002 for the end-to-end 60 s requirement; PERF-001 concerns detection probability. No unallocated system margin exists. Agreement of boundaries and full-chain verification remain necessary; any additional elapsed time requires recovery or reallocation, not a unilateral change to peer requirements.
+
+\subsection{9.4. GIS Computing Resources and Memory}\label{ddjf-9-4}
+
+The previous envelope of 160 vCPU and 320 GiB per domain was based on ten concurrent jobs and did not explicitly account for continuing updates. The revised DDF uses an illustrative overlap of two equal cohorts (10 initial + 10 continuing jobs), allowing a comparison without claiming a mission arrival distribution. Using the inherited P costs of 8 vCPU/\allowbreak{}16 GiB per job, 16 vCPU/\allowbreak{}32 GiB for C\&C and EWS together and 24 vCPU/\allowbreak{}48 GiB for platform overhead gives:
+
+\begingroup\GSEGTableStyle{4}
+\begin{longtable}{|P{0.36}|P{0.22}|P{0.21}|P{0.21}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Case} & \GSEGHeaderText{Assessment jobs} & \GSEGHeaderText{Modelled CPU} & \GSEGHeaderText{Modelled RAM}\\ \hline
+\endhead
+\hline\endlastfoot
+Earlier sizing & 10 & 120 vCPU & 240 GiB\\ \hline
+Mixed sizing illustration & 20 & 200 vCPU & 400 GiB\\*
+\end{longtable}
+\endgroup
+
+Retaining the former 25\% nominal unused-capacity convention yields 200/\allowbreak{}0.75 \ensuremath{\approx} 266.67 vCPU and 400/\allowbreak{}0.75 \ensuremath{\approx} 533.33 GiB. Rounding the planning envelope upwards gives 272 vCPU and 544 GiB per surviving domain, with 72 vCPU and 144 GiB unallocated (26.47\%). This is arithmetic under a linear model, not a measured resource-to-performance relation. Neither the per-job cost nor the unchanged shared-service allowances are demonstrated. A real design must size from representative job costs, sustained and burst demand, concurrent state, I/\allowbreak{}O, replication and latency measurements rather than treating vCPU counts as physical cores or guaranteed throughput. CP-R1 provides general capacity-planning principles, not support for a particular EWAS count. The mixed case provides a starting point for AN-04, not a limit on operational events.
+
+\subsection{9.5. GSN/\allowbreak{}SSEG Communications and Local Network}\label{ddjf-9-5}
+
+The ISL network described in SSEG TRS enables transfer of commands and data between LEO spacecraft and between GEO and LEO spacecraft. The preferred GSN design provides two separate RF paths to different visible GEO spacecraft, with optional direct LEO contact. It must not be assumed that GSN simultaneously requires 20 direct LEO connections.
+
+The value \textbf{3 Gb/\allowbreak{}s} corresponds only to a synthetic GIS transport test scenario (“20 streams at 150 Mb/\allowbreak{}s each”). At a nominal \textbf{10 Gb/\allowbreak{}s} port it represents 30\% of line rate, leaving 70\% of nominal throughput. This is not a confirmed usable reserve after accounting for protocol overhead, competing loads, aggregation and replication traffic. Nor does it demonstrate physical visibility of 20 spacecraft or GSN radio performance.
+
+Time-varying route availability and latency require AN-03 against SSEG-REQ-ISL-001/\allowbreak{}002/\allowbreak{}004 and the stage allocations of SSEG DDF §6.4. Relay capability does not prove availability of two routes from one site.
+
+\subsection{9.6. DAS Data Storage Budget}\label{ddjf-9-6}
+
+\subsubsection{9.6.1. Housekeeping Data}\label{ddjf-9-6-1}
+
+In the P model each of \textbf{78 spacecraft} generates a housekeeping record of \textbf{2 KiB every second}. Assuming the same stream reaches the archive, five years and 40\% overhead give:
+
+\[
+V_{HK}=78\cdot2\,\mathrm{KiB/s}\cdot(365\cdot24\cdot3600)\,\mathrm{s/year}\cdot5\,\mathrm{years}\cdot1.4\approx32.07\,\mathrm{TiB}.
+\]
+
+The inherited 1 Hz input concerns onboard data generation, \textbf{not continuous GSN reception}; its former SSEG-REQ-OPS-006 reference is absent in Issue 1.5 and must be reconfirmed. The adopted archive stream is a model assumption, not the result of contact and retransmission analysis.
+
+\subsubsection{9.6.2. Event Products and Total Capacity}\label{ddjf-9-6-2}
+
+With \textbf{20 events per day} and DDF sizes (GEO report and two initial requests of 4 KiB each; two LEO observations of 2 MiB each; trajectory 0.25 MiB; ten warnings of 64 KiB each), approximately \textbf{0.238 TiB} is obtained over five years with the same 40\% overhead. The combined model gives approximately \textbf{32.31 TiB per copy} and leaves \textbf{17.69 TiB (35.38\%)} of the proposed 50 TiB usable capacity.
+
+This estimate \textbf{does not include} unspecified raw image streams, additional operator products, variable volumes of updates, snapshots and other administrative reserves. Continued observations add a volume equal to the sum of retained additional observation and assessment products, messages and metadata over the retention period. Their number and size must be obtained from the agreed product catalogue and representative event histories; 20 simultaneous jobs is not a daily event rate and the MCC review interval is not an acquisition period. Two copies of 50 TiB at the same site are not a substitute for an independent copy outside the facility. Before approval of 50 TiB, the complete catalog of archival products, arrival and retention factors, compression, file-system overhead and restoration method must be agreed. A change in the data model may require a substantial increase in capacity.
+
+\subsection{9.7. Power, Cooling and Backup Energy}\label{ddjf-9-7}
+
+The former narrow IT model used 12 kW, 15 kW cooling and 5 kWh usable UPS energy. Its ideal arithmetic is 12 × 0.25 = 3 kWh for 15 minutes, with a nominal 3 kW cooling difference; 5 kWh would cover 25 minutes at 12 kW ideally, before losses, discharge limits and aging. The one-domain versus whole-installation boundary was unresolved. Those values have not been re-established for the revised resource envelope and are retained only as historical estimates in DDF Sections 6.3 and 8.3.1. CPU/\allowbreak{}RAM allocation cannot be converted to facility power by proportional scaling. The revised balance must be based on equipment and operating modes, including the surviving domain, RF and communications, time services, cooling, power losses and backup-source behavior. No revised power, cooling or autonomy margin is claimed.
+
+\subsection{9.8. Critical-Service Availability Budget}\label{ddjf-9-8}
+
+GSEG-REQ-REL-003 establishes a limit of \textbf{100 ppm} unavailability, i.e. at most \textbf{52.56 min} in 365 days (24/\allowbreak{}7 operation, including maintenance and recovery). The current DDF division is:
+
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.48}|P{0.22}|P{0.30}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Element} & \GSEGHeaderText{P allocation} & \GSEGHeaderText{Equivalent min/\allowbreak{}365 days}\\ \hline
+\endhead
+\hline\endlastfoot
+GSN & 20 ppm & 10.51\\ \hline
+C\&C & 10 ppm & 5.26\\ \hline
+DPS & 10 ppm & 5.26\\ \hline
+EWS & 15 ppm & 7.88\\ \hline
+GIS and common site & 25 ppm & 13.14\\ \hline
+Integration and controlled egress & 10 ppm & 5.26\\ \hline
+\textbf{Total allocated} & \textbf{90 ppm} & \textbf{47.30}\\ \hline
+\textbf{Unallocated reserve} & \textbf{10 ppm} & \textbf{5.26}\\ \hline
+\textbf{Limit} & \textbf{100 ppm} & \textbf{52.56}\\*
+\end{longtable}
+\endgroup
+
+The allocations are design assumptions, not MTBF/\allowbreak{}MTTR predictions. The sum of unavailability bounds may constitute a conservative bound on total unavailability, but only after each bound has been demonstrated with appropriate accounting for interdependencies. In particular, common causes must not be omitted, and GIS domains and the two GSN/\allowbreak{}EWS paths must not be treated as statistically independent without evidence.
+
+For repairable components, a simple long-term approximation \(U\approx MTTR/(MTBF+MTTR)\) may be used; it does not automatically account for building events, maintenance, software changes, operator errors and common parts. An RBD for service dependencies and FTA for loss of power, cooling, network, RF, WAN, time and the entire site are needed. After each such event, it must be established whether GSEG still meets both functions and their timing limits. \textbf{The 99.99\% requirement has not been demonstrated.}
+
+Assuming that a design resembling a \emph{fault tolerant} infrastructure topology automatically guarantees a specified number of minutes of unavailability would be incorrect; topology classifications do not replace measurements or an operational risk model. \href{https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/}{Uptime Institute — Tier Classification}.
+
+\subsection{9.9. EWS Warning Transmission Budget}\label{ddjf-9-9}
+
+The earlier one-warning dissemination case (ten messages of 64 KiB) gives 640 KiB, about 5.24 Mb, and 0.052 s of ideal serialization at 100 Mb/\allowbreak{}s. It does not characterize combined deliveries from multiple events or authorized revisions. The existing aggregate egress envelope remains a P test value, requiring a concurrent delivery profile and measurements. However, the internal EWS allocation of \textbf{2.00 s} for first-warning delivery concerns the entire operation of the interface: route delays, authentication, session state, access to recipients, queuing and route failover. Compliance with 2 s or 15 s does not follow from comparing 5.24 Mb and 100 Mb/\allowbreak{}s alone.
+
+The two communications paths must have demonstrated actual separation along the portion controlled by GSEG. Two devices or two operators using a common connection do not remove a single point of failure.
+
+\subsection{9.10. Margin Synthesis and Required Actions}\label{ddjf-9-10}
+
+\begingroup\GSEGTableStyle{3}
+\begin{longtable}{|P{0.25}|P{0.38}|P{0.37}|}
+\hline\rowcolor{TableHeaderBlue}
+\GSEGHeaderText{Parameter} & \GSEGHeaderText{Assessment result} & \GSEGHeaderText{Action before closure}\\ \hline
+\endhead
+\hline\endlastfoot
+2/\allowbreak{}15 s time & Positive \textbf{allocation reserves}, no implementation margins & Profiling, HIL and failover tests\\ \hline
+60 s time & Current allocation 43 + 17 s; no system reserve & Agree boundaries and verify full chain\\ \hline
+GIS CPU/\allowbreak{}RAM & 26.47\% nominal unused allocation in mixed-load illustration & Measurements under combined workload and domain loss\\ \hline
+GIS LAN & 70\% theoretical line-rate capacity & Traffic tests including overhead and ISL, no correlation with RF contact count\\ \hline
+DAS & Approximately 35.4\% space in narrow P model & Full model of products, arrival, copies and restoration\\ \hline
+IT cooling and UPS & No revised numerical margin; former values retained for traceability & Full equipment and utility balance\\ \hline
+Availability & 10 ppm \textbf{budget} reserve, no empirical predictions & RBD/\allowbreak{}FTA, MTBF/\allowbreak{}MTTR, common failures and maintenance\\ \hline
+EWS WAN & Small ideal transmission volume & Delays, failures, protocol and physical independence of egress paths\\*
+\end{longtable}
+\endgroup
+
+In accordance with Annex I, a register of value evolution in successive issues and calculation sources and maturity levels will have to be added to the DDF. No \textbf{formally measured negative margin} has currently been identified, because the appropriate measurements are absent. However, \textbf{a risk of non-closure of the 60 s system budget} and significant gaps in definition of the archive model and total critical power have been identified.
+
+\textbf{\hyperref[ddjf-9]{Chapter 9} justification status:} arithmetic checks of selected P allocations have been closed; GSEG performance compliance and agreement of the aggregate SSEG/\allowbreak{}GSEG boundary have not been closed.
+
+\par\noindent{\color{TableBorderBlue}\rule{\linewidth}{0.4pt}}\par
