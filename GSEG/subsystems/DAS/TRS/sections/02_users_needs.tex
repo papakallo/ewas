@@ -24,7 +24,7 @@ In addition, selected EWAS Ground Segment subsystems may exchange data with the 
 
 \subsection{3.3. Relationship with Other EWAS Products}\label{relationships-with-ewas-products}
 
-The Data Archiving System is part of the EWAS Ground Segment and operates in cooperation with other Ground Segment subsystems. Its main role is to preserve data generated or received by these subsystems and provide access to the archived information when required.
+The Data Archiving System is part of the EWAS Ground Segment and operates in cooperation with other Ground Segment subsystems. Its main role is to preserve selected mission, operational and technical data generated or received by these subsystems and provide access to the archived information when required. The DAS also relies on the Ground Infrastructure Subsystem (GIS) for the provision and management of the infrastructure and services required for its operation.
 
 The principal relationships between the DAS and other EWAS subsystems are described below:
 
@@ -32,9 +32,14 @@ The principal relationships between the DAS and other EWAS subsystems are descri
     \item \textbf{Ground Station Network (GSN):} provides raw mission data received from the spacecraft and ground station infrastructure. These data are transferred to the DAS and stored in the Raw Data Archive (\abbr{RDA}) without modification of their original content.
     \item \textbf{Data Processing System (DPS):} generates processed mission data and analytical products based on the received raw data. Selected outputs are transferred to the DAS for storage in the Processed Data Archive (\abbr{PDA}). The DPS may also retrieve archived data for historical analysis, reprocessing and evaluation activities.
     \item \textbf{Early Warning System (EWS):} generates and disseminates warning messages to authorised external users and systems based on processed information received from the DPS. Generated warning messages and associated dissemination information, including timestamps, dissemination status and event identifiers, are transferred to the DAS for archival purposes and subsequent historical review.
+    \item \textbf{Command and Control (C\&C):} provides command and control-related information selected for archival, including relevant command records, execution status, operational events and associated timestamps. Such information may be retained to support operational traceability, investigation of anomalies and retrospective analysis of Ground Segment activities.
+    \item \textbf{Mission Control Center (MCC):} provides selected mission control and operational information for archival, including relevant mission status records, operational events, activity logs and associated metadata. These records support the reconstruction and review of mission operations and provide historical context for the analysis of mission-related events.
+    \item \textbf{Ground Infrastructure Subsystem (GIS):} provides and manages the shared infrastructure and services required for DAS operation. These include computing resources, network connectivity, power supply, cooling, time-reference services and infrastructure management. The DAS relies on these services to provide its archival and data retrieval functions. Relevant infrastructure status and availability records may also be retained where required for operational monitoring, maintenance and anomaly investigation.
 \end{itemize}
 
-The DAS does not perform the primary processing of mission data, generate early warning decisions or control spacecraft and ground station operations. These responsibilities remain within the relevant EWAS subsystems.
+The DAS is responsible for preserving and managing the selected information received from the interfacing subsystems. It does not perform the primary processing of mission data, generate early warning decisions, execute command and control functions or control spacecraft and ground station operations. These responsibilities remain within the relevant EWAS subsystems. The DAS also does not provide or manage the shared infrastructure services, which remain under the responsibility of the GIS.
+
+The detailed scope of data exchanged with each subsystem, including data types, metadata, transfer mechanisms and archival responsibilities, shall be defined in the relevant interface specifications.
 
 \subsection{3.4. Identified Interfaces}\label{identified-interfaces}
 
