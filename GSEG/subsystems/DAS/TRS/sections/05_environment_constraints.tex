@@ -1,76 +1,160 @@
 % Data Archiving System TRS; WBS 123456.02.01.
 \section{6. Environment and Constraints Description}\label{das-environment-and-constraints}
 
-The Data Archiving System (DAS) is expected to operate within the EWAS Ground Segment infrastructure and interact with other Ground Segment subsystems through dedicated data interfaces. Its operating environments are primarily digital and infrastructure-related rather than physical space environments.
+This section identifies the environmental, infrastructure, communication, operational, security and regulatory conditions affecting the design, deployment and operation of the Data Archiving System (DAS). As a subsystem of the EWAS Ground Segment (GSEG), the DAS operates within the terrestrial infrastructure and is subject to the applicable Ground Segment environmental conditions, constraints and system-level requirements.
 
-The following environments and constraints have been identified for the different situations of the DAS life profile. Each environment is assigned a unique identifier to support the classification and traceability of technical requirements.
+The DAS does not communicate directly with spacecraft or perform radio-frequency operations. Its operational environment depends on the availability of the Ground Segment infrastructure and on data exchanges with the Ground Station Network (GSN), Data Processing System (DPS) and Early Warning System (EWS). The following environments and constraints are identified for the relevant situations of the DAS life profile.
+\subsection{6.1. Ground Site and Physical Environment}\label{das-product-environments}
 
-\subsection{6.1. Product Environments}\label{das-product-environments}
 
-\subsubsection*{ENV-01 -- Development and Integration Environment}
 
-The DAS is developed, configured and integrated within a controlled engineering and development environment. This environment includes development workstations, software development tools, test infrastructure and interface simulation facilities.
+The DAS is planned to be installed within the designated Ground Segment facilities at the selected operational site. Its physical environment is therefore governed by the conditions applicable to the GSEG terrestrial installation and the infrastructure provided by the Ground Infrastructure Subsystem (GIS).
 
-The main constraints include compatibility with the selected software and hardware platforms, controlled access to development resources, configuration management and the need to prevent development activities from affecting operational EWAS systems or archived mission data.
-
-\textbf{Applicable life profile situations:} LP-01, LP-02.
-
-\subsubsection*{ENV-02 -- Deployment and Installation Environment}
-
-The DAS is deployed within the designated EWAS Ground Segment IT infrastructure. This environment includes computing resources, storage infrastructure, network connectivity and the facilities required to host the DAS components.
-
-The main constraints include compatibility with the available infrastructure, physical and logical access restrictions, power and cooling availability, network configuration and compliance with applicable installation and security procedures.
-
-\textbf{Applicable life profile situations:} LP-03.
-
-\subsubsection*{ENV-03 -- Commissioning and Verification Environment}
-
-During commissioning, the DAS operates in a controlled environment in which its interfaces, storage functions, data management mechanisms and retrieval capabilities are verified. Test data and simulated data flows may be used to validate system behaviour before operational acceptance.
-
-The main constraints include the availability of representative test data, controlled interface access, separation of test and operational data, and the need to avoid unintended interference with other operational Ground Segment subsystems.
-
-\textbf{Applicable life profile situations:} LP-04.
-
-\subsubsection*{ENV-04 -- Operational Ground Segment Environment}
-
-During routine operations, the DAS operates as part of the EWAS Ground Segment and receives data from the GSN, DPS and EWS. It is expected to handle continuous or periodic data transfers, maintain archived information and provide authorised retrieval capabilities.
-
-The main constraints include storage capacity, data throughput, system availability, data integrity, access control, cybersecurity, network availability and the defined data retention periods. The DAS shall also maintain consistency between archived raw data, processed products, warning messages and their associated metadata.
-
-\textbf{Applicable life profile situations:} LP-05.
-
-\subsubsection*{ENV-05 -- Maintenance and System Evolution Environment}
-
-During maintenance, upgrades and data migration activities, the DAS may operate under modified infrastructure and software configurations. These activities may involve temporary restrictions on system availability, storage capacity or data retrieval performance.
-
-The main constraints include compatibility between old and new system components, preservation of archived data integrity, controlled access to system resources, backup availability and minimisation of interruptions to operational archiving and retrieval services.
-
-\textbf{Applicable life profile situations:} LP-06, LP-07.
-
-\subsubsection*{ENV-06 -- Decommissioning and Data Preservation Environment}
-
-During decommissioning, the DAS operates in a controlled transition environment in which operational services are terminated and archived information is prepared for transfer, continued preservation or authorised disposal.
-
-The main constraints include preservation of data integrity and metadata, secure transfer of archived information, verification of transferred datasets, protection against unauthorised access and compliance with applicable data retention, security and disposal policies.
-
-\textbf{Applicable life profile situations:} LP-08.
-
-\subsection{6.2. General Environmental Constraints}\label{general-environmental-constraints}
-
-In addition to the environment-specific constraints described above, the following constraints apply throughout the relevant DAS life profile situations:
-
+Relevant environmental and physical factors include:
 \begin{itemize}
-    \item \textbf{Data integrity:} archived data and associated metadata shall be protected against unauthorised modification, corruption and accidental loss.
-    \item \textbf{Information security:} access to archived information shall be controlled according to defined authorisation levels and applicable security policies.
-    \item \textbf{Storage capacity:} the storage infrastructure shall accommodate the expected volume of raw data, processed products, warning records and associated metadata over the required retention periods.
-    \item \textbf{Interoperability:} DAS interfaces shall support data exchange with the GSN, DPS and EWS using the communication mechanisms and data formats defined at the Ground Segment architecture level.
-    \item \textbf{Availability and continuity:} the DAS shall provide the required level of service during operational activities and support recovery following relevant failures or interruptions.
-    \item \textbf{Maintainability and scalability:} the system architecture shall support maintenance, infrastructure upgrades and increases in archived data volume without compromising the integrity of existing information.
-    \item \textbf{Data preservation:} archived information, including metadata and relevant processing history, shall remain interpretable and retrievable throughout the required retention period.
+    \item Ambient temperature and humidity within the operating limits of the selected computing and storage equipment.
+    \item Availability of adequate cooling and ventilation for the DAS infrastructure.
+    \item Electrical power availability and protection against power interruptions.
+    \item Protection against fire, flooding, dust and other hazards that may affect the storage and computing infrastructure.
+    \item Physical access restrictions and protection of equipment against unauthorised access or damage.
+    \item Handling, transportation and storage conditions applicable to DAS equipment during installation, maintenance and replacement activities.
+\end{itemize}
+The applicable environmental limits shall be determined from the selected site conditions, equipment specifications and relevant Ground Segment infrastructure documentation. No numerical environmental limits are assumed before the relevant site and equipment definitions are available.
+
+The DAS is not exposed to the external environmental conditions associated with spacecraft operations, such as vacuum, launch loads or orbital radiation. Its physical environment is limited to the terrestrial facilities in which the system is installed and operated.
+
+Applicable life profile situations: LP-02, LP-03, LP-04, LP-05, LP-06, LP-07 and LP-08.
+\subsection{6.2. Communication and Data Exchange Environment}\label{general-environmental-constraints}
+
+The DAS exchanges data with selected Ground Segment subsystems through terrestrial communication networks and dedicated data interfaces. It does not establish direct RF links with spacecraft or ground-station antennas.
+
+The principal communication dependencies and constraints include:
+\begin{itemize}
+    \item Availability of the GSEG internal network and the communication infrastructure required for data exchange.
+    \item Availability of the GSN-DAS interface for the transfer of raw mission data and associated acquisition metadata.
+    \item Availability of the DPS-DAS interface for the transfer of processed data products and, where required, retrieval of archived data.
+    \item Availability of the EWS-DAS interface for the transfer of generated warning messages and associated dissemination information.
+    \item Data transfer capacity and network performance sufficient to support the expected volume and frequency of archival operations.
+    \item Potential communication interruptions, delayed transfers, incomplete data transmissions or temporary loss of connectivity.
+    \item Consistent data formats, timestamps, event identifiers and metadata across the connected subsystems.
 \end{itemize}
 
-\subsection{6.3. Environment Identification and Requirement Applicability}\label{environment-identification-requirement-applicability}
+The availability of spacecraft communication links and the corresponding reception of mission data are provided through the GSN and the wider GSEG communication architecture. The DAS depends on the successful delivery of data from these subsystems but is not responsible for spacecraft connectivity, RF link performance or the availability of the ISL network.
 
-The environment identifiers defined in this section shall be used to associate technical requirements with the environments in which they apply. Each requirement shall be linked to at least one applicable environment, taking into account the most demanding environmental conditions relevant to its implementation and verification.
+Communication failures or interruptions shall not result in undetected data loss or corruption within the DAS. Data transfer and archival mechanisms shall support the identification and appropriate handling of incomplete or unsuccessful transfers.
 
-Where a requirement applies to multiple environments, all relevant environment identifiers may be assigned to it.
+Applicable life profile situations: LP-02, LP-04, LP-05, LP-06 and LP-07.
+
+\subsection{6.3. Infrastructure and Service Availability Constraints}\label{environment-identification-requirement-applicability}
+
+The DAS depends on the shared Ground Segment infrastructure provided or supported by the GIS, including electrical power, cooling, computing resources, storage infrastructure, network connectivity and common time-reference services.
+
+Infrastructure failures, power interruptions, cooling failures or network outages may affect data reception, archival operations and data retrieval. The DAS is also subject to the common-site risks identified for the GSEG, including events that may affect the availability of the entire operational facility.
+
+The principal constraints include:
+\begin{itemize}
+    \item Availability and reliability of electrical power and cooling services.
+    \item Availability of computing, storage and network infrastructure.
+    \item Storage capacity sufficient to accommodate the expected volume of raw data, processed products, warning records and associated metadata.
+    \item Compliance with the applicable GSEG redundancy, fault-tolerance and availability requirements.
+    \item Protection against data loss resulting from equipment failures, infrastructure interruptions or storage media degradation.
+    \item Availability of backup and recovery mechanisms appropriate to the required data preservation and service continuity objectives.
+    \item Support for maintenance and infrastructure upgrades without compromising the integrity or availability of archived information.
+\end{itemize}
+The DAS contributes to the overall availability and continuity of Ground Segment services. However, the GSEG availability requirements shall not automatically be interpreted as standalone DAS availability requirements unless explicitly allocated to the DAS at the system or subsystem requirements level. The applicable DAS availability, recovery and redundancy characteristics shall be consistent with the allocated requirements and the selected infrastructure architecture.
+
+Applicable life profile situations: LP-03, LP-04, LP-05, LP-06 and LP-07.
+\subsection{6.4. Information Security and Data Protection Constraints}\label{das-information-security-and-data-protection}
+
+The DAS stores raw mission data, processed analytical products, warning messages and associated operational records. These data may contain sensitive operational information and shall be protected throughout their storage, retrieval, maintenance, migration and eventual transfer or disposal.
+
+The DAS is subject to the applicable GSEG information security and data protection requirements. The principal constraints include:
+
+\begin{itemize}
+    \item Access to archived data and DAS functions restricted to authorised users and processes (R-003, R-034).
+    \item Encryption of archived mission data in accordance with the applicable security requirements (R-035).
+    \item Retention of historical mission data for at least five years, in accordance with the applicable Ground Segment requirement (R-036).
+    \item Maintenance of audit records covering relevant user actions, system events and warning-related activities (R-037).
+    \item Preservation of data integrity and protection against unauthorised modification, corruption or accidental deletion.
+    \item Protection of data during transfer between the DAS and connected Ground Segment subsystems.
+    \item Application of appropriate access permissions to data retrieval, maintenance and administrative functions.
+    \item Preservation of relevant metadata, data provenance and processing history together with the associated archived information.
+\end{itemize}
+
+The use of retained data shall be limited to the purposes defined by the applicable Ground Segment requirements, including R-004. Access to historical data by external users or authorised institutions shall be subject to the applicable access-control, security and interface arrangements.
+
+The DAS shall preserve the distinction between original raw data, processed analytical products and generated warning records. Unverified processing outputs shall not be treated as confirmed event ground truth solely because they have been archived.
+
+Development, integration and test activities shall be separated from operational data and interfaces in accordance with the applicable Ground Segment security and verification provisions.
+
+\textbf{Applicable life profile situations:} LP-01, LP-02, LP-03, LP-04, LP-05, LP-06, LP-07 and LP-08.
+
+\subsection{6.5. Operational and Mission Constraints}\label{das-operational-and-mission-constraints}
+
+The DAS operates in support of continuous EWAS Ground Segment readiness and depends on the timely availability of data from the GSN, DPS and EWS. Its operation is affected by the timing, volume, quality and consistency of the information generated by these subsystems.
+
+The principal operational constraints include:
+
+\begin{itemize}
+    \item Variable availability and volume of raw mission data received from the GSN.
+    \item Potentially incomplete, delayed, invalid or inconsistent data transfers.
+    \item Variable volumes of processed data products and warning records during normal operations and event-related activities.
+    \item Consistent timestamps, event identifiers, metadata and data provenance across archived datasets.
+    \item The need to preserve relationships between original raw data, corresponding processed products and associated warning messages.
+    \item Storage capacity limitations and the need to manage data in accordance with the applicable retention requirements.
+    \item Retrieval performance requirements for authorised historical analysis, event investigation and reprocessing activities.
+    \item The need to maintain data integrity and availability during maintenance, system updates and data migration.
+\end{itemize}
+
+The GSEG is subject to a 60 s end-to-end first-warning deadline (R-011). The DAS supports the overall mission by preserving relevant mission data and warning records, but it is not responsible for event detection, preliminary trajectory estimation, warning generation or warning delivery. Archival activities shall therefore be implemented consistently with the operational priorities of the GSEG and shall not introduce delays into the time-critical DPS–EWS warning path.
+
+The DAS shall support the preservation of warning messages and associated dissemination information, including timestamps, dissemination status and event identifiers, to enable subsequent traceability and evaluation of the warning process.
+
+\textbf{Applicable life profile situations:} LP-04, LP-05 and LP-06.
+
+\subsection{6.6. Maintenance, Migration and Lifecycle Constraints}\label{das-maintenance-migration-lifecycle}
+
+Throughout its operational lifetime, the DAS may require software updates, hardware replacement, storage expansion, configuration changes and migration of archived information to updated infrastructure.
+
+These activities may temporarily affect system availability, data retrieval performance or the availability of individual storage resources. They shall be conducted in a controlled manner to prevent data loss, corruption or unintended modification of archived information.
+
+The principal constraints include:
+
+\begin{itemize}
+    \item Compatibility between existing and replacement hardware and software components.
+    \item Preservation of data integrity, metadata, event identifiers and relationships between archived datasets during migration.
+    \item Availability of appropriate backup and recovery mechanisms before and during maintenance activities.
+    \item Controlled execution and verification of data migration operations.
+    \item Preservation of access controls and security protections throughout system updates and migration.
+    \item Continued compliance with applicable data retention requirements during infrastructure changes.
+    \item Controlled transfer or continued preservation of archived information during DAS decommissioning.
+\end{itemize}
+
+At the end of the DAS operational lifetime, archived information shall be transferred to an approved successor system, retained in an approved preservation environment or disposed of in accordance with applicable programme, security and regulatory requirements. Decommissioning shall not result in the premature loss of data that remain subject to retention obligations.
+
+\textbf{Applicable life profile situations:} LP-06, LP-07 and LP-08.
+
+\subsection{6.7. Regulatory and External Constraints}\label{das-regulatory-and-external-constraints}
+
+The DAS is subject to the applicable legal, regulatory, contractual and organisational conditions governing the storage, protection, access, retention, transfer and disposal of mission-related information.
+
+The principal areas include:
+
+\begin{itemize}
+    \item Information security and protection requirements applicable to the EWAS Ground Segment.
+    \item Data retention obligations and restrictions on the use of archived information.
+    \item Access and disclosure conditions applicable to authorised users and external institutions.
+    \item Security requirements governing the transfer of archived information to external or successor systems.
+    \item Applicable facility safety, physical access and equipment disposal requirements.
+    \item Agreements and arrangements governing the exchange of data with connected Ground Segment subsystems and authorised external entities.
+\end{itemize}
+
+The applicable obligations depend on the final Ground Segment installation, the classification of archived information and the arrangements established with relevant organisations. No additional regulatory authorisations, external service levels or data-sharing permissions are assumed before the corresponding conditions have been established.
+
+\textbf{Applicable life profile situations:} LP-03, LP-05, LP-06, LP-07 and LP-08.
+
+\subsection{6.8. Environment Identification and Requirement Applicability}\label{das-environment-identification-requirement-applicability}
+
+The environment identifiers defined in this section shall be used to associate DAS technical requirements with the environments and constraints in which they apply. Each requirement shall be linked to at least one applicable environment, taking into account the most demanding conditions relevant to its implementation, operation and verification.
+
+Where a requirement applies to more than one environment or life profile situation, all relevant identifiers may be assigned to it. The environment classification shall remain consistent with the Ground Segment environment and constraints definition and with the applicable system-level requirements.
