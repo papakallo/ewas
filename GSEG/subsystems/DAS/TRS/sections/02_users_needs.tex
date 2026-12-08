@@ -34,12 +34,11 @@ The principal relationships between the DAS and other EWAS subsystems are descri
     \item \textbf{Early Warning System (EWS):} generates and disseminates warning messages to authorised external users and systems based on processed information received from the DPS. Generated warning messages and associated dissemination information, including timestamps, dissemination status and event identifiers, are transferred to the DAS for archival purposes and subsequent historical review.
     \item \textbf{Command and Control (C\&C):} provides command and control-related information selected for archival, including relevant command records, execution status, operational events and associated timestamps. Such information may be retained to support operational traceability, investigation of anomalies and retrospective analysis of Ground Segment activities.
     \item \textbf{Mission Control Center (MCC):} provides selected mission control and operational information for archival, including relevant mission status records, operational events, activity logs and associated metadata. These records support the reconstruction and review of mission operations and provide historical context for the analysis of mission-related events.
-    \item \textbf{Ground Infrastructure Subsystem (GIS):} provides and manages the shared infrastructure and services required for DAS operation. These include computing resources, network connectivity, power supply, cooling, time-reference services and infrastructure management. The DAS relies on these services to provide its archival and data retrieval functions. Relevant infrastructure status and availability records may also be retained where required for operational monitoring, maintenance and anomaly investigation.
+    \item \textbf{Ground Infrastructure Subsystem (GIS):} provides and manages the shared infrastructure and services required for DAS operation. These include computing resources, network connectivity, power supply, cooling, time-reference services and infrastructure management. The DAS relies on these services to provide its archival and data retrieval functions.
 \end{itemize}
 
 The DAS is responsible for preserving and managing the selected information received from the interfacing subsystems. It does not perform the primary processing of mission data, generate early warning decisions, execute command and control functions or control spacecraft and ground station operations. These responsibilities remain within the relevant EWAS subsystems. The DAS also does not provide or manage the shared infrastructure services, which remain under the responsibility of the GIS.
 
-The detailed scope of data exchanged with each subsystem, including data types, metadata, transfer mechanisms and archival responsibilities, shall be defined in the relevant interface specifications.
 
 \subsection{3.4. Identified Interfaces}\label{identified-interfaces}
 
@@ -47,8 +46,11 @@ The DAS requires interfaces with the relevant Ground Segment elements to receive
 
 \begin{itemize}
     \item \textbf{GSN--DAS interface:} transfer of raw mission data and associated acquisition metadata from the Ground Station Network to the Raw Data Archive.
-    \item \textbf{DPS--DAS interface:} transfer of processed data products, event records, analytical results and associated processing metadata from the Data Processing System to the Processed Data Archive. The interface may also support retrieval of archived data by the DPS.
-    \item \textbf{DAS--EWS interface:} enables the transfer and archival of generated warning messages and associated dissemination information, including timestamps, dissemination status and relevant event identifiers. This interface ensures the preservation of warning history and supports subsequent review, traceability and evaluation of the EWAS warning process.
+    \item \textbf{DPS--DAS interface:} transfer of processed data products, event records, analytical results and associated processing metadata from the Data Processing System to the Processed Data Archive. The interface also support retrieval of archived data by the DPS to improve detection algorithms.
+    \item \textbf{EWS--DAS interface:} enables the transfer and archival of generated warning messages and associated dissemination information, including timestamps, dissemination status and relevant event identifiers. This interface ensures the preservation of warning history and supports subsequent review, traceability and evaluation of the EWAS warning process.
+    \item \textbf{C\&C--DAS interface:} supports the transfer of selected command records, execution status and relevant operational information for archival purposes.
+    \item \textbf{MCC--DAS interface:} supports the transfer of selected mission status records, operational events and activity logs for archival purposes.
+    \item \textbf{GIS--DAS interface:} provides infrastructure services to the DAS but is not considered a data source.
 \end{itemize}
 
 The detailed technical characteristics, data exchange formats, communication protocols and access mechanisms of these interfaces shall be defined during the subsequent design and interface specification activities.
