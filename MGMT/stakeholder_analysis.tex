@@ -1,0 +1,224 @@
+The primary objective of this stakeholder analysis is to identify key actors, assess their power (influence) and interest, and establish management strategies consistent with the current EWAS segment boundaries and interfaces. Power and interest ratings are project assessments.
+
+Stakeholders are grouped into four primary categories: institutional users, operational and technical teams, industrial suppliers, and external partners.
+
+\subsection{Institutional Users \& Decision Makers}
+
+This group consists of authorized national crisis-management and civil-protection bodies that receive warning products at the agreed recipient interface. National authorities are responsible for downstream public alerts.
+
+\begin{itemize}
+    \item \textbf{National Crisis Management \& Emergency Response Authorities:} Authorized national crisis-management and civil-protection authorities, including Ministries of the Interior where designated. These institutions require timely, clear warning products to support national response.
+    
+    \item \textbf{Emergency Warning Centers:} Civil-protection and emergency-response centers where designated as recipients. They receive warning information through the authorized interface; a 2D map format is not established by the current segment baselines.
+    
+    \item \textbf{Designated Government Decision-Makers:} Authorized national decision-makers who use warning information for civil protection and crisis response. Specific ministers or heads of state are not defined as direct EWAS interface users.
+\end{itemize}
+
+\subsection{Operational \& Technical Team}
+
+This group includes personnel who operate, maintain, and develop the Space and Ground segments. The system-level availability target is greater than 99.9\%; GSEG has a separate critical-service availability requirement of at least 99.99\%.
+
+\begin{itemize}
+    \item \textbf{System Operators \& Satellite Controllers:} Personnel operating the single-site GSEG and the SSEG. For an event, GSEG receives a \abbr{GEO} event report, selects two primary \abbr{LEO} spacecraft and a reserve, and initially requests observations from the two selected spacecraft. Space-to-ground links use \abbr{RF}; space-to-space routing uses the mandatory optical \abbr{OISL} network where needed. GSEG receives event-specific observation packages and the onboard preliminary trajectory for assessment.
+    
+    \item \textbf{Subsystem \& Payload Engineers:} Responsible for spacecraft and payload design, the 6-\abbr{GEO}/72-\abbr{LEO} constellation across 8 orbital planes, \abbr{SWIR}/\abbr{MWIR} sensing, optical \abbr{OISL} links, and space-to-ground \abbr{RF} interfaces.
+    
+    \item \textbf{Data Analysts \& Software Developers:} Develop and operate data processing, trajectory estimation, and fusion functions using observations from the two selected \abbr{LEO} spacecraft and the onboard preliminary trajectory. Access to historical data is limited to authorized users and purposes permitted by R-004.
+\end{itemize}
+
+\subsection{Industrial Suppliers \& Enablers}
+
+These actors provide infrastructure, hardware, and logistics for deployment.
+
+\begin{itemize}
+    \item \textbf{Launch Service Providers:} Providers responsible for the \abbr{LEO} plane-batch and \abbr{GEO} launch interfaces, subject to launch safety and applicable regulatory constraints.
+    
+    \item \textbf{Commercial Off-The-Shelf (\abbr{COTS}) Manufacturers:} Suppliers of components used in the spacecraft. The SSEG design applies a carefully screened \abbr{COTS} approach to \abbr{SATL} avionics where specified.
+    
+    \item \textbf{Specialized \abbr{ISL} \& Optical Payload Contractors:} Provide \abbr{SWIR}/\abbr{MWIR} sensing payloads and optical laser terminals for space-to-space \abbr{OISL}. \abbr{RF} terminals are used for space-to-ground links, not inter-satellite links.
+\end{itemize}
+
+\subsection{External Partners \& Alliances}
+
+This group includes external partners and authorities whose roles depend on the approved mission and interface arrangements.
+
+\begin{itemize}
+    \item \textbf{Partner Governments:} Authorized national recipients of operational warning products. Access to historical archive data is restricted to authorized users and purposes permitted by R-004.
+    
+    \item \textbf{International Alliances \& Funding Bodies:} Include only organizations formally designated by the project sponsor. The current segment baselines do not establish a specific alliance as a funder or define funding-reporting obligations.
+    
+    \item \textbf{Space Regulatory Agencies \& Traffic Management:} Coordinate space-to-ground \abbr{RF} spectrum, orbital and conjunction matters, applicable laser safety, and debris mitigation for \abbr{LEO} and \abbr{GEO} end-of-life operations.
+    
+    \item \textbf{General Public / Civilians:} Indirect beneficiaries. Public warning and other downstream alerts are the responsibility of national authorities, outside the EWAS recipient interface.
+\end{itemize}
+
+\subsection{Detailed Analysis}
+The following table presents a detailed stakeholder analysis, identifying their respective levels of power and interest, key expectations and requirements, and the proposed management strategy for each stakeholder group.
+\begin{longtable}{
+    >{\centering\arraybackslash}p{0.025\textwidth}
+    >{\raggedright\arraybackslash}p{0.14\textwidth}
+    >{\centering\arraybackslash}p{0.06\textwidth}
+    >{\centering\arraybackslash}p{0.08\textwidth}
+    >{\raggedright\arraybackslash}p{0.30\textwidth}
+    >{\raggedright\arraybackslash}p{0.32\textwidth}
+}
+\caption{\centering\mbox{Stakeholder Analysis and Management Strategy}}
+\label{tab:stakeholder_analysis} \\
+\toprule
+\textbf{ID} &
+\textbf{Stakeholder} &
+\textbf{Power} &
+\textbf{Interest} &
+\textbf{Core Expectations \& Requirements} &
+\textbf{Management Strategy} \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{c}%
+{{\tablename\ \thetable{} -- continued from previous page}} \\
+\toprule
+\textbf{ID} &
+\textbf{Stakeholder} &
+\textbf{Power} &
+\textbf{Interest} &
+\textbf{Core Expectations \& Requirements} &
+\textbf{Management Strategy} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{6}{r}{{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 &
+National Crisis Management Authorities &
+High &
+High &
+Require immediate, clear data to activate national safety protocols and coordinate civil protection across the Baltic states. &
+\textbf{Manage Closely:} Conduct regular high-level operational reviews and integrate their communication protocols early. \\
+\hline
+
+2 &
+Emergency Warning Centers &
+High &
+High &
+Require delivery of a warning-qualified product at the authorized interface within $\le 60$ seconds of initial \abbr{GEO} detection. The product includes the assessed trajectory, impact area, threat classification, uncertainty, and status; a 2D map format is not baselined. &
+\textbf{Manage Closely:} Agree the recipient interface, product content, and operational scenarios with authorized recipients; validate the end-to-end delivery chain. \\
+\hline
+
+3 &
+Designated Government Decision-Makers &
+High &
+High &
+Expect reliable decision-support information consistent with \abbr{EWAS} being a non-offensive civil-protection system. Direct interface access for specific ministers or heads of state is not defined. &
+\textbf{Manage Closely:} Confirm authorized recipients and communicate the system's civil-protection scope and limitations. \\
+\hline
+
+4 &
+System Operators \& Satellite Controllers &
+High &
+High &
+Require operational situational awareness and service continuity. The system-level availability target is $>99.9\%$; GSEG's separate critical-service target is $\ge 99.99\%$. GSEG operates at one site and handles event-specific reports and products, not a continuous feed from all 72 \abbr{LEO} spacecraft. &
+\textbf{Manage Closely:} Validate event handling, two-\abbr{LEO} request coordination, warning delivery, and applicable routed communications in integrated exercises. \\
+\hline
+
+5 &
+Subsystem \& Payload Engineers &
+Low &
+High &
+Require stable requirements for the 6-\abbr{GEO}/72-\abbr{LEO} architecture across 8 orbital planes, sensing and tracking functions, the optical \abbr{OISL} network, and space-to-ground \abbr{RF} interfaces. &
+\textbf{Keep Informed:} Maintain coordinated requirements and interface information across the Space and Ground segments. \\
+\hline
+
+6 &
+Data Analysts \& Software Developers &
+Low &
+High &
+Require authorized access to data needed to process the two selected \abbr{LEO} observation packages and onboard preliminary trajectory. Historical-data use must be permitted by R-004. &
+\textbf{Keep Informed:} Provide controlled access for authorized processing, verification, calibration, algorithm refinement, training, and post-event analysis as permitted by R-004. \\
+\hline
+
+7 &
+Launch Service Providers &
+High &
+Low &
+Demand compliance with launch safety requirements and the applicable spacecraft/dispenser interfaces. The SSEG baseline describes plane-batch deployment for 72 \abbr{LEO} spacecraft and heavy-lift launch arrangements for 6 \abbr{GEO} spacecraft; specific contracts and manifests remain to be confirmed. &
+\textbf{Keep Satisfied:} Coordinate launch and dispenser interface requirements, safety constraints, and any approved procurement arrangements. \\
+\hline
+
+8 &
+\abbr{COTS} Manufacturers &
+Low &
+High &
+Require clear technical and qualification specifications for supplied components. The SSEG design uses carefully screened \abbr{COTS} avionics for \abbr{SATL} where specified; commercial terms are not defined by the segment baselines. &
+\textbf{Keep Informed:} Communicate approved specifications and maintain supplier qualification and quality assurance controls. \\
+\hline
+
+9 &
+Specialized \abbr{ISL} \& Optical Payload Contractors &
+Low &
+High &
+Require payload specifications for \abbr{SWIR}/\abbr{MWIR} sensing and optical laser terminals for space-to-space \abbr{OISL}. Space-to-ground links use \abbr{RF}; they are not \abbr{RF} inter-satellite links. &
+\textbf{Keep Informed:} Coordinate payload and communications requirements across \abbr{SATL}, \abbr{SATG}, and the Ground Segment interfaces. \\
+\hline
+
+10 &
+Baltic Partner Governments &
+Low &
+High &
+Expect access to authorized operational warning products needed for national response; historical archive data are restricted by R-004. &
+\textbf{Keep Informed:} Supply authorized warning products over controlled interfaces while enforcing R-004 restrictions on historical data use. \\
+\hline
+
+11 &
+International Alliances \& Funding Bodies (if applicable) &
+Low &
+High &
+If formally designated, expect reporting and alignment with their agreed role. The current segment baselines do not identify a specific funding alliance or prescribe its reporting obligations. &
+\textbf{Keep Informed:} Confirm the organization's mandate and reporting expectations with the project sponsor before assigning obligations. \\
+\hline
+
+12 &
+Space Regulatory Agencies \& Traffic Management &
+High &
+Low &
+Require applicable space-to-ground \abbr{RF} coordination, orbital and conjunction coordination, laser safety, and debris mitigation for \abbr{LEO} and \abbr{GEO} operations. \abbr{OISL} is optical, not an \abbr{RF} allocation. &
+\textbf{Keep Satisfied:} Coordinate spectrum, orbital, laser-safety, and end-of-life disposal matters with the relevant authorities. \\
+\hline
+
+13 &
+General Public / Civilians &
+Low &
+Low &
+Benefit indirectly from early warning. Public alerting is downstream of the authorized EWAS recipient interface and is handled by national authorities. &
+\textbf{Monitor:} Recognize the public as an indirect beneficiary; do not imply a direct EWAS public-warning interface. \\
+\hline
+\end{longtable}
+
+
+\subsection{Stakeholder Matrix}
+Figure~\ref{fig:ewas_matrix} illustrates the distribution of stakeholders across the power--interest matrix according to their respective levels of power and interest.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/ewas_matrix.png}
+    \caption{Stakeholder power--interest matrix.}
+    \label{fig:ewas_matrix}
+\end{figure}
+
+
+\subsection{Stakeholder Management Synthesis}
+
+The stakeholder analysis highlights four main operational focus areas:
+
+\begin{itemize}
+    \item \textbf{Manage Closely (High Power, High Interest):} Authorized institutional users and operators requiring timely warning products and reliable operation across agreed interfaces.
+    
+    \item \textbf{Keep Informed (Low Power, High Interest):} Engineers, developers, and suppliers ensuring continuous system development and integration across \abbr{LEO} and \abbr{GEO} layers.
+    
+    \item \textbf{Keep Satisfied (High Power, Low Interest):} Launch providers and regulatory agencies requiring compliance and early coordination.
+    
+    \item \textbf{Monitor (Low Power, Low Interest):} General public as indirect beneficiaries; downstream public alerts remain the responsibility of national authorities.
+\end{itemize}

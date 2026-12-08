@@ -1,0 +1,1178 @@
+\documentclass[11pt,a4paper]{article}
+
+% =============================================================================
+% 1. PACKAGES
+% =============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, top=3.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=42pt, headsep=1.0cm]{geometry}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../main/}{../main/Figures/}{main/}{main/Figures/}}
+
+% =============================================================================
+% 2. DOCUMENT METADATA
+% =============================================================================
+\newcommand{\Organization}{HSB}
+\newcommand{\ProjectName}{EWAS}
+\newcommand{\DocTitle}{Project Management}
+\newcommand{\DocNumber}{EWAS-HSB-MGMT-PM-01}
+\newcommand{\DocIssue}{0.2}
+\newcommand{\DocDate}{06.12.2026}
+\newcommand{\CINumber}{N/A}
+
+% =============================================================================
+% 3. TEMPLATE STYLING
+% =============================================================================
+\definecolor{TitleBlue}{HTML}{1F497D}
+\definecolor{HeadingBlue}{HTML}{365F91}
+\definecolor{SubHeadingBlue}{HTML}{4F81BD}
+\definecolor{TableHeaderBlue}{HTML}{4F81BD}
+\definecolor{TableRowLightBlue}{HTML}{DBE5F1}
+\definecolor{TableBorderBlue}{HTML}{95B3D7}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+    {-3.0ex \@plus -1ex \@minus -.2ex}%
+    {1.5ex \@plus .2ex}%
+    {\normalfont\Large\bfseries\sffamily\color{HeadingBlue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+    {-2.5ex \@plus -1ex \@minus -.2ex}%
+    {1.0ex \@plus .2ex}%
+    {\normalfont\large\bfseries\sffamily\color{SubHeadingBlue}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+    {-2.0ex \@plus -1ex \@minus -.2ex}%
+    {0.8ex \@plus .2ex}%
+    {\normalfont\normalsize\bfseries\sffamily\color{SubHeadingBlue}}}
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand\tableofcontents{%
+    {\centering\normalfont\Large\bfseries\sffamily\color{HeadingBlue}\contentsname\par}%
+    \vspace{0.8em}%
+    \@starttoc{toc}%
+}
+\renewcommand\listoftables{%
+    {\centering\normalfont\Large\bfseries\sffamily\color{HeadingBlue}\listtablename\par}%
+    \vspace{0.8em}%
+    \@starttoc{lot}%
+}
+\renewcommand\listoffigures{%
+    {\centering\normalfont\Large\bfseries\sffamily\color{HeadingBlue}\listfigurename\par}%
+    \vspace{0.8em}%
+    \@starttoc{lof}%
+}
+\makeatother
+
+\newcommand{\thead}[1]{\textcolor{white}{\textbf{\textsf{#1}}}}
+\providecommand{\abbr}[1]{#1}
+\providecommand{\abbrtext}[2]{#2}
+
+% =============================================================================
+% 4. HEADERS AND FOOTERS
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.05cm]{hsb_logo.png}}}
+\fancyhead[C]{{\small\textbf{Early Warning Alarm System (\abbr{EWAS})}}}
+\fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1.2cm]{pg_logo.jpg}}}
+\fancyfoot[R]{\thepage}
+
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.05cm]{hsb_logo.png}}}
+    \fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1.2cm]{pg_logo.jpg}}}
+}
+
+\begin{document}
+
+% PAGE 1: TITLE AND DOCUMENT INFORMATION
+\thispagestyle{firstpage}
+\phantomsection
+\addcontentsline{toc}{section}{Document Information}
+
+\begin{center}
+    {\large \ProjectName}
+\end{center}
+
+\vspace*{5.5cm}
+
+\begin{center}
+    {\fontsize{24}{28}\selectfont\sffamily\color{TitleBlue}\DocTitle\par}
+    \vspace{0.35cm}
+    {\color{SubHeadingBlue}\hrule height 0.8pt}
+\end{center}
+
+\vfill
+
+{\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{black}%
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    Document Number & \DocNumber \\ \hline
+    Issue           & \DocIssue  \\ \hline
+    Issue Date      & \DocDate   \\ \hline
+    Configuration Item & \CINumber \\
+\end{tabularx}\par\nointerlineskip
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    Name & Responsibility & Signature/Date \\ \hline
+    Prepared by & & \\ \hline
+    Aleksandra Susmarska & Author & Aleksandra Susmarska 02.12.2026 \\[1.2em] \hline
+    Checked by & & \\ \hline
+    & Reviewer & \\[1.2em] \hline
+    Approved by & & \\ \hline
+    & Approver & \\[1.2em] \hline
+\end{tabularx}}
+
+% PAGE 2: DOCUMENT CHANGE RECORD
+\newpage
+\section{Document Change Record}
+
+{\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{2.0cm}|p{2.5cm}|X|p{4.5cm}|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Issue} & \thead{Date} & \thead{Description} & \thead{Sections Affected} \\ \hline
+    0.1 & 02.12.2026 & Initial issue: PM framework, planning, organization, schedule and cost management. & Cover and DCR; Sections 1-7. \\ \hline
+    0.2 & 06.12.2026 & Added performance management and configuration management processes, standardized the terms and abbreviations presentation, and included integrated baselines, indicators, reporting, corrective action, configuration identification, change control, status accounting and audits. & Cover and DCR; Sections 1.3, 8-9. \\ \hline
+\end{tabularx}}
+
+% PAGE 3: CONTENTS AND LISTS
+\newpage
+\tableofcontents
+
+\vspace{2.5cm}
+\listoftables
+
+\vspace{2.5cm}
+\listoffigures
+
+% SECTION 1: DOCUMENTS, TERMINOLOGY AND ABBREVIATIONS
+\newpage
+\section{1. Documents, Terminology and Abbreviations}
+
+\subsection{1.1. Applicable Documents (AD)}
+{\renewcommand{\arraystretch}{1.2}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{1.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{ID} & \thead{Document} & \thead{Relevance} \\ \hline
+    AD-01 & ECSS-M-ST-10C Rev.1 & Project planning and implementation. \\ \hline
+    AD-02 & ECSS-M-20B & Project organization. \\ \hline
+    AD-03 & ECSS-M-ST-60C & Cost and schedule management. \\ \hline
+    AD-04 & ECSS-M-ST-40C & Configuration and information management. \\ \hline
+\end{tabularx}}
+
+\subsection{1.2. Reference Documents (RD)}
+{\renewcommand{\arraystretch}{1.2}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|p{1.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{ID} & \thead{Document} & \thead{Relevance} \\ \hline
+    RD-01 & EWAS Concept of Operations & Mission objectives and operational concept used in Section 2.1. \\ \hline
+    RD-02 & Space Segment - Design Definition File (EWAS-HSB-SSEG-DDF-03), Issue 1.2 & Spacecraft configuration, quantities and lifecycle assumptions used in Section 7. \\ \hline
+    RD-03 & Space Segment - Design Definition and Justification File (EWAS-HSB-SSEG-DDJF-03), Issue 0.7 & Spacecraft development and AIT model philosophy used in Section 7. \\ \hline
+    RD-04 & Ground Segment - Design Definition File (EWAS-HSB-GSEG-DDF-03), Issue 0.1 (Draft) & Ground Segment architecture and preliminary infrastructure sizing used in Section 7. \\ \hline
+    RD-05 & Ground Segment - Design Justification File (EWAS-HSB-GSEG-DDJF-03), Issue 0.1 (Draft) & Ground Segment technical budgets and verification basis used in Section 7. \\ \hline
+\end{tabularx}}
+
+\subsection{1.3. Terms, Definitions and Abbreviations}
+
+For the purposes of this document, the project definitions and abbreviations
+from the EWAS system baseline and the Ground and Space Segment specifications
+apply. The following terms are used for project performance and configuration
+control:
+
+\textbf{Baseline:} An approved, controlled reference configuration, requirement
+set or project plan against which actual status is measured. \textbf{Change
+Request:} A formally identified proposal to modify an approved product,
+requirement or baseline. \textbf{Configuration Verification:} Confirmation that
+a product matches its approved configuration and that its supporting records are
+complete. \textbf{Earned Value:} A measure of work performed, expressed in the
+budget authorized for that work. \textbf{Performance Measurement Baseline
+(PMB):} The integrated scope, schedule, cost and technical reference used to
+measure project performance.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.04}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\setlength{\LTcapwidth}{\textwidth}%
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{12.2cm}|}
+\caption{Terms, Definitions and Abbreviations}\label{tab:tda}\\
+\hline
+\rowcolor{TableHeaderBlue}
+\thead{Abbreviation} & \thead{Meaning / Definition} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{TableHeaderBlue}
+\thead{Abbreviation} & \thead{Meaning / Definition} \\ \hline
+\endhead
+\rowcolor{white}\multicolumn{2}{r}{\footnotesize\textit{Continued on next page}} \\
+\endfoot
+\endlastfoot
+\textbf{AC} & Actual Cost. \\ \hline
+\textbf{ACWP} & Actual Cost of Work Performed. \\ \hline
+\textbf{BCWP} & Budgeted Cost for Work Performed / Earned Value. \\ \hline
+\textbf{BCWS} & Budgeted Cost for Work Scheduled / Planned Value. \\ \hline
+\textbf{CCB} & Configuration Control Board. \\ \hline
+\textbf{CBS} & Cost Breakdown Structure. \\ \hline
+\textbf{CI} & Configuration Item. \\ \hline
+\textbf{CPI} & Cost Performance Index: Earned Value divided by Actual Cost. \\ \hline
+\textbf{CV} & Cost Variance: Earned Value minus Actual Cost. \\ \hline
+\textbf{DDF} & Design Definition File. \\ \hline
+\textbf{DDJF} & Design Justification File. \\ \hline
+\textbf{ECSS} & European Cooperation for Space Standardization. \\ \hline
+\textbf{ETC} & Estimate to Complete. \\ \hline
+\textbf{EAC} & Estimate at Completion. \\ \hline
+\textbf{EV} & Earned Value / Budgeted Cost for Work Performed. \\ \hline
+\textbf{EVM} & Earned Value Management. \\ \hline
+\textbf{GSEG} & Ground Segment. \\ \hline
+\textbf{OBS} & Organization Breakdown Structure. \\ \hline
+\textbf{PMB} & Performance Measurement Baseline. \\ \hline
+\textbf{PV} & Planned Value / Budgeted Cost for Work Scheduled. \\ \hline
+\textbf{SPI} & Schedule Performance Index: Earned Value divided by Planned Value. \\ \hline
+\textbf{SSEG} & Space Segment. \\ \hline
+\textbf{SV} & Schedule Variance: Earned Value minus Planned Value. \\ \hline
+\textbf{TRS} & Technical Requirements Specification. \\ \hline
+\textbf{VCD} & Verification Control Document. \\ \hline
+\textbf{VP} & Verification Plan. \\ \hline
+\textbf{WBS} & Work Breakdown Structure. \\ \hline
+\textbf{EWAS} & Early Warning Alarm System. \\ \hline
+\end{longtable}}
+
+% SECTION 2: PROJECT PLANNING
+\newpage
+\section{2. Project Planning}
+\subsection{2.1. Project Scope and Objectives}
+The mission objectives defined in the EWAS Concept of Operations (RD-01) are to:
+\begin{itemize}
+    \item Detect ballistic-missile launch events that threaten the Baltic region,
+    including launches originating outside the region, at the earliest feasible
+    stage of flight using infrared observations.
+    \item Track and predict detected missile trajectories and estimate potential
+    impact areas from satellite observations.
+    \item Generate secure warning products for authorized national authorities to
+    support timely alerting of potentially endangered areas.
+    \item Archive event data to support analysis and improve prediction capability.
+\end{itemize}
+The project scope required to achieve these objectives is decomposed into six
+top-level elements: Project Management (123456.01), Ground Systems (123456.02),
+Space Segment (123456.03), Systems Integration and Testing (123456.04), Systems
+Engineering (123456.05), and Safety \& Mission Assurance (123456.06). The Space and
+Ground Segments provide the mission functions; Systems Engineering defines their
+requirements, architecture, and interfaces; Systems Integration and Testing verifies
+system performance; Safety \& Mission Assurance provides safety, reliability, and
+quality evidence; and Project Management coordinates planning and control across
+the project.
+
+\subsection{2.2. Planning Basis and Assumptions}
+The product structure and coding set out in Section 5 form the scope reference for
+planning and control. Project teams decompose each element into work packages,
+assign accountable owners as listed in the OBS (Section 3.2), and define deliverables,
+schedule activities and dependencies, resource and cost estimates, risks, and
+verification or acceptance criteria.
+Cross-element interfaces are managed through the System Architecture Description
+and Interface Control Documents. Schedule, cost, performance, risk, and configuration
+baselines are integrated with the project scope and maintained under approved change
+control.
+
+\subsection{2.3. Project Phases and Reviews}
+Key project milestones and deliverable dates are summarized in
+Table~\ref{tab:project-planning-milestones}.
+The Integrated Master Schedule links each milestone to work packages, activities,
+dependencies, responsible leads, and review criteria. Reviews assess product maturity
+against requirements and traceability, architecture and interface documents, risk
+products, verification and validation evidence, integration and test results, the
+system certification data package, and safety, reliability, and quality records.
+Verification Plan updates are aligned with the Ground and Space Segment system-level
+and subsystem deliverables.
+
+\begin{table}[H]
+\centering
+\caption{Key Project Milestones and Deliverable Dates}
+\label{tab:project-planning-milestones}
+{\renewcommand{\arraystretch}{1.15}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\begin{tabularx}{\textwidth}{|p{1.5cm}|X|p{2.8cm}|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{ID} & \thead{Milestone / Deliverable} & \thead{Planned Date} \\ \hline
+    MS-01 & Verification Plan submission. & 11.11.2026 \\ \hline
+    MS-02 & GSEG and SSEG main-system documentation: TRS, DDF, and DDJF. & 25.11.2026 \\ \hline
+    MS-03 & Project Management deliverables. & 09.12.2026 \\ \hline
+    MS-04 & Systems Engineering deliverables. & 09.12.2026 \\ \hline
+    MS-05 & Customer progress review. & 09.12.2026 \\ \hline
+    MS-06 & Verification Plan aligned with GSEG and SSEG system-level deliverables. & 16.12.2026 \\ \hline
+    MS-07 & GSEG and SSEG subsystem documentation: TRS, DDF, and DDJF. & 13.01.2027 \\ \hline
+    MS-08 & Verification Plan aligned with GSEG and SSEG subsystem deliverables. & 20.01.2027 \\ \hline
+    MS-09 & Overall project completion. & 27.01.2027 \\ \hline
+\end{tabularx}}
+\end{table}
+
+\subsection{2.4. Project Plans and Deliverables}
+Project outputs are organized into six coordinated product groups:
+\begin{itemize}
+    \item \textbf{Project Management (123456.01):} Project Management Plan, scope and
+    objectives document, schedule and milestone plan, risk management plan, WBS
+    diagram, WBS dictionary and coding structure, and stakeholder, cost, configuration,
+    performance, and schedule control products.
+    \item \textbf{Ground Systems (123456.02):} data archiving, command and control,
+    mission control, data processing, ground station network, and early warning products.
+    \item \textbf{Space Segment (123456.03):} LEO and GEO satellites, their onboard
+    subsystems, and constellation configurations.
+    \item \textbf{Systems Integration and Testing (123456.04):} integrated
+    configurations, test articles and infrastructure, verification and validation
+    products, test results, and the system certification data package.
+    \item \textbf{Systems Engineering (123456.05):} Concept of Operations, interface
+    control documents, risk products, verification and validation plan, requirements
+    baseline, and functional and system architecture products.
+    \item \textbf{Safety \& Mission Assurance (123456.06):} safety, reliability,
+    mission assurance, and quality products and compliance evidence.
+\end{itemize}
+Project Management products coordinate and control delivery across the technical
+elements. The OBS and responsibility assignments will allocate accountable
+owners, while the Integrated Master Schedule, cost baseline, risk controls,
+configuration records, and verification evidence will support coordination and
+performance monitoring. Related PM controls are organized under organization
+(Section 3), stakeholder management (Section 4), schedule management (Section 6),
+cost management (Section 7), performance management
+(Section 8), and configuration management (Section 9). Detailed product definitions
+are provided in Section 5.
+
+% SECTION 3: ORGANIZATION BREAKDOWN STRUCTURE
+\newpage
+\section{3. Organization Breakdown Structure (OBS)}
+\subsection{3.1. Project Organization}
+The project is organized as a cross-functional team aligned with the WBS.
+Sergiusz Pyskowacki coordinates work and interfaces across the work packages;
+delivery accountability remains with the assigned work-package leads.
+
+\subsection{3.2. OBS}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    coordinator/.style={
+        draw=HeadingBlue, fill=HeadingBlue, text=white, rounded corners=3pt,
+        text width=6.6cm, minimum height=1.2cm, align=center, inner sep=6pt,
+        font=\small
+    },
+    workpackage/.style={
+        draw=TableBorderBlue, fill=white, rounded corners=3pt,
+        text width=6.5cm, minimum height=2.55cm, align=center, inner sep=5pt,
+        font=\small
+    },
+    coordinationlink/.style={draw=SubHeadingBlue, densely dashed, line width=0.8pt}
+]
+    \node[coordinator] (coord) at (0,7.3)
+        {\textbf{Project Coordinator}\\Sergiusz Pyskowacki\\Cross-WBS coordination};
+
+    \node[workpackage] (pm) at (-4.35,4.2)
+        {\textbf{Project Management (123456.01)}\\PM documents: Aleksandra Susmarska};
+    \node[workpackage] (gseg) at (4.35,4.2)
+        {\textbf{Ground Systems (123456.02)}\\Main system: Grzegorz Macioch\\
+        Data Archiving and other smaller GSEG subsystems: Maciej Raciniewski\\
+        Data Processing System: Aleksandra Susmarska};
+
+    \node[workpackage] (sseg) at (-4.35,0.7)
+        {\textbf{Space Segment (123456.03)}\\LEO: Jan Krajewski; GEO: Krzysztof Pankiewicz\\
+        Subsystem support: Julia Hoduń};
+    \node[workpackage] (sit) at (4.35,0.7)
+        {\textbf{Systems Integration and Testing (123456.04)}\\Sergiusz Pyskowacki};
+
+    \node[workpackage] (se) at (-4.35,-2.8)
+        {\textbf{Systems Engineering (123456.05)}\\Other SE deliverables: Michał Sugalski\\
+        Verification Plan: Sergiusz Pyskowacki};
+    \node[workpackage] (sma) at (4.35,-2.8)
+        {\textbf{Safety and Mission}\\\textbf{Assurance (123456.06)}\\Julia Hoduń};
+
+    \draw[coordinationlink] (coord.south) -- (0,-2.8);
+    \draw[coordinationlink] (0,4.2) -- (pm.east);
+    \draw[coordinationlink] (0,4.2) -- (gseg.west);
+    \draw[coordinationlink] (0,0.7) -- (sseg.east);
+    \draw[coordinationlink] (0,0.7) -- (sit.west);
+    \draw[coordinationlink] (0,-2.8) -- (se.east);
+    \draw[coordinationlink] (0,-2.8) -- (sma.west);
+\end{tikzpicture}
+\caption[EWAS Organization Breakdown Structure]{EWAS organization and WBS coordination links. Dashed lines indicate coordination interfaces; work-package assignments are listed in Table~\ref{tab:obs-wbs-responsibilities}.}
+\label{fig:ewas-obs}
+\end{figure}
+
+\newpage
+\subsection{3.3. Roles and Responsibilities}
+Table~\ref{tab:obs-wbs-responsibilities} assigns a lead to each listed WBS element.
+The Julia Hoduń entries for the Space Segment identify subsystem support; delivery
+accountability remains with the LEO and GEO leads.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{7.1cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+\caption{Work-Package Lead Assignments}
+\label{tab:obs-wbs-responsibilities}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID / Reference} & \thead{Work Package / Function} & \thead{Lead / Support} \\ \hline
+\endfirsthead
+    \multicolumn{3}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID / Reference} & \thead{Work Package / Function} & \thead{Lead / Support} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    123456.01 & Project Management documents & Aleksandra Susmarska \\ \hline
+    123456.02 & Ground Systems, system-level deliverables & Grzegorz Macioch \\ \hline
+    123456.02.01 & Data Archiving System & Maciej Raciniewski \\ \hline
+    \shortstack[l]{123456.02.02\\123456.02.03\\123456.02.05\\123456.02.06} & Other GSEG subsystem elements: Command \& Control, Mission Control Center, Ground Station Network, and Early Warning System & Maciej Raciniewski \\ \hline
+    123456.02.04 & Data Processing System & Aleksandra Susmarska \\ \hline
+    123456.03.01 & Satellite LEO & Jan Krajewski; Julia Hoduń (subsystem support) \\ \hline
+    123456.03.02 & Satellite GEO & Krzysztof Pankiewicz; Julia Hoduń (subsystem support) \\ \hline
+    123456.04 & Systems Integration and Testing & Sergiusz Pyskowacki \\ \hline
+    123456.05 & Systems Engineering deliverables other than the Verification Plan & Michał Sugalski \\ \hline
+    123456.05.04 & Verification and Validation Plan & Sergiusz Pyskowacki \\ \hline
+    123456.06 & Safety and Mission Assurance & Julia Hoduń \\ \hline
+\end{longtable}
+\endgroup
+
+\subsection{3.4. Interfaces and Reporting}
+Affected work-package leads manage technical interfaces directly.
+Sergiusz Pyskowacki coordinates cross-package dependencies and interface issues.
+The customer progress review in Section 2.3 provides the project-level customer
+interface.
+
+% SECTION 4: STAKEHOLDER MANAGEMENT
+\newpage
+\section{4. Stakeholder Management}
+\begingroup
+\setlength{\tabcolsep}{2.5pt}
+\input{stakeholder_analysis.tex}
+\endgroup
+
+% SECTION 5: WORK BREAKDOWN STRUCTURE
+\newpage
+\section{5. Work Breakdown Structure (WBS)}
+\begingroup
+\setlength{\emergencystretch}{1em}
+\input{wbs.tex}
+\endgroup
+
+% SECTION 6: SCHEDULE MANAGEMENT
+\newpage
+\section{6. Schedule Management}
+\subsection{6.1. Schedule Development}
+Schedule management follows ECSS-M-ST-10C Rev.1, clause 5.3(7), and ECSS-M-ST-60C,
+clauses 8.1--8.3 and Annexes B and C. The schedule is derived from the WBS and is
+maintained at milestone and major-deliverable level, with activity detail sufficient
+to establish logical sequence, duration, resource availability and completion dates.
+The milestone dates in Section 2.3 are schedule constraints. Work-package leads
+identify the activities and resources required for their deliverables and provide
+duration estimates and predecessor relationships. The project calendar records the
+working days and non-working periods agreed for schedule calculations. The schedule
+identifies critical-path activities and available float against the agreed milestones.
+
+\subsection{6.2. Integrated Schedule and Dependencies}
+The Integrated Master Schedule shall link WBS work packages and deliverables to their
+responsible leads, planned start and finish dates, durations, dependencies, review
+points and key milestones. Dependency logic is represented using the Precedence
+Diagram Method. Dependencies among segment-level and subsystem documentation,
+Verification Plan updates, reviews and final project completion shall be represented
+as linked schedule paths.
+The baseline schedule preserves approved dates and logic; the working schedule
+records actual progress and the most probable forecast for unfinished activities.
+Both are maintained as controlled project records with approved revisions and their
+rationale recorded.
+
+\subsection{6.3. Milestones and Reviews}
+The key milestones and planned completion dates are listed in Section 2.3. Work-package
+leads report readiness against the defined deliverables before each milestone.
+Project reviews are arranged by agreement when required; their dates, purpose and
+required inputs are recorded in the schedule once agreed. Customer schedule status
+is presented at agreed progress reviews.
+
+\subsection{6.4. Schedule Monitoring and Control}
+Work-package leads provide schedule status to Sergiusz Pyskowacki each week. Status
+includes activities started and completed with actual dates, forecast completion
+dates, milestone status, and any change to activity logic, constraints or dependencies.
+Sergiusz coordinates the cross-package review, assesses effects on the critical path,
+milestone trends and deliverable status, and identifies corrective actions. Significant
+threats to agreed schedule objectives or substantial schedule changes are raised without
+waiting for the next weekly update or review. Reports state the assumptions, effects
+and causes of deviations and the proposed recovery actions. The working schedule is
+provided to the customer for review and comment at agreed progress reviews.
+
+The project team approves the baseline and proposed changes by agreement. If a
+change is disputed, Sergiusz resolves the issue before a decision is recorded.
+The baseline is submitted to the customer for approval, and changes are incorporated
+only after the required approvals. Aleksandra Susmarska records approved schedule
+changes in the Project Management document set. Actual progress and forecasts are
+recorded in the working schedule. Significant schedule changes are communicated
+to the customer promptly, independently of the review cycle.
+
+% SECTION 7: COST MANAGEMENT
+\newpage
+\section{7. Cost Management}
+\subsection{7.1. Cost Estimating Basis}
+Cost management is based on ECSS-M-ST-60C, particularly its provisions for the
+Cost Breakdown Structure (CBS), cost estimating and cost control. Contractual
+supplier/customer arrangements in the standard apply where established for the
+project.
+
+The estimate covers the EWAS mission lifecycle: system engineering and development,
+ground and space segment implementation, integration and verification, launch and
+commissioning, operations and maintenance, and end-of-life disposal. Estimates are
+structured against the WBS and time-phased against the Integrated Master Schedule.
+Each work-package estimate records its scope, quantity or resource basis, method,
+source and date, currency and price base, assumptions, exclusions, and uncertainty.
+Recurring and non-recurring costs, direct and indirect costs, and cost-risk provisions
+are distinguished to prevent omissions and double counting.
+
+The estimating method is selected to suit the maturity and evidence available.
+Bottom-up estimates use defined resources, effort, duration and applicable rates.
+Analogy or parametric methods may be used for system-level estimates when supported
+by traceable reference data; supplier quotations are used for procured items when
+available. Assumptions and the rationale for each method are retained with the
+estimate.
+
+The Space Segment design identifies 72 SATL spacecraft and 6 SATG spacecraft, an
+eight-lot production approach for SATL, distinct design lifetimes, and separate
+engineering, qualification and recurring flight-model activities (RD-02 and RD-03).
+These define cost-driving quantities and development activities, not monetary values.
+The Ground Segment design describes one site with two co-located GIS domains; its
+capacity and infrastructure values are preliminary design inputs, not priced or
+approved quantities (RD-04 and RD-05). The stated availability value is a design
+target, not demonstrated performance. Technical mass, power, storage and availability
+budgets inform the estimate basis but are not financial estimates.
+
+\subsection{7.2. Cost Breakdown}
+The CBS provides a common cost-coding framework. Estimates are prepared at work
+package level and classified, as a minimum, into labour, non-labour, and subcontract
+or other procured services. Non-labour categories may be further divided into
+hardware and materials, software, facilities, test and launch services, operations,
+and logistics. Direct and indirect costs are identified consistently for each
+applicable work package.
+Table~\ref{tab:cost-breakdown} maps the principal cost drivers to the WBS. It is an
+unpriced planning breakdown, not a financial estimate.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\renewcommand{\arraystretch}{1.1}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{9.9cm}|}
+\caption{Unpriced Cost Breakdown by Major WBS Element}
+\label{tab:cost-breakdown}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID} & \thead{Project Element} & \thead{Principal Cost Drivers to be Estimated} \\ \hline
+\endfirsthead
+    \multicolumn{3}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS ID} & \thead{Project Element} & \thead{Principal Cost Drivers to be Estimated} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    \texttt{123456.01} & \textbf{Project Management} &
+    Project planning and control, management effort, reporting, reviews, and
+    project-level coordination and administration. \\ \hline
+    \texttt{123456.02} & \textbf{Ground Systems} &
+    Ground Station Network, Command and Control, Mission Control Centre, Data
+    Processing System, Early Warning System, Data Archiving System and Ground
+    Infrastructure System; associated software, communications, computing, storage,
+    site utilities, operations and maintenance. \\ \hline
+    \texttt{123456.03} & \textbf{Space Segment} &
+    Development and production of the SATL and SATG fleets; spacecraft subsystems,
+    payloads, procurement, recurring production, spares, launch services, commissioning,
+    in-orbit support and end-of-life disposal. \\ \hline
+    \texttt{123456.04} & \textbf{Systems Integration and Testing} &
+    Engineering and Structural-Thermal Models, Qualification/Proto-Flight Models,
+    flight-model acceptance, integration facilities, environmental and functional
+    testing, calibration and certification evidence. \\ \hline
+    \texttt{123456.05} & \textbf{Systems Engineering} &
+    Requirements, architecture, interfaces, analyses, verification planning, risk
+    management and engineering data needed to define and control the system. \\ \hline
+    \texttt{123456.06} & \textbf{Safety and Mission Assurance} &
+    Safety, reliability, mission assurance, quality assurance, independent reviews
+    and compliance evidence across the mission lifecycle. \\ \hline
+\end{longtable}
+\endgroup
+
+Launch and early-orbit services, routine mission operations, and end-of-life services
+are assumed to be procured from external providers. Their costs are allocated to the
+relevant existing WBS elements, including Space Segment (123456.03), Ground Systems
+(123456.02), and Systems Integration and Testing (123456.04), as applicable, and
+classified as subcontract or other procured services in the CBS. No additional WBS
+elements are required for this cost treatment.
+
+\subsection{7.3. Cost Baseline}
+The Project Cost Baseline is the approved, time-phased allocation of estimated costs
+by WBS work package and CBS category. It is established from the validated cost
+estimate and aligned with the approved schedule. The baseline identifies its
+currency, price base date, escalation and exchange-rate assumptions where applicable,
+and any separately controlled cost-risk allowance. The basis and approval status of
+each input are retained with the baseline.
+
+This Project Management Plan defines the estimating method and an unpriced CBS; it
+does not establish a monetary estimate or cost baseline. The referenced segment
+documents contain technical design quantities and preliminary sizing, but no labour
+rates, supplier quotations or monetary cost data. A priced baseline requires validated
+work-package effort and rates, procurement and service prices, and approved lifecycle
+scope. Accordingly, the Preliminary Project Cost Estimate and Project Cost Baseline
+listed under WBS 123456.01.03 remain separate deliverables to be completed after
+their inputs and lifecycle scope are validated. Unpriced or preliminary inputs are not
+represented as approved budget.
+
+Work-package leads provide estimate inputs for their scope. Sergiusz Pyskowacki
+coordinates consolidation across the WBS. The project team reviews and agrees the
+baseline; customer approval is obtained where required by the applicable agreement.
+Only approved values form the baseline. The original approved baseline is retained,
+and the controlled baseline is updated only to incorporate approved changes.
+
+\subsection{7.4. Cost Monitoring and Control}
+Once a priced baseline is approved, work-package leads report actual and committed
+costs, estimate to complete, forecast completion cost, and material changes to cost
+assumptions at monthly reporting cut-offs and formal milestone reviews. Cost status
+is compared with the applicable baseline; variances, causes, schedule and technical
+effects, and proposed corrective actions are recorded. The estimate at completion
+is maintained as actual costs to date plus the estimate to complete remaining work.
+
+The cost estimate is reviewed at formal project reviews and when a material change
+affects scope, design, schedule, procurement, or identified cost risk. The project
+team assesses proposed changes before approval; changes to the baseline are made
+only after the required approvals and are recorded with their rationale. Sergiusz
+Pyskowacki coordinates cross-work-package status and escalation, and Aleksandra
+Susmarska records approved baseline changes in the Project Management document set.
+Cost status is provided to the customer at agreed progress reviews.
+
+% SECTION 8: PERFORMANCE MANAGEMENT
+\newpage
+\section{8. Performance Management}
+\subsection{8.1. Performance Measurement Baseline}
+\subsubsection{8.1.1. Purpose and Scope}
+Performance management integrates scope, schedule, cost and technical achievement
+to determine whether EWAS is delivering against approved baselines. It applies to
+the six WBS elements in Section~2.4 and shall provide traceable status for project
+management, the Ground Segment and the Space Segment.
+
+The process is based on ECSS-M-ST-10C Rev.1, clause 5.3(7), and
+ECSS-M-ST-60C for progress, cost and schedule control. It shall also use the
+approved requirement and verification baselines in the EWAS system, GSEG and SSEG
+documents. Actual project performance is not represented until measured actual
+data and an approved basis of estimate are available.
+
+\subsubsection{8.1.2. Performance Measurement Baseline Structure}
+The Performance Measurement Baseline (\abbr{PMB}) shall integrate four mutually
+controlled components:
+\begin{itemize}
+    \item the approved scope baseline and WBS 123456 work breakdown;
+    \item the approved, resource-loaded Integrated Master Schedule;
+    \item the approved time-phased Project Cost Baseline and its CBS mapping;
+    \item the controlled technical requirements, budgets and verification milestones
+    in the GSEG and SSEG baselines.
+\end{itemize}
+
+At the current document issue, no monetary cost baseline or earned-value actuals
+exist. The schedule and technical baselines listed in Sections 2.3, 6 and 7 are
+therefore planning and status inputs, not evidence of earned progress. No
+Performance Measurement Baseline is considered approved until the work-package
+scope, schedule logic and dates, cost estimate, CBS, work-package owners and
+technical acceptance criteria have been reviewed and authorized by the project
+team and customer, where required.
+
+Table~\ref{tab:pmb-control-record} defines the control products and their baseline
+authority. Controlled PMB changes follow the same change approval route as the
+corresponding schedule, cost or configuration baseline; cumulative re-planning
+shall not erase historical variance.
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.5cm}|}
+\caption{Performance Measurement Baseline Control Record}
+\label{tab:pmb-control-record}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{PMB Component} & \thead{Approved Baseline Content} & \thead{Status Source} & \thead{Control and Approval} \\ \hline
+\endfirsthead
+    \multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{PMB Component} & \thead{Approved Baseline Content} & \thead{Status Source} & \thead{Control and Approval} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    Scope & WBS deliverables, work-package acceptance criteria and approved
+    requirements baseline & Work-package records and controlled requirement
+    traceability & Project team and customer approval; Section~9 change control
+    \\ \hline
+    Schedule & Approved baseline dates, logic, duration and milestone criteria &
+    Integrated Master Schedule, actual start/finish and forecast completion &
+    Schedule change approval and rationale retained with the baseline \\ \hline
+    Cost & Approved time-phased budget by WBS and CBS, including separately
+    identified cost-risk provision & Actual and committed cost, estimate to
+    complete & Cost change approval; no monetary baseline is currently established
+    \\ \hline
+    Technical & GSEG/SSEG/Verification requirements, budgets, margins and
+    verification evidence & VCD, verification reports, technical budget status
+    and configuration records & Requirements and baseline changes controlled
+    through the applicable CCB process \\ \hline
+\end{longtable}
+\endgroup
+
+\subsection{8.2. Performance Indicators}
+\subsubsection{8.2.1. Earned Value Measures}
+Each work package shall be planned to an approved measure of complete. Work-package
+leads shall select, before work starts, a method proportionate to the product:
+\begin{itemize}
+    \item \emph{0/100}: for short work packages, value is earned only when the
+    acceptance output is complete and accepted;
+    \item \emph{milestone} or apportioned method: for deliverables having
+    measurable, controlled intermediate outputs;
+    \item \emph{weighted units}: for repeatable, countable work, using the same
+    authorized quantity basis in the schedule and cost baseline.
+\end{itemize}
+Progress shall not be claimed by elapsed time alone, and no percentage complete
+shall be estimated without documentary evidence.
+
+At each reporting cut-off, the project coordinator shall use:
+\[
+PV=BCWS,\qquad EV=BCWP,\qquad AC=ACWP
+\]
+\[
+SV=EV-PV,\qquad CV=EV-AC,\qquad SPI=\frac{EV}{PV},\qquad CPI=\frac{EV}{AC}
+\]
+A positive schedule or cost variance is favourable; a negative variance is
+unfavourable. SPI and CPI greater than 1.0 indicate favourable efficiency, values
+equal to 1.0 indicate the baseline value is being maintained, and values below
+1.0 indicate inefficient performance. Interpretation shall include absolute
+amount, remaining work, schedule float and technical content; ratios alone shall
+not be used to forecast completion.
+
+No performance index or forecast shall be presented as final without a controlled
+budget, actual cost or approved estimate-to-complete. For the present issue,
+PV/EV/AC records are to be established during execution and no numerical EVM
+status is claimed.
+
+\subsubsection{8.2.2. Schedule and Cost Indicators}
+Minimum schedule indicators shall include milestone forecast date, milestone
+slippage, critical-path float, completed versus planned work-package deliverables,
+and the number and maturity of open schedule changes or dependencies.
+Minimum cost indicators shall include actual and committed cost, cost variance,
+cost performance index, estimate to complete, estimate at completion and material
+changes to estimating assumptions. The cost section does not establish a monetary
+budget and this paragraph does not imply one.
+
+\subsubsection{8.2.3. Technical Performance Indicators}
+Technical indicators shall be derived from the controlled requirements and budgets
+in the GSEG and SSEG documents, then linked to the Verification Control Document
+and work-package evidence. Table~\ref{tab:technical-performance-indicators} provides
+the current project-level set. Values marked \emph{approved baseline} come from the
+current system/GSEG/SSEG baselines; values marked \emph{to be demonstrated} depend
+on verification and shall remain open until accepted evidence is issued.
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+\caption{Project Technical Performance Indicators}
+\label{tab:technical-performance-indicators}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Indicator} & \thead{Approved Baseline / Objective} & \thead{Owner / Evidence} & \thead{Reporting and Acceptance Basis} \\ \hline
+\endfirsthead
+    \multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{Indicator} & \thead{Approved Baseline / Objective} & \thead{Owner / Evidence} & \thead{Reporting and Acceptance Basis} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    End-to-end warning latency & Preliminary warning product at the authorized
+    national-authority interface within $60$~seconds & Space and Ground Segment
+    leads; VCD and end-to-end verification evidence & Report measured elapsed
+    time and margin against the approved event scenario; \emph{to be demonstrated}
+    \\ \hline
+    Launch detection probability & $P_d > 95\%$ for threats within mission scope &
+    SSEG payload/OBDH teams; simulation and test evidence & Report detection
+    probability with input population and confidence basis; \emph{to be demonstrated}
+    \\ \hline
+    System and segment availability & EWAS overall $>99.9\%$; GSEG critical
+    simultaneous readiness $\ge99.99\%$ & GSEG and SSEG leads; RAMS and
+    availability evidence & Report availability model assumptions, measurement
+    period and observed failures; do not infer from short tests alone
+    \\ \hline
+    False-alarm performance & Suppress non-threat sources while retaining
+    $P_d >95\%$ & SSEG payload/OBDH; VP/VCD and clutter test evidence &
+    Report test population and false-alarm result against the controlled
+    SSEG/GSEG verification criterion; \emph{to be demonstrated} \\ \hline
+    Verification maturity &  Requirements selected for the model and review
+    stage have agreed method and evidence status & Verification lead;
+    VCD/ARPT/TRPT status & Report requirement counts by unverified, analysis,
+    test, review or inspection complete; open waivers and deviations
+    \\ \hline
+    Technical budget margin & Positive margin for applicable mass, power,
+    structural, optical/radio link and latency allocations & Segment leads;
+    DDF/DDJF budgets and review records & Report current-best-estimate,
+    allocation, remaining margin and deviation; no deviation shall be
+    reported as closed until approved \\ \hline
+    Schedule deliverable readiness & Controlled deliverables complete and
+    accepted at the dates in Section~2.3 & Work-package leads; change and
+    review records & Report accepted, in work, at risk or missed, with recovery
+    action and effects \\ \hline
+\end{longtable}
+\endgroup
+
+Technical thresholds shall not be changed merely to improve a dashboard. A
+requirement or technical-budget change requires impact assessment and approved
+change control. GSEG and SSEG acceptance criteria in the controlled documents
+take precedence over any planning summary in this chapter.
+
+\subsection{8.3. Reporting and Corrective Action}
+\subsubsection{8.3.1. Reporting Cycle and Data Cut-Off}
+Work-package leads shall provide schedule status each week, cost inputs at the
+monthly reporting cut-off once a priced cost baseline exists, and technical status
+at formal reviews or when an acceptance criterion is updated.
+
+The project coordinator consolidates schedule and cross-work-package effects,
+reviews the PMB data against the WBS and identifies trends. Aleksandra
+Susmarska maintains the controlled Project Management document set. Technical
+owners maintain the evidence and traceability in their segment or subsystem
+deliverables. The customer receives the approved status and forecasts at agreed
+progress reviews.
+
+Every report shall state the reporting date and data cut-off, PMB and baseline
+issue, actual status, forecast, variance, cause, technical and schedule effect,
+and proposed corrective action. Where data are incomplete or assumptions are
+used, the report shall identify them and shall not present the result as verified
+performance.
+
+\subsubsection{8.3.2. Variance and Trend Review}
+The team shall review:
+\begin{itemize}
+    \item schedule variance and forecast for milestone-critical work;
+    \item cost and schedule performance trends when an approved cost baseline
+    exists;
+    \item technical margin erosion or negative trends in requirement verification;
+    \item cross-package interface, verification, procurement or resource dependencies;
+    \item emerging risks that have changed a baseline or forecast.
+\end{itemize}
+The project team shall approve numeric SPI, CPI or technical trend thresholds
+before baselining execution. Until then, any negative variance, missed milestone,
+negative technical margin or failed acceptance criterion shall be escalated for
+impact assessment rather than assigned an invented threshold in this chapter.
+Forecasts shall state the work remaining and underlying assumptions.
+
+\subsubsection{8.3.3. Corrective Action}
+Corrective action shall be initiated for an adverse trend or acceptance failure.
+The owner shall document the root or most probable cause, affected work packages,
+technical and cost/schedule impact, recovery options, implementation date and
+expected result. The project coordinator shall assess cross-package dependencies
+and ensure that the action does not move the problem between schedule, cost,
+technical performance or configuration control.
+
+Actions may include replanning remaining work within unchanged scope, accelerating
+or re-sequencing activities, correcting evidence or test conditions, revising
+resources, or assessing an authorized change to scope, requirement or baseline.
+A change to a requirement, budget or configuration baseline requires the applicable
+review and approval process and shall not be implemented by informal action.
+Recovery progress shall remain open until acceptance criteria are met or the
+change is formally approved and recorded.
+
+% SECTION 9: CONFIGURATION MANAGEMENT
+\newpage
+\section{9. Configuration Management}
+\subsection{9.1. Configuration Identification}
+\subsubsection{9.1.1. Purpose and Scope}
+Configuration management shall provide and maintain an identified, approved and
+traceable description of the EWAS products and project records throughout their
+life cycle. It is based on ECSS-M-ST-40C and shall coordinate with ECSS-M-ST-10C
+Rev.1 project planning, ECSS-M-ST-60C schedule and cost control, the WBS and
+Section~9 of this Project Management Plan.
+
+The process shall control the approved characteristics and status of requirements,
+design data, interfaces, software, hardware, models, test products, verification
+evidence and project deliverables. It applies to the project management,
+Ground Segment, Space Segment, integration and test, systems engineering, and
+safety and mission assurance WBS elements. Configuration control shall not
+be used to bypass technical change assessment or the VCD.
+
+\subsubsection{9.1.2. Configuration Item Register}
+The project shall maintain a Configuration Item (\abbr{CI}) Register as the
+authoritative index of controlled products. Each entry shall identify the CI name
+and identifier, parent WBS element, owner, document or product type, current issue
+or release, physical or logical identity, applicable baseline, status, location,
+and authorized approver. The register shall distinguish an internal working
+product from a formally released or accepted configuration.
+
+Table~\ref{tab:configuration-items} identifies the principal EWAS CI classes.
+Subsystem and lower-level component CIs may be added when their specifications,
+design descriptions or acceptance evidence establish a separately controlled
+configuration. Commercial supplier documentation shall be referenced but shall
+not replace the controlled EWAS requirement, interface or acceptance record.
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\arrayrulecolor{TableBorderBlue}
+\rowcolors{2}{white}{TableRowLightBlue}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.5cm}|}
+\caption{Principal EWAS Configuration Item Classes}
+\label{tab:configuration-items}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS / Domain} & \thead{CI Classes} & \thead{Examples} & \thead{Minimum Configuration Record} \\ \hline
+\endfirsthead
+    \multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+    \hline
+    \rowcolor{TableHeaderBlue}
+    \thead{WBS / Domain} & \thead{CI Classes} & \thead{Examples} & \thead{Minimum Configuration Record} \\ \hline
+\endhead
+    \hline
+\endfoot
+\endlastfoot
+    123456.01 & Project management CIs & Project Management Plan, WBS, OBS,
+    schedule, cost and performance baselines & Identifier, issue/revision,
+    approval status, owner and change history \\ \hline
+    123456.02 & Ground Segment CIs & GSEG TRS, DDF, DDJF, subsystem
+    specifications and subsystem DDF/DDJF & Requirements, interfaces,
+    design allocation, budgets and verification status \\ \hline
+    123456.03 & Space Segment CIs & SSEG TRS/DDF/DDJF, SATL/SATG
+    specifications and flight-software or hardware items & Requirements,
+    orbital and physical configuration, budgets and verification evidence
+    \\ \hline
+    123456.04 & Integration and test CIs & Verification Plan, VCD, models,
+    test articles, test procedures, results and certification data &
+    As-built/as-tested identity, software and tool versions, test
+    configuration and accepted results \\ \hline
+    123456.05 & Systems engineering CIs & Concept of Operations, system
+    requirements, architectures, ICDs, risk records and requirements
+    baseline & Traceability, interfaces, approved requirement status and
+    change impact \\ \hline
+    123456.06 & Safety and mission assurance CIs & Safety, RAMS, quality,
+    nonconformance and compliance evidence & Applicable requirement,
+    analysis/test basis, status and approval \\ \hline
+\end{longtable}
+\endgroup
+
+Document identifiers and issue status shall follow the controlled document
+numbering used by each EWAS deliverable. A superseded issue shall remain
+readily identifiable and shall not be deleted or silently amended. Baselines
+shall identify the complete issue set applicable to that stage; working drafts
+and source data shall remain separately classified.
+
+\subsection{9.2. Configuration Baselines}
+\subsubsection{9.2.1. Baseline Types}
+The following baseline types shall be established and maintained:
+\begin{itemize}
+    \item \emph{Functional baseline}: approved mission and system requirements,
+    including the EWAS system requirements and the applicable GSEG/SSEG TRS;
+    \item \emph{Allocated baseline}: approved allocation of functions,
+    requirements and interfaces to the Ground Segment, Space Segment,
+    integration and test, and supporting work packages;
+    \item \emph{Product baseline}: released design definition, as-built/as-designed
+    configuration, software and firmware, operational data and acceptance evidence;
+    \item \emph{Project management baseline}: approved WBS, schedule, cost,
+    PMB, document and review records used for project control.
+\end{itemize}
+
+A baseline shall contain an issue list or CI reference list, approval authority,
+effective date, assumptions and known constraints, and the supporting review or
+acceptance record. The project may issue a draft or preliminary baseline for
+development, but it shall remain explicitly identified as unapproved. Draft status
+shall not be inherited by a later approved baseline.
+
+\subsubsection{9.2.2. Baseline Establishment and Release}
+Functional and allocated baselines shall be established at the point that their
+requirements, allocations and interfaces have undergone the applicable technical
+review and approval. Product baselines shall be established after the as-built
+and as-tested configuration and required acceptance evidence are available.
+Project management baselines shall follow the approval provisions in Sections~6,
+7 and 8.
+
+No baseline is complete if a controlled requirement remains unallocated or
+open without an agreed disposition. A baseline may contain accepted open items
+only when the item is explicitly recorded, approved, date-bound and traced to
+the owner and affected verification or acceptance method.
+
+\subsection{9.3. Change Control}
+\subsubsection{9.3.1. Change Initiation and Assessment}
+A change request shall be raised for any proposed or discovered change to an
+approved functional, allocated or product characteristic, including:
+\begin{itemize}
+    \item requirements or allocations;
+    \item system or segment architecture and ICD content;
+    \item orbital, physical, software, firmware or operational configuration;
+    \item schedule, cost or PMB impacts;
+    \item technical budgets or margins;
+    \item test configuration, verification method or acceptance evidence;
+    \item document issue or correction to an established baseline.
+\end{itemize}
+
+The Change Request and impact assessment shall identify the initiating party,
+affected CIs and baselines, scope and technical rationale, requirement and
+interface effects, schedule/cost impact, test or verification impact, risk,
+safety and mission-assurance effect, implementation lead, and transition plan.
+The work-package lead shall assess its own product and Sergiusz Pyskowacki shall
+coordinate cross-WBS impacts. Configuration, verification and technical owners
+shall confirm whether the change requires new or repeated evidence.
+
+\subsubsection{9.3.2. Configuration Control Board and Decision Authority}
+A Configuration Control Board (\abbr{CCB}) shall review change requests and record
+approval, rejection or deferral. The CCB shall include project management,
+systems engineering, the affected segment leads and safety/mission assurance
+representation. Customer or other external authority approval shall be obtained
+where the applicable agreement or baseline authority requires it.
+
+The CCB decision shall record the decision, approving authority, effective issue,
+affected CIs and related change records. The CCB shall not approve a change by
+technical compromise without a controlled impact assessment or without
+confirming which verification evidence shall demonstrate continued compliance.
+Waivers and deviations shall remain separately identified and shall not be
+invisible re-baselines.
+
+\subsubsection{9.3.3. Change Implementation and Closure}
+Approved changes shall be implemented from the approved CI issue and shall be
+placed into a controlled release or as-built/as-tested record. The implementation
+shall update the CI register, applicable requirement traceability, interface
+and technical-budget records, VCD status and affected PMB or schedule/cost
+baseline. The release shall identify the old and new configuration and the
+evidence used for acceptance.
+
+A change remains open until the product or document is released, evidence is
+accepted, and the CI and baseline status are updated. Rejected changes shall be
+retained in the change log with the reason. Emergency or temporary changes shall
+follow the CCB process as soon as practicable and shall remain traceable, with
+interim status clearly identified.
+
+\subsection{9.4. Configuration Status Accounting}
+\subsubsection{9.4.1. Status Records}
+The project shall maintain status accounting records for every controlled CI,
+including:
+\begin{itemize}
+    \item CI identity, owner and WBS allocation;
+    \item current and previous issue/revision;
+    \item baseline membership and effective status;
+    \item change requests, approval/rejection, implementation and closure status;
+    \item verification or acceptance status;
+    \item supersession and known waivers or deviations;
+    \item location and custodian of the authoritative product or document.
+\end{itemize}
+
+Aleksandra Susmarska shall maintain the Project Management document set and
+configuration logs. Work-package leads shall provide CI and change status for
+their scope. The segment and verification leads shall ensure that approved
+requirements, interfaces, budgets and VCD status remain mutually consistent.
+
+\subsubsection{9.4.2. Status Reports}
+Configuration status shall be reported at project reviews and whenever a
+material change occurs. The report shall include the number and status of CIs,
+active and closed change requests, unresolved deviations or waivers, baseline
+contents and the latest release, and discrepancies between working and approved
+configurations.
+
+Configuration status accounting shall identify, rather than hide, the difference
+between draft, approved, implemented, verified and accepted status. Reports shall
+use controlled issue numbers and dates. An obsolete or superseded document shall
+be marked as such and retained for traceability rather than presented as current.
+
+\subsection{9.5. Configuration Verification and Audit}
+\subsubsection{9.5.1. Configuration Verification}
+Configuration verification shall confirm that a product matches its approved
+functional and physical characteristics and that its supporting records are
+complete. The verification shall compare:
+\begin{itemize}
+    \item requirements and approved allocations;
+    \item the as-designed and as-built/as-tested configurations;
+    \item drawings, specifications, software/firmware and interface records;
+    \item technical budgets and margin records;
+    \item test and verification evidence in the VCD;
+    \item open nonconformance, waiver and deviation dispositions.
+\end{itemize}
+
+For EWAS, verification evidence shall be routed through the applicable segment
+or subsystem process and shall remain connected to the system requirements.
+GSEG and SSEG baseline changes shall not be incorporated in the project PM
+configuration records without confirming consistent document issues and WBS
+allocations.
+
+\subsubsection{9.5.2. Functional and Physical Configuration Audits}
+Functional and physical configuration audits shall be conducted when product
+maturity and the applicable verification baseline support them:
+\begin{itemize}
+    \item \emph{Functional Configuration Audit}: confirm that the released
+    configuration meets approved functional and performance requirements and
+    that the associated verification evidence is complete and accepted;
+    \item \emph{Physical Configuration Audit}: confirm that the delivered or
+    test article matches the approved design and that identified documentation,
+    as-built details, software/firmware loads and labels are complete and
+    consistent.
+\end{itemize}
+
+The audit plan shall define the CI, scope, audit criteria, responsible auditor,
+evidence, participants and disposition of discrepancies. Audit findings shall be
+entered into the status accounting and nonconformance processes, assigned an
+owner and closed only with accepted corrective evidence.
+
+\subsubsection{9.5.3. Audit Records and Closure}
+An audit report shall identify the approved baseline against which the audit was
+performed, all examined CIs, findings and evidence gaps, disposition, responsible
+owner and closure date. Unresolved discrepancies and unaccepted deviations shall
+be visible in baseline and project status reporting.
+
+Closure shall require correction or approved disposition and verification that
+the authoritative CI register, document issues and baseline records reflect the
+same configuration. Audit records shall be retained with the applicable project
+certification and review package.
+
+\end{document}
