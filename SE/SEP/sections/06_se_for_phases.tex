@@ -1,36 +1,19 @@
 \section{System Engineering for the Following Phase(s)}
 
-Following the approval of this SEP at the Mission Baseline Review (MBR), Systems Engineering activities across Phase B (Preliminary Design \& TRS Baseline), Phase C (Detailed Design \& Qualification), Phase D (Production, AIT, Launch \& Commissioning), Phase E (Operations \& Sustainment), and Phase F (Close-Out \& Disposal) will progress through structured design realization, verification, and operational optimization:
+\textbf{Transition to Phase C/D (Detailed Design, Qualification \& Production)}
 
-\begin{enumerate}
-    \item \textbf{Phase B} -- Level-2 TRS Authoring \& Preliminary Architecture (TBR $\rightarrow$ PDR):
-        \begin{itemize}
-            \item Author, peer-review, and baseline EWAS-HSB-GSEG-TRS-02 (CI-02) and EWAS-HSB-SSEG-TRS-03 (CI-03) directly from SRD (R-001-R-049) and the budgets/rules defined in this SEP.
-            \item Establish the preliminary DDF and DDJF for both segments, freeze external/internal ICDs (123456.05.02.01-.04), and verify constellation coverage and end-to-end latency closure at PDR.
-        \end{itemize}
-    \item \textbf{Phase C} -- Detailed Design, HIL Integration \& Qualification (CDR $\rightarrow$ QR):
-        \begin{itemize}
-            \item Freeze all Level-3 subsystem TRSs (SATL, SATG, and 7 GSEG subsystems).
-            \item Conduct closed-loop Hardware-in-the-Loop (HIL) testing (R-039) linking the SATL/SATG flat-sat, optical gimbal/FSM testbench, and 1,550 nm OISL terminals with the integrated 7-subsystem GSEG testbed to verify end-to-end < 60 s latency, degraded single-SATL reserve handover, and 10-event overload queueing.
-            \item Complete environmental qualification (ECSS-E-ST-10-03C) on SATL and SATG QM/PFM articles.
-        \end{itemize}
-    \item \textbf{Phase D} -- Batch Production, Deployment \& In-Orbit Commissioning (AR $\rightarrow$ CR/ORR):
-        \begin{itemize}
-            \item Oversee serial manufacturing and acceptance testing (FM-01 to FM-72 SATL in 8 plane-lots; FM-01 to FM-06 SATG) and GSEG site installation.
-            \item Support 8 plane-batch LEO launches and GEO launches, 72-96 h cryogenic decontamination bake-outs, Walker Delta orbital phasing ($\Delta u_{\text{inter}} = 22.5^\circ$), OISL mesh acquisition, and live end-to-end validation exercises (R-040) with national authorities prior to Operational Readiness Review (ORR).
-        \end{itemize}
-    \item \textbf{Phase E \& F} -- Operational Sustainment, Algorithm Evolution \& End-of-Life Disposal:
-        \begin{itemize}
-            \item Manage continuous post-event archive analysis (R-004, R-041), OTA software/classifier updates, constellation replenishment (Flow 7.0), collision avoidance manoeuvres ($P_c > 10^{-4}$), and verified active EOL disposal (< 5 yr LEO deorbit and +300 km GEO graveyard re-orbit per ECSS-U-AS-10C).
-        \end{itemize}
-\end{enumerate}
-
-\textbf{Key Critical Issues \& Risks to Mitigate in Subsequent Phases}
+Following successful completion of the Preliminary Design Review (PDR), Systems Engineering shall transition focus from architectural definition to detailed baseline control, hardware/software qualification, and serial production oversight:
 
 \begin{itemize}
-    \item \textbf{Cross-Segment TRS \& ICD Consistency (Phase B)}: Preventing requirement gaps or overlapping timing definitions while authoring GSEG-TRS and SSEG-TRS in parallel prior to PDR.
-    \item \textbf{Serial Production Quality Drift (Phase D)}: Preventing workmanship or calibration variance across 72 recurring SATL spacecraft and 576 optical/OISL assemblies (72 payloads + 288 OISL terminals) via standardized batch acceptance screening.
-    \item \textbf{In-Orbit OISL Mesh Handshake \& Polar Cross-Seam Stability (Phase D/E)}: Verifying autonomous < 200 ms QoS routing and cross-plane link re-acquisition across the $\pm 80^\circ$ polar seam during LEOP/IOC.
-    \item \textbf{Long-Term Cryocooler \& Focal Plane Degradation (Phase E)}: Monitoring HgCdTe dark-current growth from SAA/GEO radiation and pulse-tube cryocooler wear over 7-year (LEO) and 15-year (GEO) design lives (R-016), executing periodic internal blackbody calibrations (Mode N5).
-    \item \textbf{End-of-Life Propellant Depletion \& Disposal Compliance (Phase E/F)}: Strictly safeguarding the $\Delta v_{\text{EOL}} \ge 230.0\text{ m/s}$ (SATL) and $\ge 15.0\text{ m/s}$ (SATG) propellant reserves throughout operational station-keeping and CAMs so that $\ge 99\%$ post-mission disposal reliability (R-018) is never compromised.
+    \item \textbf{Freezing Cross-Segment Baselines}: Convert all P (Proposed) parameters in the GSEG and SSEG registers to approved baselines, freeze external ICDs (IF-EXT-01-04), and flow down requirements into Level-3 spacecraft (SATL, SATG) and Level-3 GSEG subsystem specifications.
+    \item \textbf{HIL \& Qualification Campaign Governance}: Oversee closed-loop Hardware-in-the-Loop (HIL) campaigns (R-039) integrating flat-sat avionics, optical target simulators, and dual-domain GSEG servers to verify the $\le 2\text{ s}$ tasking, $\le 15\text{ s}$ ground fusion/warning, and $\le 60\text{ s}$ end-to-end budgets under nominal and single-domain failover conditions.
+    \item \textbf{Serial Production \& Acceptance Control}: Monitor lot-to-lot consistency across the 72 SATL units (8 lots of 9) and 6 SATG units, managing non-conformance reports (NCRs) and updating the Verification Control Document (EWAS-HSB-VCD-01) toward Flight Readiness Review (FRR).
+\end{itemize}
+
+\textbf{Critical Issues and Risks to Mitigate in Subsequent Phases (Phases C-F)}
+
+\begin{itemize}
+    \item \textbf{Phase C/D}: Cryocooler thermal-rejection power growth (Watch Item 01-03), RF link-margin closure after frequency/ground-station freeze (Watch Item 01-01), and launch-vehicle coupled-loads compatibility for 9-satellite SATL rideshare dispensers (Watch Item 01-02).
+    \item \textbf{Phase E1 (Launch \& Commissioning)}: Multi-launch schedule synchronization across 8 LEO orbital planes, execution of the 72-96 h post-launch decontamination bake-out prior to cryogenic cooldown, and incremental constellation handover validation (R-040).
+    \item \textbf{Phase E2 \& Phase F (Operations \& End-of-Life)}: Managing constellation replenishment spares (stored up to 24 months) to sustain $> 99.9\%$ availability over 15 years, executing collision-avoidance manoeuvres (Mode N4) in congested 1,000 km LEO orbits, and verifying guaranteed propellant reserves for $< 5$-year LEO active deorbit and $+300\text{ km}$ GEO graveyard disposal (R-018).
 \end{itemize}
