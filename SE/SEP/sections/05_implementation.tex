@@ -4,53 +4,46 @@
 
 \subsubsection{System Engineering Process Description}
 
-The tailored EWAS systems engineering process executes as a closed-loop V-model from Kick-Off through Operational Readiness Review (ORR) and Mission Close-Out:
+The EWAS SE process executes through six continuous, iterative tasks from Phase A/B kick-off to PDR and subsequent phases:
 
-{\renewcommand{\arraystretch}{1.25}%
-\arrayrulecolor{TableBorderBlue}%
-\rowcolors{2}{white}{TableRowLightBlue}%
-\noindent
-\begin{tabularx}{\textwidth}{|X|X|X|X|}
-    \hline
-    \rowcolor{TableHeaderBlue}
-    % COLUMN 1: RD No. & COLUMN 2: Document Number & COLUMN 3: Title         & COLUMN 4: Issue
-    \thead{Task ID \& Name}     & \thead{Inputs \& Origin}   & \thead{SE Functions Performed}           & \thead{Outputs \& Destination}     \\ \hline
-    \textbf{SE-T1: Mission \& Needs Analysis}     & {Stakeholder needs, Baltic threat context (AD-01)}    & {Define mission boundaries, CONOPS, use scenarios, and Level-1 SRD (R-001-R-049)}        & {SRD, CONOPS, SEP $\rightarrow$ SSEG \& GSEG Leads}  \\ \hline
-    \textbf{SE-T2: Functional \& Architectural Allocation}     & {SRD, CONOPS, SEP, trade studies}    & {Decompose functions (Flows 1.0-7.0), allocate budgets (60 s latency, >99.9\% avail.), define CI-02 \& CI-03, draft Level-2 TRSs}        & {SSEG-TRS, GSEG-TRS, DDF, DDJF $\rightarrow$ Subsystem Leads}  \\ \hline
-    \textbf{SE-T3: Interface \& Data Engineering}     & {Segment architectures, CCSDS/ECSS standards}    & {Specify external/internal ICDs, packet schemas, timing boundaries, and Data Dictionary}        & {ICDs, packet schemas, timing boundaries, and Data Dictionary   ICDs (02.01-02.04), Data Dictionary $\rightarrow$ CCB \& Suppliers}  \\ \hline
-    \textbf{SE-T4: Technical Budget \& Margin Control}     & {Subsystem design updates, test data}    & {Audit mass, power, $\Delta v$, radiation, pointing (AKE/RPE), latency, and availability budgets}        & {Budget Reports, Action Items $\rightarrow$ Technical Control Board}  \\ \hline
-    \textbf{SE-T5: Verification, HIL \& VCD Close-Out}     & {Baselined TRS, ICDs, VP (AD-11)}    & {Execute simulations (A), HIL tests (T), environmental qualification (T), and IOC trials (T)}        & {TRPT, ARPT, RRPT, IRPT, VCD $\rightarrow$ Certification Package}  \\ \hline
-\end{tabularx}}
+\begin{enumerate}
+    \item \textbf{Requirements Engineering \& Allocation}: Capture stakeholder needs (AD-08), derive verifiable segment requirements (SSEG-REQ-*, GSEG-REQ-*), and maintain bidirectional traceability in the RTM (ECSS-E-ST-10-06C).
+    \item \textbf{Functional Analysis \& Behavioural Modelling}: Decompose mission functions into segment function trees (F-00, F-SSEG-0) and end-to-end operational chains (FC-1-FC-4), verifying mode transitions (N1-N5, Safe Mode, Degraded Operations).
+    \item \textbf{Architecture Synthesis \& Trade-Off Analysis: Evaluate} architectural options (e.g., 6 GEO + 72 LEO Walker Delta $72/8/1$ vs. MEO/LEO; centralized ground multi-sensor fusion vs. image fusion; single-site dual-domain $A/B$ GIS) and record analytical justifications in the DDJFs.
+    \item \textbf{Interface Engineering \& Control (WBS 123456.05.02)}: Define, negotiate, and freeze external (IF-EXT-01-04) and internal (IF-INT-01-03) physical, electrical, RF/optical, and data-dictionary boundaries.
+    \item \textbf{Technical Budget \& Margin Management}: Maintain master mass, power, $\Delta v$, link, pointing, compute, storage, latency, and availability budgets across all WBS elements.
+    \item \textbf{Verification \& Validation Engineering}: Define verification methods (T, A, R, I), HIL scenarios, and compliance close-out criteria in EWAS-HSB-VP-01 and EWAS-HSB-VCD-01.
+\end{enumerate}
 
 \subsubsection{Engineering Disciplines Integration}
 
 System Engineering defines the discipline flow-down rules to be codified in SSEG-TRS and GSEG-TRS and enforces compliance across all specialized engineering disciplines:
 
 \begin{itemize}
-    \item \textbf{Mechanical, Structural, Thermal \& Propulsion (ECSS-E-ST-31C, 32C, 33-01C)}: Managed via STR/MEC (.08), TCS (.01), and PROP (.05) budgets. Controls cover finite-element modal verification ($f_{\text{ax}} \ge 35\text{ Hz}$ SATL / $\ge 31\text{ Hz}$ SATG), micro-vibration isolation ($\ge 25\text{ dB}$ above 40 Hz), ESATAN thermal balance (65-95 K ± 0.1 K FPA cryogenic stability vs. -10°C to +50°C bus), NEA deployment torque margins ($\ge 100\%$), thruster plume clearance ($\ge 15^\circ$), and EOL deorbit/graveyard $\Delta v$ budgets.
-    \item \textbf{Electrical, Electronic \& EMC Engineering (ECSS-E-ST-20C, 20-06C)}: Managed via EPS (.03) and avionics hardware controls. Enforces $\ge 15\%$ EOL solar array power margin, Li-ion eclipse DoD limits ($\le 30\%$ SATL / $\le 65\%$ SATG), fast-trip < 1 ms SEL current limiters, conductive ITO/MLI grounding (< 100 V surface potential), and spacecraft/ground EMC compatibility.
-    \item \textbf{Software Engineering (ECSS-E-ST-40C, ECSS-Q-ST-80C)}: Governs SSEG Flight Software (123456.03.01.06.03), Ground Segment operational software (C\&C, DPS, EWS, MCC, DAS), and HIL checkout/simulation software. Enforces deterministic real-time execution ($\le 50 ms$ proton despiking, $\le 2 s$ LEO selection, $\le 15 s$ ground fusion/alerting), dual-bank OTA reprogrammability with $\le 5 s$ rollback, and software product assurance reviews.
-    \item \textbf{Communications \& RF/Optical Engineering (ECSS-E-ST-50C, CCSDS, ITU-RR)}: Governs Space-to-Ground S/X/Ka-band TT\&C/mission links (IF-EXT-01) and the mandatory 1,550 nm laser OISL mesh ($\ge 500 Mbps$ LEO intra/cross-plane over $\ge 6,500 km$; 1.5-2.0 Gbps GEO-LEO trunks over 45,000 km). Enforces link budgets, autonomous QoS Priority-0 preemption (< 200 ms failover), DSSS anti-jamming ($\ge 20 dB$), AES-256-GCM / CCSDS 355.0-B encryption, and ITU spectral masks.
-    \item \textbf{Control Engineering (ECSS-E-ST-60C)}: Governs coupled 3-axis spacecraft ADCS (star trackers, FOG IMU, 4 skewed reaction wheels, magnetorquers) and independent two-axis payload gimbal + 200 Hz piezo FSM control loops to achieve < 5.0 s target lock-on, < 2.0 arcsec/s LOS stability, < 12.0 µrad SATL AKE, and < 0.05° bus excursion via momentum feed-forward.
-    \item \textbf{Space Environment \& Debris Sustainability (ECSS-E-ST-10-04C, ECSS-U-AS-10C)}: Enforces AP9/AE9/SAPPHIRE radiation envelopes (2x RDM, Al/Ta graded-Z spot shielding), ESA MASTER-8 MMOD shielding ($PNP \ge 0.99$) and Collision Avoidance Manoeuvres ($P_c > 10^{-4}$), material outgassing (TML < 1.0\%, CVCM < 0.01\%), 72-96 h in-orbit bake-out, and mandatory < 5 yr LEO demise / +300 km GEO graveyard disposal.
-    \item \textbf{Production \& Manufacturing Interface (Flow 1.0)}: Technical interface between System Engineering and manufacturing (WBS 123456.03) via frozen DDFs, ICDs, manufacturing readiness reviews, ISO Class 5/8 cleanliness protocols, and lot-acceptance screening for the 72 SATL serial production run.
-    \item \textbf{Mission Operations Engineering (ECSS-E-ST-70C)}: Covers LEOP/commissioning procedures, nominal operational modes (N1-N5), autonomous 3-level FDIR (L1 < 100 ms, L2 < 2.0 s, $L3 \le 60 s$ Safe Mode), 72-hour unattended constellation autonomy, and staggered station-keeping deconfliction.
-    \item \textbf{Integrated Logistics \& Maintenance (Flow 6.3 / 7.0)}: Ensures 24/7 ground availability ($\ge 99.99\%$) through hot-standby redundant GIS/GSN/DPS chains, MTTR controls, 5-year encrypted DAS maintenance, OTA algorithm calibration pipelines, and constellation replenishment planning.
-    \item \textbf{Human Factors Engineering (ECSS-E-ST-10-11C, R-028, R-029)}: Governs MCC operator consoles to minimize cognitive overload and misinterpretation during high-stress crisis events—displaying launch location, trajectory, probabilistic impact ellipses, confidence bounds, and clear decision statuses (warning issued, withheld — no threat, or assessment impossible) without gating the automated < 60 s first warning.
+    \item \textbf{Mechanical, Thermal, Propulsion \& Pyrotechnics (ECSS-E-ST-3x)}: Enforces stowed structural stiffness ($f_{axial} \ge 35\text{ Hz}$ SATL / $\ge 31\text{ Hz}$ SATG), micro-vibration isolation ($< 2\text{ arcsec/s}$ LOS jitter), dual-zone thermal decoupling (263-323 K warm bus vs. 65-95 K cryogenic SWIR/MWIR FPA), $\ge 3$ mechanical/electrical launch safety inhibits, and ring-fenced EOL propulsion reserves (SSEG .01, .05, .08).
+    \item \textbf{Electrical, Electronic \& EMC Engineering (ECSS-E-ST-20)}: Governs triple-junction GaAs solar arrays, Li-ion eclipse battery sizing ($\le 30\%$ DoD LEO / $\le 65\%$ DoD GEO), PCDU latch-up current limiters, conductive GEO grounding ($< 100\text{ V}$ differential ESD), and GSEG dual-domain $A/B$ UPS/generator power distribution.
+    \item \textbf{Software Engineering (ECSS-E-ST-40 \& ECSS-Q-ST-80)}: Governs deterministic flight software (OBDH/FSW, .06.03) for proton despiking, stereo 3D fitting, and 3-level FDIR, as well as ground software (C\&C, DPS, EWS, MCC, DAS), enforcing strict partitioning of critical warning threads and signed OTA update authentication.
+    \item \textbf{Communications Engineering (ECSS-E-ST-50)}: Governs $1,550\text{ nm}$ laser OISL mesh ($\ge 500\text{ Mbps}$, $\ge 6,500\text{ km}$) and GEO-LEO trunks ($\ge 1.5\text{-}2.0\text{ Gbps}$, $45,000\text{ km}$), all-weather S/X/Ka-band RF Space-to-Ground links ($\ge 3.0\text{ dB}$ rain margin), CCSDS framing, QoS priority preemption, and hardware COMSEC (R-031-R-033).
+    \item \textbf{Control Engineering (ECSS-E-ST-60)}: Governs 3-axis spacecraft attitude control (dual star trackers, FOG IMU, reaction wheels, magnetorquers) decoupled from agile two-axis gimbal + FSM payload optical LOS steering ($< 5.0\text{ s}$ lock-on, $< 0.05^\circ$ bus excursion, R-024).
+    \item \textbf{Space Environment \& Debris Protection (ECSS-E-ST-10-04 \& ECSS-U-AS-10C)}: Enforces radiation shielding (2x RDM), SAA proton despiking, MMOD protection, Conjunction Data Message (CDM) collision-avoidance manoeuvres (Mode N4), and mandatory EOL disposal/passivation (R-018).
+    \item \textbf{Production \& Manufacturing Interfaces}: Integrates serial batch assembly (8 x 9 SATL) and cleanroom contamination controls (ISO Class 5 optics/OISL, dry $\text{N}_2$ purge, $\text{CVCM} < 0.01\%$, $\text{TML} < 1.0\%$) with design-for-assembly LRU modularity.
+    \item \textbf{Operations Engineering (ECSS-E-ST-70)}: Governs mission operations definition, nominal modes (N1-N5), autonomous 3-level FDIR (L1 < 100 ms, L2 <= 2 s, L3 <= 60 s), degraded GSEG operations, and trajectory/conjunction flight dynamics (MCC).
+    \item \textbf{Integrated Logistics \& Maintenance}:  Coordinates pre-launch LRU replacement, 24-month controlled flight-spare storage, plane-level orbital replenishment, and GSEG hot-swappable $A/B$ domain maintenance within the $100\text{ ppm}$ annual unavailability budget.
+    \item \textbf{Human Factors Engineering (ECSS-E-ST-10-11)}: Governs MCC Human-Machine Interface (HMI) design (R-028, R-029, GSEG-REQ-OPS-001), ensuring unambiguous visual/audible distinction between active warnings, credibly non-threatening assessments, and Assessment Unavailable states, with explicit data-currency indicators (15 s review baseline).
 \end{itemize}
 
-\subsubsection{Work Package Structure (WBS 123456)}
+\subsubsection{Work Packages (WBS 123456.05)}
 
 System Engineering tasks are controlled within the Project WBS (Final Report Chapter 10):
 
 \begin{itemize}
-    \item \textbf{123456.05.01 Concept of Operations}: Mission scenarios, lifecycle profiles, operational modes (N1-N5).
-    \item \textbf{123456.05.02 Interface Engineering}: External (IF-EXT-01-04, warning recipients) and internal (GSEG, SSEG, Data Exchange) ICDs.
-    \item \textbf{123456.05.03 Risk Management}: Risk Register, probability/impact assessments, mitigation plans, and tracking reports.
-    \item \textbf{123456.05.04 Verification \& Validation Plan}: V\&V methodology, model philosophy, and Verification Control Document (VCD).
-    \item \textbf{123456.05.05 Requirements Baseline}: System Requirements Document (SRD), upcoming Segment TRSs (CI-02, CI-03), and bidirectional RTM.
-    \item \textbf{123456.05.06 Functional Architecture}: Functional flow block diagrams (Flows 1.0-7.0) and functional allocations.
-    \item \textbf{123456.05.07 System Architecture}: Physical product tree, DDF, DDJF, and subsystem mass/power/latency budgets.
+    \item \textbf{WP 123456.05.01 -- Concept of Operations \& Mission Engineering}: Operational scenarios, lifecycle definitions, and end-to-end functional flow maintenance.
+    \item \textbf{WP 123456.05.02 -- Interface Engineering}: Management of IF-EXT-01-04, IF-INT-01-03, Data Exchange ICD, and bilateral SSEG/GSEG interface freezes.
+    \item \textbf{WP 123456.05.03 -- Technical Risk Management}: Maintenance of the Risk Register, probability/impact assessments, mitigation plans, and periodic risk reviews.
+    \item \textbf{WP 123456.05.04 -- Verification \& Validation Engineering}: Preparation and governance of EWAS-HSB-VP-01, EWAS-HSB-VCD-01, and HIL/end-to-end test requirements.
+    \item \textbf{WP 123456.05.05 -- Requirements Engineering \& Baseline Management}: Maintenance of System (R-001-R-049), Segment (SSEG-REQ-*, GSEG-REQ-*), and Level-3 specifications and RTMs.
+    \item \textbf{WP 123456.05.06 -- Functional Architecture \& Modelling}: Maintenance of functional flow block diagrams (Flows 1.0-7.0) and functional allocations. %Maintenance of functional trees (F-00, F-SSEG-0), operational mode definitions, and timing chains.
+    \item \textbf{WP 123456.05.07 -- System Architecture}: Integration of physical architectures, product trees, parameter registers, and technical margins.
 \end{itemize}
 
 \subsection{Related Plans}
@@ -64,45 +57,36 @@ System Engineering coordinates with and derives constraints from the following c
             \item Project Risk Management Plan (123456.05.03)
             \item Industrial Procurement \& Off-the-Shelf ("Careful COTS") Plan (ECSS-Q-ST-20-10)
         \end{itemize}
-    \item \textbf{Verification Plans (Combined AIV/V\&V Structure per ECSS-E-ST-10-02/03)}:
+    \item \textbf{Verification Plans}:
         \begin{itemize}
             \item EWAS Verification \& Validation Plan (EWAS-HSB-VP-01, 123456.05.04) and Verification Control Document (EWAS-HSB-VCD-01)
-            \item Assembly, Integration, and Test (AIT) Plan (123456.04) -- incorporating simulation, flat-sat HIL, environmental qualification, and IOC validation
-            \item Security Aspects Verification Plan (ECSS-E-ST-80C) -- verifying COMSEC, RBAC, and anti-jamming compliance
+            \item Assembly, Integration, and Test (AIT) Plan (123456.04)
+            \item Security Aspects Verification Plan (ECSS-E-ST-80C)
         \end{itemize}
     \item \textbf{Engineering Discipline Plans}:
         \begin{itemize}
             \item Space Debris Mitigation \& Disposal Plan (ECSS-U-AS-10C / ISO 24113)
             \item Cleanliness \& Contamination Control Plan (ECSS-Q-ST-70-02C)
-            \item Electro-Magnetic Compatibility (EMC) \& Radio Frequency Plan (ECSS-E-ST-20C, ITU-RR)
+            \item EMC \& ESD Control Plan (ECSS-E-ST-20)
+            \item RF \& Optical Spectrum Plan (ITU-RR)
             \item Software Development \& Assurance Plan (ECSS-E-ST-40C, ECSS-Q-ST-80C)
-            \item System Performance Simulation Plan (GMAT/VTS \& Monte Carlo Radiometric/Latency Campaigns)
         \end{itemize}
     \item \textbf{Operation Plans}:
         \begin{itemize}
-            \item Launch Site Operations \& Dispenser Integration Plan (IF-EXT-02)
+            \item Launch Site Operations \& Logistics Plan (IF-EXT-02)
             \item LEOP, In-Orbit Commissioning \& Operational Readiness Plan (R-040)
         \end{itemize}
 \end{enumerate}
-
-\textbf{Derived Constraints \& Interactions}: The Debris Mitigation Plan constrains propulsion sizing ($\ge 230\text{ m/s}$ reserved EOL $\Delta v$ for SATL) and structural materials (Design-for-Demise). The Cleanliness Plan constrains non-metallic selection (CVCM < 0.01\%), cleanroom class (ISO 5), and early-orbit operations (72-96 h bake-out before cryocooler activation). The Security Plan enforces hardware cryptographic boundaries (AES-256-GCM) across all links (IF-EXT-01, OISL) and encrypted 5-year storage in DAS.
 
 \subsection{System Engineering Methods, Tools and Models}
 
 \textbf{Methods, Tools, and Data Models}
 
 \begin{itemize}
-    \item \textbf{Requirements \& Configuration Management}: Structured identifier taxonomies (R-NNN at Level 1, and standardized SSEG-REQ-<CAT>-<NNN> / GSEG-REQ-<CAT>-<NNN> schemas established by this SEP for the upcoming Level-2 TRSs), Git/LaTeX version-controlled repositories (papakallo/ewas), and bidirectional Requirements Traceability Matrices (RTM).
-    \item \textbf{Astrodynamic \& Coverage Modeling}: GMAT and VTS for Walker Delta $72/8/1$ ($\Delta u_{\text{inter}} = 22.5^\circ$) and 6-GEO slot phasing, stereoscopic convergence angle ($\beta \in [30^\circ, 120^\circ]$) verification, and station-keeping/CAM $\Delta v$ budgets.
-    \item \textbf{Physical \& Environmental Modeling}: ESATAN (cryogenic/bus thermal), NASTRAN (modal/random vibration/jitter), FASTRAD (3D $\text{Al/Ta}$ radiation dose transport), AP9/AE9/SAPPHIRE (space radiation), and ESA MASTER-8 / DRAMA (MMOD $PNP \ge 0.99$ and < 5 yr atmospheric demise).
-    \item \textbf{Data Models}: EWAS Preliminary Ground Segment Data Dictionary (RD-08) defining schemas, provenance metadata, UTC timestamps ($\le 50 \mu s$ sync), and covariance matrices for all nine mission data products (GEO Event Report through Operational/Audit Record).
-\end{itemize}
-
-\textbf{Requirements Traceability and Verification Close-Out (VCD)}
-
-\begin{itemize}
-    \item \textbf{Bidirectional Traceability}: Every Level-2 requirement authored in the upcoming GSEG-TRS and SSEG-TRS shall trace backward to parent Level-1 requirements (R-001-R-049) and forward to subordinate WBS elements (123456.02.01-.07 and 123456.03.01/.02 subsystems .01-.08).
-    \item \textbf{Verification Control Document (EWAS-HSB-VCD-01)}: Tracks each requirement across ECSS verification methods (T Test, A Analysis, R Review of Design, I Inspection), verification levels (L2-SSEG/GSEG, L3-SC, L4-SUB), models (SIM, EM/HIL, STM, QM/PFM, FM), and milestone stages (PDR, CDR, QR, AR, CR/ORR) until formal close-out reports (TRPT, ARPT, RRPT, IRPT) are approved. Supplier and COTS compliance is verified via incoming lot-test certificates, ICD compatibility bench tests, and flat-sat HIL integration.
+    \item \textbf{Requirements \& Configuration Management}:  Version-controlled Git repository (papakallo/ewas) with modular LaTeX requirement/design baselines, automated Python RTM scripts linking R-001-R-049 $\leftrightarrow$ SSEG-REQ-* / GSEG-REQ-* $\leftrightarrow$ VCD-01, and CSV parameter registers tracking B/P/A/V status and COTS/reuse items.
+    \item \textbf{Astrodynamic \& Coverage Modeling}: NASA GMAT (General Mission Analysis Tool) and VTS (Visualization Tool for Space Data) for Walker Delta $72/8/1$ and 6-GEO ephemeris propagation, Baltic visibility ($5\text{-}7$ LEO nodes), stereoscopic convergence angles ($\beta \in [30^\circ, 120^\circ]$), and EOL deorbit trajectories.
+    \item \textbf{Mechanical, Thermal \& Radiometric Modelling}: 3D CAD (STEP), Finite Element Models (FEM) for launch stiffness/jitter, cryogenic nodal thermal models, and Python/MATLAB SWIR/MWIR plume SNR and proton-despiking simulators.
+    \item \textbf{Reliability \& Availability Modelling}: Reliability Block Diagrams (RBD) and Fault Tree Analysis (FTA) per ECSS-Q-ST-30-09C and ECSS-Q-ST-40-12C to evaluate the $\ge 99.99\%$ GSEG critical-service budget (100 ppm) and single-site common-cause dependencies.
 \end{itemize}
 
 \subsection{Critical Issues and Risk Mitigation (Current Phase)}
@@ -116,11 +100,10 @@ System Engineering coordinates with and derives constraints from the following c
     \rowcolor{TableHeaderBlue}
     % COLUMN 1: RD No. & COLUMN 2: Document Number & COLUMN 3: Title         & COLUMN 4: Issue
     \thead{Risk / Issue ID}     & \thead{Description \& Impact}   & \thead{Likelihood / Severity}           & \thead{Mitigation Measures}     \\ \hline
-    \textbf{RSK-01}     & {60 s End-to-End Latency Exceedance: Ambiguous timing boundaries between Space and Ground Segments during TRS drafting could result in combined stage delays $> 60\text{ s}$ (R-011).}    & {Medium / High}        & {Establish a single master timing budget in this SEP and freeze SSEG-GSEG ICD timestamps before TBR/PDR; enforce Priority-0 OISL QoS preemption (< 200 ms), < 5 s independent payload gimbal/FSM lock-on, and asynchronous archiving.}  \\ \hline
-    \textbf{RSK-02}     & {Cyberattacks, Jamming \& Spoofing: Electronic warfare or cyber intrusion disrupts RF/OISL links or injects false commands (R-031, R-032).}    & {High / High}        & {Mandate hardware AES-256-GCM / CCSDS 355.0-B authentication, DSSS RF anti-jamming ($\ge 20 dB$), narrow-beam ($< 20 \mu rad$) 1,550 nm OISL physical RF immunity, and GSEG network segmentation (RBAC) in SSEG-TRS/GSEG-TRS.}  \\ \hline
-    \textbf{RSK-03}     & {Micro-Vibration Jitter Degrading Tracking: Reaction wheels, cryocoolers, or OISL slews exceed < 2.0 arcsec/s LOS stability (R-024).}    & {Medium / High}        & {Isolate optical bench via tuned viscoelastic/fluid dampers ($\ge 25 dB$ attenuation > 40 Hz), apply reaction-wheel torque feed-forward, and close 200 Hz piezo FSM tracking loop.}  \\ \hline
-    \textbf{RSK-04}     & {SAA Proton Spikes \& Cloud Clutter False Alarms: Radiation transients or solar glint trigger false warnings (R-010, R-019).}    & {Medium / Medium}        & {Mandate < 50 ms FPGA spatial/temporal proton despiking, dual-band SWIR/MWIR spectral ratioing, and dual-LEO stereoscopic ground fusion before warning dispatch (R-045).}  \\ \hline
-    \textbf{RSK-05}     & {Launch Schedule \& Multi-Plane Deployment Delay: Dependence on external launch providers delays the 8 LEO plane-launches (72 SATL).}    & {Medium / High}        & {Standardize IF-EXT-02 dispenser interfaces for multi-launcher compatibility; initiate launch procurement early; phase deployment plane-by-plane to achieve early Baltic coverage.}  \\ \hline
-    \textbf{RSK-06}     & {Single-Site Ground Segment Outage: Physical disaster or power/network failure at the sole GSEG site violates 99.99\% GSEG availability.}    & {Low / Critical}        & {Require dual redundant internal GIS/GSN/DPS/EWS domains, uninterruptible power/cooling, automated failover, and remote backup TT\&C/alerting contingencies in GSEG-TRS.}  \\ \hline
+    \textbf{RSK-01}     & {End-to-End 60 s Latency Exceedance (R-011) across SSEG/GSEG boundaries.}    & {Medium / High}        & {Enforce deterministic 4-step latency split (43 s SSEG / 17 s GSEG), retain $0.50\text{ s}$ and $2.50\text{ s}$ GSEG integration reserves, mandate OISL priority QoS preemption, and verify via EM/HIL timing tests.}  \\ \hline
+    \textbf{RSK-02}     & {Single-Site GSEG Common-Cause Outage violating $\ge 99.99\%$ availability (GSEG-REQ-REL-003).}    & {Medium / High}        & {Partition GSEG into independent $A/B$ equipment domains with dual RF paths to two visible GEO nodes, dual recipient gateways, UPS/generator backup, and formal FTA common-cause audit.}  \\ \hline
+    \textbf{RSK-03}     & {Radiation-Induced SEU/SEL \& False Alarms in 1,000 km LEO (SATL).}    & {Medium / High}        & {Apply Careful COTS RLAT screening, $4\text{-}8\text{ mm}$ $\text{Al/Ta}$ spot shielding (2x RDM), EDAC/TMR, hardware SEL limiters, and dual-band SWIR/MWIR + real-time FPGA proton despiking.}  \\ \hline
+    \textbf{RSK-04}     & {Cyberattacks, Jamming \& Spoofing on RF/OISL links (R-031, R-032).}    & {Medium / High}        & {MMandate hardware COMSEC bulk encryption, cryptographic telecommand authentication (GSEG-REQ-SEC-004), anti-jamming waveforms, and autonomous OISL mesh rerouting.}  \\ \hline
+    \textbf{RSK-05}     & {GSEG Processing Saturation under concurrent initial and update events.}    & {Low / Medium}        & {Isolate initial-assessment compute slots from continued-update and MCC/DAS workloads across dual $272\text{-vCPU}$ domains and profile worst-case arrival bursts prior to CDR.}  \\ \hline
 \end{tabularx}}
 
