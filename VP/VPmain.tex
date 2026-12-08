@@ -24,8 +24,8 @@
 \newcommand{\ProjectName}{EWAS}
 \newcommand{\DocTitle}{Programme Verification Plan}
 \newcommand{\DocNumber}{EWAS-HSB-VP-01}
-\newcommand{\DocIssue}{0.2}
-\newcommand{\DocDate}{13.11.2026}
+\newcommand{\DocIssue}{0.4}
+\newcommand{\DocDate}{09.12.2026}
 \newcommand{\CINumber}{00}
 
 % =============================================================================
@@ -41,6 +41,8 @@
 % Paragraph settings
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{3em}
+\hbadness=10000
 
 % Number sections, subsections and requirement entry headings.
 \setcounter{secnumdepth}{3}
@@ -156,11 +158,11 @@
     \hline
     Name                         & Responsibility           & Signature/Date                   \\ \hline
     Prepared by                  &                          &                                  \\ \hline
-    {Sergiusz Pyskowacki}              & {Author}                 & {Pyskowacki 13.11.2026} \\[1.2em] \hline
+    {Sergiusz Pyskowacki}              & {Author}                 & {Pyskowacki 09.12.2026} \\[1.2em] \hline
     Checked by                   &                          &                                  \\ \hline
-    {Ola Susmarska}        & {Reviewer}               & {Susmarska 13.11.2026} \\[1.2em] \hline
+    {Ola Susmarska}        & {Reviewer}               & {Susmarska 09.12.2026} \\[1.2em] \hline
     Approved by                  &                          &                                  \\ \hline
-    {Project CCB}                & {Approver}               & {CCB 13.11.2026} \\[1.2em] \hline
+    {Project CCB}                & {Approver}               & {CCB 09.12.2026} \\[1.2em] \hline
 \end{tabularx}}
 
 \newpage
@@ -181,6 +183,8 @@
     \thead{Issue}     & \thead{Date}    & \thead{Description}        & \thead{Sections Affected}     \\ \hline
     \textbf{0.1}      & {12.11.2026}    & Initial issue. Programme-level Verification Plan for Configuration Item \texttt{CI-03}: the EWAS Space Segment (\abbr{SSEG}, \abbr{WBS} Element \texttt{123456.03}). Establishes the verification approach, model philosophy, life-profile and project-phase mapping, verification methods and evidence rules, tools and database, non-conformance and waiver handling, and review and close-out governance. Companion document to \texttt{EWAS-HSB-VCD-01}. & All \\ \hline
     \textbf{0.2}      & {13.11.2026}    & Restored the EWAS project document template structure with a dedicated Terms, Definitions and Abbreviations section, a distinct Scope and Introduction, and Annex~A in place of Appendix~A. Integrated the requirement-level verification execution specifications for all 75 Test and Analysis requirements relocated from \texttt{EWAS-HSB-VCD-01} as Section~7, preserving the spacecraft configuration, GSE, environmental constraints, analytical assumptions, tools and models, test correlation and pass/fail criteria. Updated the document cross-references, removed external standard numbers and corrected residual typographical artefacts. & All \\ \hline
+    \textbf{0.3}      & {02.12.2026}    & Refactored the VP to the 39 Level-2 requirements of TRS Issue~1.5, Sections~7.1--7.8. Rebuilt Section~7 as 37 Test or Analysis execution specifications plus 2 Review-of-Design-only requirements, with method sets matching the TRS verbatim and with DDF Issue~1.2 and DDJF Issue~0.7 parameters, tools and analytical evidence. Added Section~3.1 open issues, assumptions and constraints; expanded Section~4.5 with tool validation and qualification rules; expanded Section~4.6 with the six mandatory re-verification triggers and customer-consultation access; added the safety-critical Test rules in Section~5.1; and expanded Section~5.5 with the 12-item non-test risk assessment, the dual-independent-analysis rule, the target-hardware flight-software testing rule and the multi-method \texttt{VRPT} governance. Added the \texttt{VRPT} identifier to the document hierarchy, Tables~12--13 and Section~6.2; updated Tables~1--2 to TRS Issue~1.5, DDF Issue~1.2, DDJF Issue~0.7 and the two Level-3 specifications. All external-standard references removed. & All \\ \hline
+    \textbf{0.4}      & {09.12.2026}    & Aligned the verification review gates and governance with the current Systems Engineering Plan and Project Management baseline: QR recorded at Phase~C, FRR added at Phase~D, the B/P/A/V parameter-maturity tags and the CCB/VCB approval split stated, quality assurance identified under \abbr{WBS} \texttt{123456.06}, AIT/HIL facilities identified under \abbr{WBS} \texttt{123456.04.05}, and document numbering tied to \texttt{CMP-01}. Clarified the \texttt{PERF-002} latency boundary using the current Ground Segment allocation: 10~s GEO detection/reporting + 2~s GSEG selection + 3~s SSEG command delivery + 30~s SSEG observation/data return + 15~s GSEG assessment/warning = 60~s, with 43~s SSEG-owned and the 2~s selection counted once. Extended the \texttt{IF-EXT-01} execution specification to the two initial LEO tracking requests and recorded the reserve/replacement-request semantics as TBC. Removed the external standards-body gloss from the abbreviation table. TRS Issue~1.5, DDF Issue~1.2 and DDJF Issue~0.7 remain the current baselines; no requirement, method or threshold changed. All 39 VCD records remain Open. & 1.3, 4.1--4.3, 4.4, 4.7, 4.8, 6.2, 7.1.1, 7.3.2, 7.7.4, Annex~A \\ \hline
 \end{tabularx}}
 
 \newpage
