@@ -1,0 +1,159 @@
+\section{System Design Approach}
+
+\subsection{System Engineering Inputs}
+
+\textbf{Driving Programmatic \& Technical Inputs}
+
+\begin{itemize}
+    \item \textbf{Business Agreement \& Stakeholder Mandate (AD-01)}: Establish civil-protection mission scope, Baltic Sea theatre priority ($53^\circ\text{N}-66^\circ\text{N}$, $10^\circ\text{E}-32^\circ\text{E}$), non-offensive restrictions (R-001, R-002), and 5-year archival usage limits (R-004).
+    \item \textbf{Upstream Phase Outputs}: Provides the 49 overall system requirements (R-001-R-049), the 4-step operational CONOPS, the dual-tier 6 GEO + 72 LEO hybrid constellation baseline, the 6-level WBS (123456.01-.06), and the preliminary Ground Segment Data Dictionary.
+    \item \textbf{Management \& Assurance Plans}: Provide the Integrated Master Schedule (IMS), product assurance/radiation rules (2x RDM), configuration baseline control (B/P/A/V maturity statuses), and verification governance (VP/VCD).
+\end{itemize}
+
+\textbf{External Means and Facilities}
+
+{\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|X|X|X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    % COLUMN 1: RD No. & COLUMN 2: Document Number & COLUMN 3: Title         & COLUMN 4: Issue
+    \thead{External Mean / Facility}     & \thead{Providing Authority}   & \thead{Applicable Interface \& Governing Requirements}       \\ \hline
+    \textbf{National Authority Warning Interfaces}     & {Respective National Ministries / Civil Protection Agencies} & {Warning Recipient ICD}   \\ \hline
+    \textbf{Space Surveillance \& Tracking (SST) Data}     & {EU SST / US Space-Track (CDMs \& orbital catalogues)} & {External Interface IF-EXT-04 (routed via GSEG MCC)}   \\ \hline
+    \textbf{Launch Vehicles, Pads \& Multi-Satellite Dispensers}     & {Commercial Launch Service Providers (Medium/Heavy LEO \& Heavy GEO)} & {Launcher ICD (IF-EXT-02)}   \\ \hline
+    \textbf{GNSS Space-Time Reference}     & {Galileo / GPS Constellations} & {RF Space-in-Signal ICD ($< 50 \mu s$ UTC sync)}   \\ \hline
+\end{tabularx}}
+
+\textbf{Internal Means and Facilities}
+
+\begin{itemize}
+    \item \textbf{Engineering \& Simulation Software Suite}: GMAT (General Mission Analysis Tool), VTS (Visualization Tool for Space Data), ESATAN (thermal), NASTRAN (structural), FASTRAD (3D radiation shielding), ESA MASTER-8 (MMOD debris), and custom MATLAB/Python radiometric \& multi-sensor fusion simulation environments.
+    \item \textbf{AIT \& HIL Test Facilities (WBS 123456.04.05)}: Flat-sat avionics test benches, electro-optical collimator/target-scene simulators, SSEG/GSEG network emulators, and partner environmental test chambers (TVAC, shaker, EMC).
+\end{itemize}
+
+\textbf{Coordinate System Document (per ECSS-E-ST-10-09 Annex A)}
+
+All orbital propagation, sensor pointing, stereoscopic triangulation, and data exchanges shall adhere to five right-handed orthogonal reference frames:
+
+\begin{itemize}
+    \item \textbf{ECI (J2000)}: Origin at Earth centre of mass; $+X$ toward Mean Vernal Equinox at J2000.0, $+Z$ along Earth mean rotational axis (North), $+Y = Z \times X$. Used for inertial orbit propagation, star-tracker attitude, and stereoscopic LOS unit vectors.
+    \item \textbf{ECEF (WGS84)}: Origin at Earth centre of mass, co-rotating with Earth; $+X$ through Greenwich meridian/equator intersection, $+Z$ along Earth rotation axis, $+Y = Z \times X$. Used for ground-site coordinates, Baltic footprints, 3D trajectory handover, and IIP ellipses.
+    \item \textbf{LVLH (Orbital)}: Origin at spacecraft centre of mass; $+Z$ nadir (toward Earth centre), $+Y$ opposite orbit normal ($-\mathbf{h}$), $+X = Y \times Z$ (along velocity vector). Used for nominal nadir attitude and OISL pointing geometry.
+    \item \textbf{SBF (Spacecraft Body Frame)}: Fixed to spacecraft mechanical datum aligned with nominal LVLH in steady state; governs mechanical mounting, mass/CoG/inertia, thruster alignment, and dispenser interfaces.
+    \item \textbf{PLF (Payload LOS Frame)}: Origin at optical aperture pupil datum; $+Z_{LOS}$ along telescope optical boresight, $X_{LOS}/Y_{LOS}$ aligned with FPA detector rows/columns.
+\end{itemize}
+
+\textbf{Units System}
+
+The International System of Units (SI) shall be mandatory across all EWAS documentation, interfaces, models, and software (e.g., $\text{m}$, $\text{kg}$, $\text{s}$, $\text{K}$, $\text{W}$, $\text{Hz}$, $\text{rad}$, $\text{dB}$), supplemented by standard astrodynamic and aerospace operational conventions where explicitly defined (km, arcsec, Mbps/Gbps, KiB/MiB/TiB, krad(Si), and UTC timestamps).
+
+\subsection{System Engineering Outputs}
+
+\textbf{Specified System Engineering Outputs (per ECSS-E-ST-10 Clause 6 \& WBS 123456.05)}
+
+\begin{itemize}
+    \item \textbf{System Engineering Plan (EWAS-HSB-SYS-SEP-01)}: This document.
+    \item \textbf{Segment Technical Requirements Specifications}: EWAS-HSB-GSEG-TRS-02 (CI-02) and EWAS-HSB-SSEG-TRS-03 (CI-03), structured per ECSS-E-ST-10-06C with backward/forward Requirements Traceability Matrices (RTMs).
+    \item \textbf{Segment Design Definition Files}: BEWAS-HSB-GSEG-DDF-03 and EWAS-HSB-SSEG-DDF-03, structured per ECSS-E-ST-10C Annex G.
+    \item \textbf{Segment Design Justification Files}: EWAS-HSB-GSEG-DDJF-03 and EWAS-HSB-SSEG-DDJF-03, structured per ECSS-E-ST-10C Annex K.
+    \item \textbf{Interface Control Documents (123456.05.02)}: Data Exchange ICD, External Systems ICD, Ground Segment ICD, and Space Segment ICD (IF-EXT-01 through IF-EXT-04).
+    \item \textbf{Subordinate Level-3 Specifications}: SATL-TRS-03.01, SATG-TRS-03.02, and the 7 GSEG subsystem TRSs (DAS, C\&C, MCC, DPS, GSN, EWS, GIS).
+    \item \textbf{Verification \& Validation Plan}: Master verification matrices, test procedures, and close-out compliance evidence.
+    \item \textbf{Risk Management Package (123456.05.03)}: Programme Verification Plan (EWAS-HSB-VP-01) and Verification Control Document (EWAS-HSB-VCD-01).
+\end{itemize}
+
+\textbf{Engineering Strategy, Design Activities, and Intermediate Technical Events}
+
+System engineering executes in synchronization with the Master Program Schedule (123456.01.06) through iterative top-down allocation and bottom-up verification:
+
+\begin{itemize}
+    \item \textbf{Phase A $\rightarrow$ MBR}: Mission needs analysis, orbital trade studies (selecting 6 GEO + 72 LEO over MEO), functional analysis, SRD freeze, and SEP approval.
+    \item \textbf{Phase B $\rightarrow$ TBR/PDR}: Functional-to-physical allocation to CI-02 and CI-03, authoring and peer-review of GSEG-TRS and SSEG-TRS, preliminary ICDs, and GMAT/VTS coverage verification.
+    \item \textbf{Phase C $\rightarrow$ CDR/QR}: Subsystem design, DDF/DDJF completion, EM/STM/QM manufacturing, closed-loop HIL latency/jitter verification, and environmental qualification.
+    \item \textbf{Phase D $\rightarrow$ AR/FRR/CR}: Batch FM acceptance, GSEG installation, 8 plane-batch LEO + GEO launches, LEOP commissioning, and end-to-end < 60 s validation exercises.
+\end{itemize}
+
+\textbf{Model Philosophy (per ECSS-E-ST-10-02 / 10-03C \& WBS 123456.04.02)}
+
+To achieve high verification confidence across 72 recurring SATL units, 6 SATG units, and the integrated Ground Segment while controlling cost:
+
+\begin{itemize}
+    \item \textbf{Space Segment Model Philosophy}:
+        \begin{itemize}
+            \item \textit{Engineering Model (EM) / Flat-Sat}: Non-flight avionics, OBDH/FPGA, OISL/RF baseband, and optical bench HIL setup for early software validation, FDIR testing, and closed-loop latency verification (R-039).
+            \item \textit{Structural and Thermal Model (STM)}: Full-scale mechanical and thermal representative structures for SATL (including 9-satellite dispenser stack) and SATG to validate stowed stiffness ($f_{axial} \ge 35/31\text{ Hz}$), micro-vibration isolation, and cryogenic thermal balance.
+            \item \textit{Qualification Model (QM) / Proto-Flight Model (PFM)}: Lead flight-standard units subjected to full qualification loads (TVAC, random vibration, acoustic, pyroshock, EMC) prior to flight refurbishment (PFM) or dedicated qualification.
+            \item \textit{Flight Models (FM)}: Recurring serial production (SATL-FM-01 to 72 in 8 plane-lots of 9; SATG-FM-01 to 06) subjected to workmanship acceptance testing and radiometric/boresight calibration.
+        \end{itemize}
+        \item \textbf{Ground Segment Model Philosophy}:
+            \begin{itemize}
+                \item \textit{Development \& Integration Testbed (DIT)}: Virtualized/containerized software test environment for C\&C, DPS, EWS, MCC, and DAS module integration.
+                \item \textit{Hardware-in-the-Loop Qualification Facility (HIL-QF)}: Dual-domain ($A/B$) representative hardware mirror connected to SSEG emulators and simulated recipient endpoints for load, failover, and 2 s / 15 s timing qualification (GSEG-REQ-VER-002).
+                \item \textit{Operational Flight Installation (OFI)}: Final single-site installation commissioned through end-to-end exercises (GSEG-REQ-VER-003).
+            \end{itemize}
+\end{itemize}
+
+\textbf{Margin Policy (Mandatory Targets for SSEG-TRS \& GSEG-TRS)}
+
+All Phase A/B engineering budgets shall carry mandatory maturity reserves prior to compliance verification:
+
+\begin{itemize}
+    \item \textbf{Spacecraft Dry Mass}: 20\% system-level margin above Current Best Estimate (CBE) prior to propellant allocation and launcher cap checks (SATL wet cap $\le 290\text{ kg}$, 9-sat stack $\le 2,800\text{ kg}$; SATG wet cap $\le 3,100\text{ kg}$).
+    \item \textbf{Spacecraft Electrical Power}: $\ge 15.0\%$ positive margin above nominal peak/operational load at End of Life (EOL).
+    \item \textbf{Propulsion $\Delta v$}: Dedicated, ring-fenced EOL disposal reserve ($\ge 230\text{ m/s}$ on SATL for $< 5\text{ yr}$ deorbit; $\ge 15\text{ m/s}$ on SATG for $+300\text{ km}$ graveyard) isolated from station-keeping and collision-avoidance budgets.
+    \item \textbf{Radiation Design Margin (RDM)}: 2.0x safety factor on Total Ionizing Dose (TID) and Displacement Damage (DD) over 7-year LEO and 15-year GEO lifetimes.
+    \item \textbf{RF and Optical Link Budgets}: $\ge 3.0\text{ dB}$ positive link margin under worst-case rain attenuation (RF) and maximum slant range (OISL).
+    \item \textbf{Ground Segment Timing \& Resource Reserves}:  25\% ($0.50\text{ s}$) integration reserve within the $2.00\text{ s}$ LEO selection budget; 16.7\% ($2.50\text{ s}$) integration reserve within the $15.00\text{ s}$ assessment/warning budget; 10 ppm unallocated reserve within the $100\text{ ppm}$ ($\le 52.56\text{ min/yr}$) critical-service unavailability budget; and $\ge 26\%$ CPU/RAM headroom per surviving GIS domain under the 20-job mixed-load test case.
+\end{itemize}
+
+\textbf{Engineering Processes, Cross-Discipline Coordination, and COTS Assessment}
+
+\begin{itemize}
+    \item \textbf{Concurrent Engineering \& Iteration}: Segment teams work concurrently in shared Git/LaTeX and engineering-database environments, resolving cross-segment interface changes through bi-weekly Interface Control Working Groups (ICWGs).
+    \item \textbf{Discipline \& Actor Integration}: Systems Engineering coordinates continuously with Product Assurance (RAMS/FMEA/FTA), Operations (CONOPS/HMI), Production (cleanroom/batch assembly), and external stakeholders (national civil-protection authorities, SST providers, launch agencies).
+    \item \textbf{Control Activities \& Parameter Maturity}: Engineering parameters are tracked in controlled registers (GSEG parameter register and SSEG budget tables) with explicit maturity tags: B (Baseline requirement), P (Proposed design allocation), and A/V (Analyzed or Verified). No P parameter may be promoted to A/V without controlled verification evidence.
+    \item \textbf{COTS Assessment}: COTS components are systematically evaluated under ECSS-Q-ST-20-10 -- mandated for SATL avionics ("Careful COTS" with RLAT, spot shielding, and EDAC/TMR) and GSEG IT infrastructure, but prohibited for SATG critical GEO bus electronics due to 15-year outer-belt radiation exposure.
+\end{itemize}
+
+\textbf{Incremental Evolution Design Strategy}
+
+Initial release (v1.0) prioritizes deterministic execution of the 4-step warning chain over the Baltic region with strict decoupling of the automatic first-warning path from operator review (GSEG-REQ-ARC-002). Subsequent releases (v2.0+) scale constellation capacity to global extra-regional corridors and deploy updated classification/fusion models. All software evolutions are regression-tested in the HIL qualification facility using replayable historical event packages from DAS before signed Over-The-Air (OTA) uplink to spacecraft or deployment to GSEG domains.
+
+\subsection{System Engineering Team Responsibilities and Organization}
+
+Aligned with WBS 123456.05 and the project team structure (HSB / PG), systems engineering responsibilities are organized as follows:
+
+\begin{itemize}
+    \item \textbf{Systems Engineering Team (WBS 123456.05)}: Owns end-to-end requirements allocation (R-001-R-049), functional architecture, interface control (WBS 123456.05.02), technical budgets and margins, verification planning (VP-01/VCD-01), and technical risk management (123456.05.03).
+    \item \textbf{Space Segment Engineering Team (WBS 123456.03 / CI-03)}: Develops the SATL (72 LEO) and SATG (6 GEO) preliminary and detailed designs, payload/bus trade-offs, orbital/thermal/mechanical budgets, and EM/STM/QM/PFM/FM integration and qualification inputs.
+    \item \textbf{Ground Segment Engineering Team (WBS 123456.02 / CI-02)}: Develops the single-site, dual-domain (A/B) ground architecture across DAS, C\&C, MCC, DPS, GSN, EWS, and GIS, including latency, availability ($\ge 99.99\%$ critical service), and HIL qualification testbeds.
+    \item \textbf{Product Assurance \& Safety Team (WBS 123456.06)}: Enforces AD-03 (EWAS-HSB-PAP-01), RAMS/FMEA/FTA analyses, 2x radiation design margin and Careful COTS screening rules, cleanroom/contamination controls, and debris/safety compliance.
+    \item \textbf{Integration, Testing \& Verification Team (WBS 123456.04)}: Provides testbeds, HIL rigs, cleanrooms, and GSE (123456.04.05), and executes flat-sat, environmental, and end-to-end warning-chain verification (R-039, R-040).
+    \item \textbf{Project Management \& Configuration Control (WBS 123456.01)}: Manages schedule/cost/reviews (PMP-01), baseline release states (B/P/A/V), Configuration Control Board (CCB) approvals, and document numbering (CMP-01).
+\end{itemize}
+
+\subsection{System Engineering Interfaces}
+
+In accordance with WBS 123456.05.02 and ECSS-E-ST-10-24C:
+
+\textbf{External Interfaces}
+
+\begin{itemize}
+    \item \textbf{Space-to-Ground / Ground-to-Space Links (IF-EXT-01)}: RF (S/X/Ka-band) and optical relay/downlink exchanges between SSEG (SATL/SATG) and GSEG (GSN), covering telemetry, telecommanding, payload/track data, COMSEC encryption, and $< 50 \mu s$ UTC time synchronization.
+    \item \textbf{Launch Vehicle \& Range Interfaces (IF-EXT-02)}: Mechanical mounting/separation, launch-site/dispenser constraints (9-satellite LEO stack and SATG GEO carrier), electrical/safety inhibits ($\ge 3$ independent inhibits), and range/flight-safety coordination with launch providers.
+    \item \textbf{Target/Background Radiometric Scene Interface (IF-EXT-03)}: SWIR ($2.65-2.85\text{ }\mu\text{m}$) and MWIR ($4.15-4.45\text{ }\mu\text{m}$) radiometric scene interface ($50\text{ kW/sr}$ to $10\text{ MW/sr}$).
+    \item \textbf{SST \& ITU (IF-EXT-04)}: Ingestion of external Space Surveillance and Tracking (SST) catalogues and Conjunction Data Messages (CDMs) via GSEG (MCC), plus reliance on external GNSS (Galileo/GPS) timing signals and ITU/regulatory coordination boundaries.
+    \item \textbf{National Warning Recipient Interfaces (IF-EXT-05)}: Standardized, encrypted warning, revision, cancellation, and acknowledgement interface (123456.05.02.02).
+\end{itemize}
+
+\textbf{Internal Interfaces}
+
+\begin{itemize}
+    \item \textbf{LEO Inter-Satellite Links (INF-INT-01)}: Optical Inter-Satellite Link (OISL) mesh connections at 1,550 nm between LEO satellites (SATL) for high-rate cross-plane and intra-plane data relay and stereoscopic cueing/tracking coordination.
+    \item \textbf{Cross-Layer Space Links (INF-INT-02)}: Inter-layer links between the GEO detection layer (SATG) and the LEO tracking layer (SATL) supporting cueing, relay, and coordinated space-segment operation.
+    \item \textbf{Internal Spacecraft Bus-Payload Interfaces (INF-INT-03)}: Mechanical, electrical, thermal, power, data-bus, and optical Line-of-Sight (LOS) interfaces between satellite buses (SATL/SATG) and payloads (SWIR/MWIR sensors, gimbal/FSM steering, and OISL terminals), including cryogenic thermal isolation and EMC/ESD grounding.
+    \item \textbf{Intra-Ground Segment \& Domain Interfaces}: Data, control, power, and synchronization interfaces across the seven GSEG subsystems within and between dual on-site domains (A and B), enforcing strict isolation of the real-time automated first-warning path from MCC operator review and DAS archival writes.
+\end{itemize}

@@ -1,0 +1,111 @@
+% Figure 4-2. Initial warning and continued review of an active event.
+\usetikzlibrary{shapes.geometric,shapes.misc}%
+\begin{tikzpicture}[
+  stage/.style={draw=TableBorderBlue,fill=TableRowLightBlue,rounded corners=2pt,
+    align=center,font=\small,text width=3.12cm,minimum height=1.13cm,inner sep=2pt},
+  external/.style={stage,fill=white},
+  outcome/.style={chamfered rectangle,chamfered rectangle sep=3pt,
+    draw=black!45,fill=black!4,align=center,font=\small\bfseries,
+    text width=4.25cm,minimum height=1.32cm,inner sep=0pt},
+  qualification/.style={ellipse,draw=HeadingBlue,fill=yellow!15,
+    align=center,font=\small,inner xsep=1pt,inner ysep=0.5pt},
+  heading/.style={anchor=west,font=\small\bfseries,text=HeadingBlue,inner sep=0pt},
+  note/.style={align=center,font=\scriptsize,text=HeadingBlue,inner sep=1pt},
+  flow/.style={-{Stealth[length=1.6mm]},draw=HeadingBlue,line width=0.7pt},
+  trunk/.style={draw=HeadingBlue,line width=0.7pt},
+  feedback/.style={flow,dashed}
+]
+
+% A. Keep the two GSEG timing boundaries on either side of the SSEG interval.
+\node[heading] at (0.18,0) {A. Initial assessment and first warning};
+\node[note,anchor=east] at (15.82,0)
+  {GSN report reception to request handover $\leq 2$ s};
+
+\node[external] (geo) at (1.85,-0.98) {\textbf{SSEG}\\GEO Event Report};
+\node[stage] (gsna) at (5.90,-0.98) {\textbf{GSN}\\Receive GEO report};
+\node[stage] (cc) at (10.00,-0.98) {\textbf{C\&C}\\Select two LEO\\spacecraft};
+\node[stage] (handover) at (14.10,-0.98) {\textbf{GSN}\\Hand over requests};
+\draw[flow] (geo) -- (gsna);
+\draw[flow] (gsna) -- (cc);
+\draw[flow] (cc) -- (handover);
+
+\node[stage,text width=2.86cm] (space) at (14.10,-2.90) {\textbf{SSEG}\\Carry out observations};
+\node[stage,text width=2.86cm] (gsnb) at (10.00,-2.90) {\textbf{GSN}\\Receive complete\\products};
+\node[stage,text width=2.86cm] (dps) at (5.90,-2.90) {\textbf{DPS}\\Validate / fuse / assess};
+\node[qualification] (decision) at (2.54,-2.90)
+  {\textbf{DPS}\\Warning\\qualification};
+\draw[flow] (handover) -- node[note,left] {Two observation requests} (space);
+\draw[flow] (space) -- (gsnb);
+\draw[flow] (gsnb) -- (dps);
+\draw[flow] (dps.west) -- (decision.east);
+
+% B. The qualification feeds all three outcomes; only the qualifying
+% outcome enters the first-warning delivery path.
+\draw[TableBorderBlue] (0.18,-3.93) -- (15.82,-3.93);
+\node[heading] at (0.18,-4.30) {B. Assessment outcomes};
+\node[outcome] (nonthreat) at (2.60,-5.68) {Credibly\\non-threatening};
+\node[outcome] (unavailable) at (8.00,-5.68) {Assessment unavailable};
+\node[outcome] (eligible) at (13.40,-5.68)
+  {Potential threat /\\credible threat\\not excluded};
+\draw[trunk] (decision.west) -- (0,-2.90) -- (0,-4.74) -- (13.40,-4.74);
+\foreach \result in {nonthreat,unavailable,eligible} {
+  \draw[flow] (\result.north |- {0,-4.74}) -- (\result.north);
+}
+
+\node[stage,text width=4.3cm] (mccn) at (2.60,-7.25)
+  {MCC receives result\\DAS archives record};
+\node[stage,text width=4.3cm] (mcci) at (8.00,-7.25)
+  {MCC receives status\\DAS archives issue};
+\node[stage,text width=4.3cm] (ews) at (13.40,-7.25)
+  {\textbf{EWS}\\Deliver first warning\\to authorized recipient};
+\draw[flow] (nonthreat) -- (mccn);
+\draw[flow] (unavailable) -- (mcci);
+\draw[flow] (eligible) -- (ews);
+\node[note] at (13.40,-8.25)
+  {Automatic, with uncertainty\\No prior operator approval};
+\node[note,anchor=west] at (0.18,-8.17)
+  {Complete GSN reception to warning delivery $\leq 15$ s for qualifying events};
+
+% C. One recurring path, with an optional post-warning action off the review.
+\draw[TableBorderBlue] (0.18,-8.82) -- (15.82,-8.82);
+\node[heading] at (0.18,-9.17) {C. Continued observation and event review};
+\node[note,anchor=west] at (0.18,-9.53)
+  {For active events, with or without an issued warning};
+
+\node[stage] (request) at (2.05,-10.58) {\textbf{C\&C}\\Coordinate further\\observation requests};
+\node[stage] (forward) at (6.00,-10.58) {\textbf{GSN}\\Forward requests\\to SSEG};
+\node[stage] (observe) at (9.95,-10.58) {\textbf{SSEG}\\Continue\\observations};
+\node[stage] (receive) at (14.00,-10.58) {\textbf{GSN}\\Receive SSEG data};
+
+\node[stage] (update) at (14.00,-12.40) {\textbf{DPS}\\Update assessment\\automatically};
+\node[stage] (display) at (9.95,-12.40)
+  {\textbf{MCC}\\Display assessment,\\validity and warning status};
+\node[external] (review) at (6.00,-12.40) {\textbf{Operator}\\Review update\\in MCC};
+\node[qualification] (continue) at (2.05,-12.40) {Continue\\monitoring?};
+
+\draw[feedback] (request) -- (forward);
+\draw[feedback] (forward) -- (observe);
+\draw[feedback] (observe) -- (receive);
+\draw[feedback] (receive) -- node[note,left] {New products} (update);
+\draw[feedback] (update) -- (display);
+\draw[feedback] (display) -- (review);
+\draw[feedback] (review) -- (continue);
+\draw[feedback] (continue) -- node[note,right] {Yes} (request);
+
+\node[font=\small,align=center] (close) at (2.05,-14.04) {Close event};
+\draw[flow] (continue) -- node[note,right] {No} (close);
+\node[stage,text width=3.65cm] (later) at (6.00,-14.04)
+  {\textbf{EWS}\\Deliver authorized\\warning update};
+\draw[flow] (review) -- node[note,right] {If authorized} (later);
+\node[note,anchor=west] at (8.08,-14.04)
+  {Updates to an issued warning require\\operator authorization through MCC.};
+\node[note,anchor=west] at (0.18,-14.95)
+  {If the event first qualifies during monitoring, EWS delivers its first warning automatically.};
+
+\node[anchor=north west,draw=TableBorderBlue,rounded corners=2pt,align=left,
+  font=\scriptsize,inner sep=4pt,text width=15.25cm] at (0.18,-15.31)
+  {\textbf{Legend}\quad Rounded blue box = subsystem function
+   \qquad Oval = decision / qualification\\
+   \phantom{\textbf{Legend}}\quad Chamfered box = assessment outcome
+   \qquad Dashed arrow = continued observation / feedback};
+\end{tikzpicture}%

@@ -1,0 +1,128 @@
+\section{Project Overview}
+
+\subsection{Project Objectives and Constraints}
+
+\subsubsection{Project Objective and User Need}
+
+The objective of EWAS is to provide national crisis-management and civil-protection authorities across the Baltic region with a sovereign, continuous ($24/7$) space-based capability to detect ballistic missile launches during the boost phase, track ascending trajectories stereoscopically, estimate probabilistic impact areas (Instantaneous Impact Points, IIP), and automatically deliver actionable preliminary warnings within $\le 60\text{ s}$ of initial detection (R-011, R-045). Users require explicit uncertainty bounds (R-013), clear distinction between assessed non-threats and unavailable assessments, post-warning operator review/revision workflows (R-046), and a 5-year encrypted historical archive restricted strictly to calibration, verification, training, and algorithm improvement (R-004, R-036).
+
+\begin{itemize}
+    \item \textbf{Earliest Boost-Phase Detection}: Persistent 24/7 infrared detection of ballistic missile launch plumes ($P_d > 95\%$, R-010) across the Baltic Sea theatre ($53^\circ\text{N}-66^\circ\text{N}$, $10^\circ\text{E}-32^\circ\text{E}$) and extra-regional launch corridors threatening the region (R-049).
+    \item \textbf{Ultra-Low Warning Latency}: Automated delivery of a preliminary warning product to authorized national interfaces within $\le 60\text{ s}$ of initial Geostationary Earth Orbit (GEO) detection (R-011), strictly following stereoscopic tracking by two cued Low Earth Orbit (LEO) satellites and authoritative ground fusion (R-045).
+    \item \textbf{Actionable Uncertainty \& Dynamic Updates}: Delivery of refined 3D trajectories and probabilistic Instantaneous Impact Point (IIP) ellipses with explicit confidence levels (R-012, R-013), followed by continuous updates (R-014) and post-dispatch operator confirmation, revision, or cancellation (R-046).
+    \item \textbf{High Service Continuity \& Sovereign Archiving}: Overall operational availability $> 99.9\%$ (R-015) and encrypted 5-year archival of all mission records solely for algorithm improvement, calibration, verification, operator training, and post-event analysis (R-004, R-035, R-036).
+\end{itemize}
+
+\subsubsection{Main System Architecture Elements and Reuse Constraints}
+
+EWAS adopts a strict two-segment architecture (WBS 123456.02 and 123456.03); governmental warning recipients and launch providers are managed exclusively as external interfaces (R-048):
+
+\begin{enumerate}
+    \item \textbf{Space Segment (SSEG, WBS 123456.03, CI-03)}:
+        \begin{itemize}
+            \item \textbf{High-Altitude Detection Layer (SATG, 123456.03.02)}: 6 GEO spacecraft at $35,786\text{ km}$ ($60^\circ$ longitudinal spacing) carrying dual-band SWIR/MWIR Wide Field-of-View (WFOV) staring sensors for continuous boost-phase detection and cross-layer optical relay.
+            \item \textbf{Low-Altitude Tracking Layer (SATL, 123456.03.01)}: 72 LEO spacecraft at $1,000\text{ km}$ circular altitude in an 8-plane Walker Delta $72/8/1$ constellation ($i = 80^\circ$ nominal, 9 satellites/plane), equipped with Narrow Field-of-View (NFOV) SWIR/MWIR telescopes, independent two-axis gimbal + Fast Steering Mirror (FSM) Line-of-Sight (LOS) steering ($< 5\text{ s}$ lock-on, $< 2\text{ arcsec/s}$ stability, R-024), and four $1,550\text{ nm}$ laser Optical Inter-Satellite Link (OISL) terminals.
+            \item \textit{Reuse Constraints}: SATL leverages "Careful COTS" automotive/industrial avionics augmented with radiation lot screening, localized $\text{Al/Ta}$ spot shielding, EDAC/TMR, and latch-up protection; SATG requires QML-V radiation-hardened bus avionics due to the 15-year outer Van Allen electron environment.
+        \end{itemize}
+    \item \textbf{Ground Segment (GSEG, WBS 123456.02, CI-02)}:
+        \begin{itemize}
+            \item Located at a single fixed geographical site (GSEG-REQ-ARC-001) and decomposed into seven subsystems: Data Archiving System (DAS, .01), Command \& Control (C\&C, .02), Mission Control Center (MCC, .03), Data Processing System (DPS, .04), Ground Station Network (GSN, .05), Early Warning System (EWS, .06), and Ground Infrastructure Subsystem (GIS, .07).
+            \item \textit{Reuse Constraints}: GSEG relies on COTS enterprise servers configured in dual on-site equipment failure domains ($A/B$) and standard CCSDS/COMSEC ground-station baseband hardware, constrained by strict isolation of the automatic first-warning path from synchronous MCC operator approval or DAS archival writes (GSEG-REQ-ARC-002).
+        \end{itemize}
+\end{enumerate}
+
+\subsubsection{Project Lifecycle \& Incremental Development Characteristics}
+
+The EWAS lifecycle spans six standard ECSS phases: Phase A/B (Feasibility \& Preliminary Definition), Phase C/D (Detailed Design, Serial/Flight Production, AIT \& Qualification), Phase E1 (Batch Launch, LEOP \& In-Orbit Commissioning), Phase E2 (Routine 24/7 Operations, Maintenance \& OTA Updates), and Phase F (Active End-of-Life Disposal \& Ground Decommissioning). Incremental deployment is inherent to the constellation: progressive plane-by-plane batch deployment of the 8 LEO orbital planes and phased GEO slot population allow early regional validation over the Baltic Sea prior to full global/extra-regional constellation handover.
+
+\subsubsection{Main Elements Supporting the Project Lifecycle (123456.04.05)}
+
+\begin{itemize}
+    \item \textbf{Test Infrastructure (123456.04.05)}: Flat-sat Engineering Models (EM), optical-bench Hardware-in-the-Loop (HIL) simulators (emulating SWIR/MWIR target plumes, OISL delays, and SSEG/GSEG interfaces), Structural/Thermal Models (STM), and Qualification/Proto-Flight Models (QM/PFM).
+    \item \textbf{Cleanrooms \& Ground Support Equipment (GSE)}: ISO Class 5 dry-$\text{N}_2$-purged cleanrooms for cryogenic optics and OISL integration; ISO Class 8 cleanrooms for bus assembly; hermetically sealed climate/shock-controlled ($\le 3.0\text{ g}$) transport containers; and 9-satellite cylindrical LEO rideshare dispenser adapters.
+    \item \textbf{Engineering Data Repositories}: Centralized Git configuration repositories (papakallo/ewas) hosting modular LaTeX baselines, GMAT astrodynamic scripts, CAD/FEM thermal models, and CSV parameter/availability registers.
+\end{itemize}
+
+\subsubsection{Organizational Constraints}
+
+EWAS work packages are partitioned across specialized segment teams (Space Segment, Ground Segment, Systems Engineering, Integration \& Testing, and Safety \& Mission Assurance). Cross-segment interfaces (IF-EXT-01 to IF-EXT-04) and shared timing/data budgets cannot be modified unilaterally by either segment team and require formal bilateral coordination through System Interface Engineering (WBS 123456.05.02)
+
+\subsubsection{Initial Critical Issues}
+
+\begin{enumerate}
+    \item \textbf{End-to-End 60 s Latency Closure}: Balancing SSEG detection/cueing/stereo dwell/downlink ($\le 40\text{–}45\text{ s}$) against GSEG LEO selection ($\le 2\text{ s}$) and ground fusion/dissemination ($\le 15\text{ s}$) with zero unallocated system reserve.
+    \item \textbf{Single-Site Ground Segment Vulnerability}: Achieving $\ge 99.99\%$ GSEG critical-service availability ($\le 52.56\text{ min/yr}$ downtime) at a single geographical site exposed to common utility, RF, or building outages.
+    \item \textbf{Careful COTS Radiation Survivability at $1,000\text{ km}$ LEO}: Mitigating South Atlantic Anomaly (SAA) trapped-proton single-event effects (SEU/SEL) and focal-plane proton spikes across 72 satellites over 7 years.
+    \item \textbf{Serial Batch Production \& Launcher Availability}: Procuring, integrating, and launching 72 SATL spacecraft (8 plane-lots of 9 satellites) and 6 heavy GEO satellites within schedule and export-control constraints.
+\end{enumerate}
+
+\subsubsection{National and International Regulations}
+
+\begin{itemize}
+    \item \textbf{ITU Radio Regulations}: Frequency coordination and orbital slot filings for S/X/Ka-band Space-to-Ground links and GEO slots.
+    \item \textbf{Space Debris Mitigation}: ECSS-U-AS-10C, ISO 24113, and ESA Zero Debris Guidelines mandating $< 5$-year LEO deorbit demise and $+300\text{ km}$ GEO graveyard disposal (R-018).
+    \item \textbf{Information Security \& Data Sovereignty}: National cryptographic standards (R-031), RBAC access controls (R-034), and strict statutory purpose limitations on 5-year archived data (R-004, R-036).
+\end{itemize}
+
+\subsubsection{Verification and Validation Capacity}
+
+Verification combines Analysis (A) (GMAT constellation coverage, radiometric SNR, RBD/FTA availability, radiation transport), Review of Design (R), Inspection (I), and Test (T). Physical verification progresses from subsystem test benches and flat-sat EM HIL campaigns (R-039) to environmental qualification (TVAC, vibration, shock, EMC on QM/PFM), batch FM acceptance screening, and end-to-end integrated warning-chain exercises (R-040) connecting SSEG emulators/spacecraft, GSEG, and representative national authority recipient interfaces.
+
+\subsection{Product Evolution Logic}
+
+\begin{enumerate}
+    \item \textbf{Progressive Implementation of System Functionalities}:
+        \begin{itemize}
+            \item \textit{Increment 1 (Core Surveillance \& Ground Baseline)}: Deployment of initial GEO detection nodes (SATG-FM-01/06 covering the Baltic theatre) and GSEG single-site core infrastructure (GSN, C\&C, DPS, EWS, MCC, DAS, GIS) to validate boost-phase detection and ground processing pipelines.
+            \item \textit{Increment 2 (Regional Baltic Stereoscopic Capability)}: Launch of initial LEO orbital planes (SATL Walker Delta subset) and activation of intra-/inter-plane OISL mesh and GEO-LEO trunks, enabling dual-satellite stereoscopic tracking ($\beta \in [30^\circ, 120^\circ]$) and automated $\le 60\text{ s}$ preliminary warnings over the Baltic Sea.
+            \item \textit{Increment 3 (Full Global / Extra-Regional Constellation \& Continuous Refinement)}: Completion of all 6 GEO and 72 LEO nodes across 8 planes (R-005), enabling global boost-phase surveillance for extra-regional threats (R-049), followed by iterative post-launch algorithm upgrades via authenticated Over-The-Air (OTA) flight-software uplinks and DPS model updates driven by the 5-year DAS archive (R-004, R-041).
+        \end{itemize}
+\end{enumerate}
+
+\subsection{Project Phase(s), Reviews and Planning}
+
+\subsubsection{Lifecycle Phases and Main Reviews}
+
+In alignment with ECSS-M-ST-10C and the EWAS Master Schedule (WBS 123456.01.06), the project is structured into sequential phases gated by formal milestone reviews:
+
+{\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{TableBorderBlue}%
+\rowcolors{2}{white}{TableRowLightBlue}%
+\noindent
+\begin{tabularx}{\textwidth}{|X|X|X|X|}
+    \hline
+    \rowcolor{TableHeaderBlue}
+    % COLUMN 1: RD No. & COLUMN 2: Document Number & COLUMN 3: Title         & COLUMN 4: Issue
+    \thead{Project Phase}     & \thead{Key Engineering Activities}   & \thead{Milestone / Review}     \\ \hline
+    \textbf{Phase 0/A: Mission \& Concept Definition}     & {Mission statement, CONOPS, trade studies (GEO/LEO vs. MEO), SRD (R-001-R-049), WBS, SEP preparation, and initial risk/stakeholder analysis.}    & {MBR (Mission Baseline Review)} \\ \hline
+    \textbf{Phase B: Preliminary Definition \& TRS Baseline}     & {Authoring and release of Level-2 SSEG-TRS \& GSEG-TRS, functional/physical architecture, preliminary ICDs, DDF/DDJF.}    & {PDR (Preliminary Design Review)} \\ \hline
+    \textbf{Phase C: Detailed Design \& Qualification}     & {Subsystem detailed design, EM/STM/QM manufacturing, flat-sat \& optical/OISL HIL tests (R-039).}    & {CDR \& QR (Critical Design Review \& Qualification Review)}  \\ \hline
+    \textbf{Phase D: Production, AIT \& Ground Acceptance}     & {Serial batch assembly of 72 SATL and 6 SATG flight units, GSEG site installation, and integrated end-to-end warning-chain testing.}    & {AR \& FRR (Acceptance \& Flight Readiness Reviews)}   \\ \hline
+    \textbf{Phase E: Launch, Commissioning \& Operations}     & {Plane-batch launches, LEOP, in-orbit validation (R-040), Operational Readiness Review (ORR), and 7-year (LEO) / 15-year (GEO) continuous operations.}    & {ORR (Operational Readiness Review)}    \\ \hline
+    \textbf{Phase F: Mission Close-Out \& Disposal}     & {Active LEO retrograde deorbit (< 5 yr), GEO graveyard re-orbit (+300 km), spacecraft passivation, and archive preservation.}    & {MCR (Mission Close-Out Review)}     \\ \hline
+\end{tabularx}}
+
+\subsection{Procurement Approach}
+
+The acquisition strategy aligns with the Product Tree (WBS 123456.02 and 123456.03) and balances schedule, cost, and sovereign security:
+
+\begin{itemize}
+    \item \textbf{SATL LEO Bus}: Serial batch procurement utilizing a "Careful COTS" strategy -- acquiring commercial/automotive-grade high-throughput processors and components in bulk lots, subjected to radiation lot-acceptance testing (RLAT) and integrated in-house/with prime contractors in 8 plane-lots of 9 spacecraft to control unit cost and schedule.
+    \item \textbf{SATG GEO Bus}: Low-volume, high-reliability space-grade procurement (QML-V radiation-hardened avionics and power electronics) sourced from established geostationary platform suppliers to guarantee the 15-year GEO design lifetime.
+    \item \textbf{Specialized Payloads \& OISL Terminals}: Targeted build-to-specification subcontracts with specialized electro-optical and laser-communications contractors for the dual-band SWIR/MWIR HgCdTe focal-plane assemblies, two-axis gimbal/FSM steering units, and $1,550\text{ nm}$ OISL terminals.
+    \item \textbf{Ground Segment (GSEG)}: Commercial Off-The-Shelf (COTS) enterprise compute/storage hardware (GIS, DAS, DPS, MCC), standard CCSDS/COMSEC RF baseband equipment (GSN), and bespoke mission software development (C\&C, DPS fusion/classification algorithms, EWS dissemination gateways).
+    \item \textbf{Launch Services}: Multi-manifest commercial launch procurement comprising dedicated heavy-lift geostationary launches for SATG and plane-batch rideshare launches (9 satellites per dispenser stack $\le 2,800\text{ kg}$) for SATL.
+\end{itemize}
+
+
+% \subsection{Initial Critical Issues}
+
+% At the initiation of Phase A/B, the following critical issues require dedicated engineering investigation and risk-mitigation tracking:
+
+% \begin{enumerate}
+%     \item \textbf{End-to-End 60 s Timing Budget Allocation}: Reconciling SSEG space-segment latency ($\le 40\text{–}45\text{ s}$) and GSEG ground processing/tasking latency ($\le 2\text{ s} + \le 15\text{ s}$) without exceeding the mandatory $60\text{ s}$ ceiling (R-011).
+%     \item \textbf{Degraded-Mode \& Reserve LEO Spacecraft Activation Logic}: Defining in the upcoming TRS/ICD baseline whether a third "reserve" LEO satellite is pre-selected during cueing to seamlessly cover single-SATL link/sensor loss without breaking stereoscopic geometry or violating latency bounds.
+%     \item \textbf{Multi-Launch Salvo (10-Event Parallel Overload) Sizing}: Establishing deterministic QoS preemption and Ground DPS queueing rules in GSEG-TRS and SSEG-TRS so simultaneous multi-missile launches (up to 10 concurrent events) are processed without masking capability loss.
+%     \item \textbf{Data Dictionary, Security Boundaries \& Recipient Protocol Definition}: Completing the Preliminary Ground Segment Data Dictionary (RD-08) to size 5-year raw/processed archive storage volumes, end-to-end cryptographic key management (R-031), GNSS/PTP time synchronization accuracy, and national authority recipient interface protocols (R-046/R-048) before CDR.
+%     \item \textbf{Single-Site Ground Segment Resilience}: Mitigating common-cause site loss risks at the single fixed GSEG location through hardened facility engineering, dual redundant power/cooling/network domains, and mobile/backup emergency gateway provisions.
+% \end{enumerate}

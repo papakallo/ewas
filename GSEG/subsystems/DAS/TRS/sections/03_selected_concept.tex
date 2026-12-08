@@ -1,0 +1,41 @@
+% Data Archiving System TRS; WBS 123456.02.01.
+\section{4. Selected Concept / Product Presentation}\label{selected-concept-product-presentation}
+
+\subsection{4.1. General Concept}\label{general-concept}
+
+The Data Archiving System (DAS) is a Ground Segment subsystem designed to provide long-term storage, organisation, preservation and retrieval of mission data generated and received during EWAS operations.
+
+The selected concept is based on a centralised data archiving solution integrated with the relevant Ground Segment subsystems through dedicated data interfaces. The DAS receives raw mission data from the Ground Station Network (GSN), processed data products from the Data Processing System (DPS), and generated warning messages with associated dissemination information from the Early Warning System (EWS).
+
+The DAS is organised into two complementary components: the Raw Data Archive (RDA) and the Processed Data Archive (PDA). This separation ensures that original mission data are preserved independently from data products generated through processing and analysis activities.
+
+The system is intended to support operational traceability, historical event analysis, system performance evaluation and future improvement of data processing and event assessment algorithms.
+
+\subsection{4.2. Product Architecture}\label{product-architecture}
+
+The DAS product architecture consists of the following main components:
+
+\begin{itemize}
+    \item \textbf{Raw Data Archive (\abbr{RDA}):} responsible for storing and preserving original, unprocessed mission data received from the \abbr{GSN}. The archived information includes acquired sensor data, telemetry and associated acquisition metadata. The original content of the received data is preserved to maintain data integrity and enable subsequent reprocessing.
+    \item \textbf{Processed Data Archive (\abbr{PDA}):} responsible for storing processed mission data and analytical products received from the \abbr{DPS}, as well as warning messages and associated dissemination information received from the \abbr{EWS}. Archived products may include event records, preliminary event assessments, trajectory estimates, probabilistic impact-area estimates and warning history.
+    \item \textbf{Data Management and Retrieval Functions:} provide the mechanisms required to organise archived information, manage associated metadata, support data identification and retrieval, and maintain relationships between raw data, processed products and warning records.
+    \item \textbf{Storage Infrastructure:} provides the physical or logical storage resources required to retain archived data and associated metadata over the defined retention periods. The infrastructure shall support data integrity, availability and protection against unauthorised access or data loss.
+\end{itemize}
+
+The RDA and PDA form parts of one integrated DAS and shall maintain the necessary relationships between archived datasets and their associated metadata, processing information and event identifiers.
+
+\subsection{4.3. Operating Principles}\label{operating-principles}
+
+The DAS operates by receiving data from selected Ground Segment subsystems, storing the received information in the appropriate archive component and making archived data available for authorised retrieval.
+
+The main operating principles are as follows:
+
+\begin{itemize}
+    \item \textbf{Raw data acquisition and archiving:} the \abbr{GSN} transfers raw mission data and associated acquisition metadata to the \abbr{DAS}. The data are stored in the \abbr{RDA} while preserving their original content.
+    \item \textbf{Processed data archiving:} the \abbr{DPS} transfers selected processed data products and associated processing metadata to the \abbr{DAS}. These products are stored in the \abbr{PDA} and linked, where applicable, to their corresponding source data and event identifiers.
+    \item \textbf{Warning message archiving:} the \abbr{EWS} transfers generated warning messages and associated dissemination information to the \abbr{DAS}. The information is stored in the \abbr{PDA} to preserve warning history and support subsequent traceability and review.
+    \item \textbf{Data organisation and retrieval:} the \abbr{DAS} organises archived information using appropriate metadata, identifiers and relationships between datasets. Authorised users and connected subsystems may retrieve selected archived data for historical analysis, investigation, reprocessing and system performance evaluation, subject to defined access permissions.
+    \item \textbf{Data preservation:} the \abbr{DAS} maintains archived information and its associated metadata, including relevant processing history and data provenance, in accordance with defined data retention, integrity and security requirements.
+\end{itemize}
+
+The DAS performs data storage, management and retrieval functions. It does not perform primary mission data processing, missile-event detection or assessment, or warning generation and dissemination. These functions remain the responsibility of the DPS and EWS, respectively.
